@@ -1,0 +1,23 @@
+name: Engineering editor checks
+on:
+  push:
+    branches:
+      - feature/electroplan-v0.2
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs && node --test tests/*.test.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.55.0
+      - run: npx playwright install --with-deps webkit
+      - name: Run mobile browser regression suite
+        run: |
+          node scripts/serve.mjs &
+          node tests/browser.mjs webkit

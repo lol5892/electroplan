@@ -36,6 +36,13 @@ export function editor(svg,api){
       scene.style.opacity='.24';
       html+='<g>'+artwork({...moved,items:moved.items.filter(o=>ids.has(o.id)),wires:moved.wires.filter(v=>ids.has(v.a.item)||ids.has(v.b.item))},defs(),selected)+'</g>';
     }else scene.style.opacity='';
+    const rot=selected.size===1&&mode==='select'&&s.items.find(o=>selected.has(o.id)&&o.kind==='symbol'&&!o.locked);
+    if(rot){
+      const distance=52/k,angle=((gesture?.kind==='turn'?gesture.angle:rot.angle)-90)*Math.PI/180;
+      const x=rot.x+distance*Math.cos(angle),y=rot.y+distance*Math.sin(angle);
+      if(gesture?.kind==='turn')html+=item({...rot,angle:gesture.angle},defs(),true);
+      html+='<path d="M '+rot.x+' '+rot.y+' L '+x+' '+y+'" stroke="#2875bb" vector-effect="non-scaling-stroke"/><circle cx="'+x+'" cy="'+y+'" r="'+8/k+'" fill="#2673b5"/><circle data-turn="1" cx="'+x+'" cy="'+y+'" r="'+22/k+'" fill="transparent" pointer-events="all"/>';
+    }
     if(gesture?.kind==='box'&&hover){
       const a=gesture.start,z=local(hover);
       html+='<rect x="'+Math.min(a.x,z.x)+'" y="'+Math.min(a.y,z.y)+'" width="'+Math.abs(a.x-z.x)+'" height="'+Math.abs(a.y-z.y)+'" fill="#1566db22" stroke="#1566db" vector-effect="non-scaling-stroke"/>';
@@ -138,6 +145,10 @@ export function editor(svg,api){
     if(pointers.size>2)return;
     const o=api.sheet().items.find(o=>o.id===itemId);
     gesture={kind:'pending',start:local(p),p,origin:{...view},itemId,wireId,o};
+    if(e.target.closest('[data-turn]')){
+      const target=api.sheet().items.find(o=>selected.has(o.id));
+      if(target){gesture={kind:'turn',o:target,angle:target.angle,p};schedule();return;}
+    }
     if(mode==='select'&&(o||wireId))timer=setTimeout(()=>{
       gesture.kind='ignore';select(o?groupIds(o):[wireId]);api.context();navigator.vibrate?.(12);
     },530);
@@ -152,6 +163,12 @@ export function editor(svg,api){
       view=zoom(gesture.view,gesture.m,midpoint(a,b),gesture.view.k*Math.hypot(a.x-b.x,a.y-b.y)/gesture.d);schedule();return;
     }
     if(!gesture||['ignore','pinch'].includes(gesture.kind))return;
+    if(gesture.kind==='turn'){
+      const q=local(p),o=gesture.o,step=api.sheet().angleSnap??0;
+      let angle=(Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI+450)%360;
+      gesture.angle=step?Math.round(angle/step)*step%360:Math.round(angle*10)/10;
+      schedule();return;
+    }
     const d=delta(gesture.p,p);
     if(gesture.kind==='pending'&&Math.hypot(d.x,d.y)>7){
       clearTimeout(timer);
@@ -177,6 +194,7 @@ export function editor(svg,api){
     gesture=null;
     if(g?.kind==='pan'||g?.kind==='pinch'||g?.kind==='ignore')api.view(view);
     if(cancel||!g){schedule();return;}
+    if(g.kind==='turn'){api.edit(s=>{s.items.find(o=>o.id===g.o.id).angle=g.angle;});schedule();return;}
     const released=screen(e),p=local(released);
     if(g.kind==='drag'&&g.delta&&(g.delta.x||g.delta.y))api.edit(s=>{s.items=s.items.map(o=>g.ids.has(o.id)?translate(o,g.delta):o);});
     if(g.kind==='box'){
@@ -186,7 +204,7 @@ export function editor(svg,api){
     if(g.kind==='pending'&&Math.hypot(released.x-g.p.x,released.y-g.p.y)<=7){
       if(mode==='place'){
         const def=defs().get(placement.symbol);
-        let o;api.edit((s,project)=>{o=component(def,snap(p,s),project.pages);s.items.push(o);});
+        let o;api.edit((s,project)=>{o=component(def,snap(p,s),project.pages);o.angle=placement.angle;s.items.push(o);});
         api.placed(def.id);
         placement=null;mode='select';api.mode(mode);select([o.id]);
       }else if(mode==='wire')wireTap(p);
@@ -209,7 +227,7 @@ export function editor(svg,api){
   refresh();
   return {
     refresh,select,finishDrawing,translate,dispose(){resize.disconnect();clearTimeout(timer);if(frame!==undefined)cancelAnimationFrame(frame);},
-    mode(next,def){mode=next;placement=def?component(def,point(0,0),api.project().pages):null;wire=null;draw=null;api.mode(mode);schedule();},
+    mode(next,def,angle=0){mode=next;placement=def?component(def,point(0,0),api.project().pages):null;if(placement)placement.angle=angle;wire=null;draw=null;api.mode(mode);schedule();},
     fit(){
       const [x,y,w,h]=bounds(api.sheet(),defs()),k=Math.min(10,Math.max(.1,Math.min((svg.clientWidth-32)/w,(svg.clientHeight-32)/h)));
       view={x:(svg.clientWidth-w*k)/2-x*k,y:(svg.clientHeight-h*k)/2-y*k,k};api.view(view);schedule();

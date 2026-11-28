@@ -1,5 +1,20 @@
 export const id=()=>crypto.randomUUID();
 export const point=(x,y)=>({x,y});
+export function renumber(sheet,project,defs){
+  const ordered=sheet.items.filter(o=>o.kind==='symbol').sort((a,b)=>
+    sheet.layout==='horizontal'?a.x-b.x||a.y-b.y:a.y-b.y||a.x-b.x);
+  const used=new Set(project.pages.filter(s=>s!==sheet).flatMap(s=>s.items.map(o=>o.ref)));
+  const owners=new Map(ordered.map(o=>[o.id,o]));
+  const linked=o=>o.coilId&&owners.has(o.coilId);
+  for(const o of ordered.filter(o=>o.locked))used.add(o.ref);
+  for(const o of ordered.filter(o=>!o.locked&&!linked(o))){
+    const prefix=defs.get(o.symbol)?.prefix;
+    if(!prefix)continue;
+    let i=1;while(used.has(prefix+i))i++;
+    o.ref=prefix+i;used.add(o.ref);
+  }
+  for(const o of ordered.filter(o=>!o.locked&&linked(o)))o.ref=owners.get(o.coilId).ref;
+}
 export const page=(name='Лист 1')=>({id:id(),name,format:'∞',landscape:false,grid:10,snap:true,view:{x:0,y:0,k:1},items:[],wires:[],nodes:[]});
 export const project=(name='Новая схема')=>({version:1,id:id(),name,updated:Date.now(),symbols:[],pages:[page()]});
 export function component(def,p,sheet){

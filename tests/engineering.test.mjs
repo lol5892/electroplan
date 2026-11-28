@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {advance} from '../public/automation.mjs';
+import {demoDescriptions,makeDemo} from '../public/examples.mjs';
+import {endpoints,renumber} from '../public/model.mjs';
+import {definitions} from '../public/symbols.mjs';
+import {importProject} from '../public/io.mjs';
+const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
+const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+for(const [n,volts,amps] of [[0,12,.12],[1,24,.24]])test('DC topology '+n,()=>{
+  const r=advance(demo(n).pages[0]);
+  assert.deepEqual(r.errors,[]);assert.deepEqual(r.unsupported,[]);
+  close(r.readings[1].u,volts);close(r.readings[2].i,amps);
+  close(r.readings[0].i,n?-2*amps:-amps);
+  close(r.readings.reduce((total,t)=>total+t.p,0),0);
+});
+test('start, latch, release and stop',()=>{
+  const s=demo(2).pages[0],[,stop,start,coil]=s.items;
+  let r=advance(s);assert.equal(r.active[coil.id],false);
+  r=advance(s,{[start.id]:1},r);assert.equal(r.active[coil.id],true);
+  r=advance(s,{},r);assert.equal(r.active[coil.id],true);
+  r=advance(s,{[stop.id]:0},r);assert.equal(r.active[coil.id],false);
+});
+test('electrical interlock and simultaneous command instability',()=>{
+  const s=demo(3).pages[0],[,sw,,first,sw2,,second]=s.items;
+  const r=advance(s,{[sw.id]:1});
+  const both=advance(s,{[sw.id]:1,[sw2.id]:1},r);
+  assert.equal(both.active[first.id],true);assert.equal(both.active[second.id],false);
+  assert.ok(advance(s,{[sw.id]:1,[sw2.id]:1}).errors.length);
+});
+test('on delay advances only once per step',()=>{
+  const s=demo(4).pages[0],[,sw,timer,,lamp]=s.items,params={[sw.id]:1};
+  let r=advance(s,params,{},999);assert.equal(r.active[timer.id],false);
+  r=advance(s,params,r,1);assert.equal(r.active[timer.id],true);
+  close(r.readings.find(x=>x.id===lamp.id).p,5.76);
+  assert.equal(advance(s,{},r).active[timer.id],false);
+});
+test('shorted source, unsupported component and invalid resistance',()=>{
+  const s=demo(5).pages[0];
+  assert.ok(advance(s,{[s.items[1].id]:1}).errors.length);
+  s.items.push({...s.items[0],id:'unmodeled',ref:'M1',symbol:'motor3'});
+  assert.deepEqual(advance(s).unsupported,['M1']);
+  const loads=demo(0).pages[0];assert.ok(advance(loads,{[loads.items[1].id]:0}).errors.length);
+});
+for(const angle of [15,37,45,90,180,270])test('round trip connected pin at '+angle+' degrees',async()=>{
+  const p=demo(0),s=p.pages[0],o=s.items[0];o.angle=angle;
+  const loaded=await importProject(new Blob([JSON.stringify(p)])),copy=loaded.pages[0];
+  assert.equal(copy.items[0].angle,angle);assert.deepEqual(copy.wires,s.wires);
+  const pos=endpoints(copy)({item:o.id,pin:'1'},definitions(loaded));
+  close(pos.x,o.x-40*Math.cos(angle*Math.PI/180));close(pos.y,o.y-40*Math.sin(angle*Math.PI/180));
+});
+test('renumber preserves device ID and contact relationship',()=>{
+  const p=demo(2),s=p.pages[0];renumber(s,p,definitions(p));
+  assert.equal(s.items[4].ref,s.items[3].ref);assert.equal(s.items[4].coilId,s.items[3].id);
+});
+test('all production files in the offline manifest have matching SRI',async()=>{
+  const root=new URL('../dist/',import.meta.url),sw=await readFile(new URL('sw.js',root),'utf8');
+  const manifest=JSON.parse(sw.match(/const integrity=(\{.*\});/)[1]);
+  for(const [path,sri] of Object.entries(manifest))assert.equal(sri,'sha256-'+createHash('sha256').update(await readFile(new URL(path,root))).digest('base64'));
+  for(const file of ['dc.mjs','automation.mjs','examples.mjs','dc-worker.mjs','app.mjs','index.html'])assert.ok(manifest['./'+file]&&sw.includes("'./"+file+"'"));
+});
