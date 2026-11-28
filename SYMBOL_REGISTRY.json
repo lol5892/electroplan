@@ -201,9 +201,12 @@
   },
   {
     "id": "fuse",
-    "technicalName": "Предохранитель",
+    "technicalName": "Плавкий предохранитель",
     "shortName": "Предохранитель",
-    "synonyms": [],
+    "synonyms": [
+      "плавкая вставка",
+      "FU"
+    ],
     "category": "Электроснабжение",
     "prefix": "FU",
     "terminals": [
@@ -220,12 +223,16 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.727-68",
+      "reference": "Таблица 3, п. 2",
+      "url": "https://meganorm.ru/Data/431/43188.pdf"
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "electricalModel": null,
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   },
   {
     "id": "isolator",
@@ -1091,9 +1098,12 @@
   },
   {
     "id": "diode",
-    "technicalName": "Диод",
+    "technicalName": "Полупроводниковый диод",
     "shortName": "Диод",
-    "synonyms": [],
+    "synonyms": [
+      "выпрямительный диод",
+      "VD"
+    ],
     "category": "Радиоэлектроника",
     "prefix": "VD",
     "terminals": [
@@ -1110,12 +1120,16 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "electricalModel": null,
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   },
   {
     "id": "led",
@@ -1147,9 +1161,11 @@
   },
   {
     "id": "zener",
-    "technicalName": "Стабилитрон",
+    "technicalName": "Односторонний стабилитрон",
     "shortName": "Стабилитрон",
-    "synonyms": [],
+    "synonyms": [
+      "диод Зенера"
+    ],
     "category": "Радиоэлектроника",
     "prefix": "VD",
     "terminals": [
@@ -1166,12 +1182,16 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 4а",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "electricalModel": null,
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   },
   {
     "id": "inductor",
@@ -6436,5 +6456,106 @@
     "electricalModel": null,
     "reviewDate": null,
     "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "tunnelDiode",
+    "technicalName": "Туннельный диод",
+    "shortName": "Туннельный диод",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "А",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "К",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 2",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "varactorDiode",
+    "technicalName": "Варикап (ёмкостной диод)",
+    "shortName": "Варикап",
+    "synonyms": [
+      "диод переменной ёмкости"
+    ],
+    "category": "Радиоэлектроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "А",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "К",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 6",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "schottkyDiode",
+    "technicalName": "Диод Шоттки",
+    "shortName": "Диод Шоттки",
+    "synonyms": [
+      "диод Шотки",
+      "Schottky"
+    ],
+    "category": "Радиоэлектроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "А",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "К",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 9",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   }
 ]

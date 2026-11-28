@@ -18,7 +18,7 @@ const symbol=(id,name,prefix,category,shapes,contacts=pair)=>({id,name,prefix,ca
 const power='Электроснабжение',control='Автоматика',machine='Электрические машины',home='Бытовая электрика',radio='Радиоэлектроника',io='Соединения и измерения';
 export const builtin=[
   ...[1,2,3,4].map(n=>{const rows=Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);return symbol('breaker'+n,'Автомат · '+n+' пол.', 'QF',power,[rect(-23,rows[0]-10,46,n*20),...rows.flatMap(y=>[line(-40,y,-15,y,12,y-7),line(15,y,40,y)])],pins(...rows.flatMap(y=>[[-40,y],[40,y]])));}),
-  symbol('fuse','Предохранитель','FU',power,[line(-40,0,40,0),rect(-18,-8,36,16)]),
+  symbol('fuse','Плавкий предохранитель','FU',power,[line(-40,0,40,0),rect(-18,-8,36,16)]),
   symbol('isolator','Разъединитель','QS',power,[...no,circle(-15,0,3),circle(15,0,3)]),
   symbol('battery','Аккумулятор','GB',power,[line(-40,0,-8,0),line(-8,-17,-8,17),line(8,-9,8,9),line(8,0,40,0)]),
   symbol('supply','Источник питания','G',power,box('DC')),
@@ -56,7 +56,16 @@ export const builtin=[
     ['milliammeter','Миллиамперметр','mA'],['millivoltmeter','Милливольтметр','mV']
   ].map(([i,n,t])=>symbol(i,n,'P',io,[line(-40,0,-20,0),circle(0,0,20),line(20,0,40,0),{...text(0,5,t),anchor:'middle'}])),
   symbol('indicator','Контрольная лампа','HL',io,lamp),
-  ...additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads})
+  ...additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads}),
+  ...[
+    ['tunnelDiode','Туннельный диод',line(0,-10,6,-10,6,10,0,10),6],
+    ['varactorDiode','Варикап',line(12,-10,12,10),12],
+    ['schottkyDiode','Диод Шоттки',line(0,-5,0,-10,6,-10,6,10,12,10,12,5),6]
+  ].map(([id,name,detail,lead])=>symbol(id,name,'VD',radio,[
+    line(-40,0,-12,0),line(-12,-10,6,0,-12,10,-12,-10),
+    ...(id==='varactorDiode'?[line(6,-10,6,10)]:[]),
+    detail,line(lead,0,40,0)
+  ],pins([-40,0,'А'],[40,0,'К'])))
 ];
 export const definitions=p=>new Map([...builtin,...p.symbols].map(d=>[d.id,d]));
 

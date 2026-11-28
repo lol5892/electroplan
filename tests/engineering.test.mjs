@@ -12,6 +12,18 @@ import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('new diode symbols have distinct graphics and connect at the polar terminals',()=>{
+  const ids=['tunnelDiode','varactorDiode','schottkyDiode'];
+  const entries=ids.map(id=>builtin.find(def=>def.id===id));
+  assert.equal(new Set(entries.map(def=>JSON.stringify(def.shapes))).size,ids.length);
+  for(const def of entries){
+    assert.deepEqual(def.pins.map(p=>p.label),['А','К']);
+    for(const pin of def.pins)assert.ok(def.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)));
+    const record=componentRecord(def);
+    assert.equal(record.normativeStatus,'partial');
+    assert.equal(record.electricalModel,null);
+  }
+});
 test('off-delay keeps the relay active until the configured deadline',async()=>{
   const p=demo(demoDescriptions.size-1),s=(await importProject(new Blob([JSON.stringify(p)]))).pages[0];
   const [,sw,timer,,lamp]=s.items;

@@ -4,6 +4,12 @@ const contact=['ГОСТ 2.755-87','Таблица 1 и таблица 10, п. 1
 const winding=['ГОСТ 2.756-76','Таблица 1, пп. 1–2, таблица 2, п. 2','https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf'];
 const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Standart/2.728-74.pdf'];
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
+const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
+const audited={
+  fuse:['ГОСТ 2.727-68','Таблица 3, п. 2','https://meganorm.ru/Data/431/43188.pdf'],
+  diode:semiconductor('1'),zener:semiconductor('4а'),
+  tunnelDiode:semiconductor('2'),varactorDiode:semiconductor('6'),schottkyDiode:semiconductor('9')
+};
 const instruments=new Set(['ohmmeter','megohmmeter','frequencyMeter','phaseAngleMeter','milliammeter','millivoltmeter']);
 const names={
   no:['Замыкающий контакт','Контакт НО',['нормально открытый контакт','NO','НО']],
@@ -14,6 +20,11 @@ const names={
   start:['Кнопочный выключатель «Пуск» с замыкающим контактом','Кнопка «Пуск»',['пуск','кнопка НО']],
   stop:['Кнопочный выключатель «Стоп» с размыкающим контактом','Кнопка «Стоп»',['стоп','кнопка НЗ']],
   emergency:['Кнопочный выключатель аварийного останова','Аварийный останов',['аварийная кнопка','аварийный стоп','грибок']],
+  fuse:['Плавкий предохранитель','Предохранитель',['плавкая вставка','FU']],
+  diode:['Полупроводниковый диод','Диод',['выпрямительный диод','VD']],
+  zener:['Односторонний стабилитрон','Стабилитрон',['диод Зенера']],
+  varactorDiode:['Варикап (ёмкостной диод)','Варикап',['диод переменной ёмкости']],
+  schottkyDiode:['Диод Шоттки','Диод Шоттки',['диод Шотки','Schottky']],
   rcd:['Устройство защитного отключения','УЗО',['УЗО','RCD']],
   plc:['Программируемый логический контроллер','ПЛК',['ПЛК','PLC']],
   vfd1:['Преобразователь частоты с однофазным входом','ПЧ, однофазный вход',['однофазный преобразователь','частотник','VFD']],
@@ -30,7 +41,7 @@ export function componentRecord(def){
     ['Автоматический выключатель, '+poles+(poles==='1'?' полюс':' полюса'),'Автоматический выключатель',['автомат','выключатель',name]]:
     [name,name,[]]);
   const source=['no','nc','change'].includes(id)?contact:id==='coil'?winding:
-    ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:null;
+    ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:audited[id]??null;
   return {
     id,technicalName,shortName,synonyms,
     category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),
