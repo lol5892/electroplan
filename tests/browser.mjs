@@ -25,7 +25,8 @@ try{
     await button('Компонент').tap();
   const search=page.getByRole('searchbox',{name:'Поиск обозначений'});
   await search.fill('трехфазный преобразователь');
-  assert.ok(await page.locator('.catalog .symbol').count()>0);
+  assert.equal(await page.getByRole('button',{name:'Преобразователь частоты с трёхфазным входом',exact:true}).count(),1);
+  assert.equal(await page.getByRole('button',{name:'Преобразователь частоты с однофазным входом',exact:true}).count(),0);
   await search.fill('резистор');
   await button('В избранное: Резистор').tap();
   await button('Избранное').tap();

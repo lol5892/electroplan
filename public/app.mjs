@@ -101,7 +101,7 @@ function catalog(insert){
   const category=d=>({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[d.category]??d.category??'Личная библиотека');
   const groups=[...new Set(defs.map(category))];
   let group='',list=false;
-  const aliases={coil:'катушка контактор пускатель',no:'но замыкающий',nc:'нз размыкающий',breaker1:'автомат выключатель',battery:'аккумулятор батарея',resistor:'сопротивление',lamp:'индикатор лампочка'};
+  const aliases={vfd3:'трёхфазный преобразователь частоты частотник vfd',vfd1:'однофазный преобразователь частоты частотник vfd',coil:'катушка контактор пускатель',no:'но замыкающий',nc:'нз размыкающий',breaker1:'автомат выключатель',battery:'аккумулятор батарея',resistor:'сопротивление',lamp:'индикатор лампочка'};
   const normalize=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е');
   let tab='all';
   function refresh(){
