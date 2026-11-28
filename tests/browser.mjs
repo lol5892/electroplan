@@ -26,7 +26,14 @@ try{
   }
     await button('Компонент').tap();
   const search=page.getByRole('searchbox',{name:'Поиск обозначений'});
+  const total=definitions(project()).size;
+  await page.getByRole('heading',{name:'Библиотека компонентов · '+total}).waitFor();
+  assert.equal(await page.locator('.catalog-number').count(),total);
+  const converter=button('Преобразователь частоты с трёхфазным входом');
+  const originalNumber=await converter.locator('.catalog-number').textContent();
   await search.fill('трехфазный преобразователь');
+  assert.equal(await converter.locator('.catalog-number').textContent(),originalNumber);
+  assert.equal(await page.locator('.catalog-count').textContent(),'Найдено: 1');
   assert.equal(await page.getByRole('button',{name:'Преобразователь частоты с трёхфазным входом',exact:true}).count(),1);
   assert.equal(await page.getByRole('button',{name:'Преобразователь частоты с однофазным входом',exact:true}).count(),0);
   await search.fill('резистор');

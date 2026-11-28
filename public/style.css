@@ -75,3 +75,5 @@ dialog{max-height:min(calc(100dvh - env(safe-area-inset-top) - 8px),var(--visibl
 .catalog-card .favorite{min-width:44px;min-height:44px}
 
 .sim-preview svg{display:block;background:white;width:100%;max-height:50dvh;touch-action:none}.sim-time{display:block;padding:8px}
+
+.catalog-number{display:block;font-variant-numeric:tabular-nums;opacity:.75}.catalog-count{display:block;margin-block:8px;font-size:.85rem}.category-options{display:grid;gap:4px}.category-options button{min-height:44px;margin:2px}.library-stats{display:grid;grid-template-columns:1fr auto;gap:6px}.library-stats dd{margin:0;font-variant-numeric:tabular-nums}

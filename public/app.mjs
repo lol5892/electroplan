@@ -92,39 +92,62 @@ function projectMenu(p){
     if(a==='delete')confirmAction('Удалить проект «'+p.name+'»?',async()=>{try{await remove(p.id);projects=projects.filter(x=>x.id!==p.id);home();}catch(e){notice(e.message);}});
   });
 }
-const appVersion='0.2-dev.1';
+const appVersion='0.2-dev.2';
 let updateStatus='Проверка обновлений запускается';
 function showUpdateStatus(status){
   updateStatus=status;
   const output=by('[data-update-status]',modal);
   if(output)output.textContent=status;
 }
+function libraryEntries(projectSymbols=[]){
+  return [...new Map([...builtin,...library,...projectSymbols].map(def=>[def.id,def])).values()];
+}
 function settings(){
-  dialog('Настройки',buttons([['dark','Тёмная тема'],['light','Светлая тема']])+'<p>ElectroPlan v'+appVersion+'</p><p role="status" data-update-status>'+esc(updateStatus)+'</p><p>Установка на iPhone через Safari: «Поделиться» → «На экран Домой».</p>',a=>{
+  const records=libraryEntries().map(componentRecord);
+  const count=predicate=>records.filter(predicate).length;
+  const stats=[['Всего компонентов',records.length],
+    ['Полностью проверено по ГОСТ',count(r=>r.normativeStatus==='verified'&&r.source?.edition.startsWith('ГОСТ'))],
+    ['Частично проверено',count(r=>r.normativeStatus==='partial')],
+    ['Не проверено',count(r=>r.normativeStatus==='unreviewed')],
+    ['Поддерживают симуляцию',count(r=>r.electricalModel)]];
+  const statistics='<details><summary>Статистика библиотеки</summary><dl class="library-stats">'+stats.map(([label,n])=>'<dt>'+label+'</dt><dd>'+n+'</dd>').join('')+'</dl></details>';
+  dialog('Настройки',buttons([['dark','Тёмная тема'],['light','Светлая тема']])+'<p>ElectroPlan v'+appVersion+'</p><p role="status" data-update-status>'+esc(updateStatus)+'</p>'+statistics+'<p>Установка на iPhone через Safari: «Поделиться» → «На экран Домой».</p>',a=>{
     theme=a;document.documentElement.dataset.theme=a;put('theme',a).catch(()=>{});modal.close();
   });
 }
 function catalog(insert){
-  const defs=insert?[...definitions(active.value).values()]:[...builtin,...library];
+  const defs=libraryEntries(insert?active.value.symbols:[]);
+  const numbers=new Map(defs.map((d,i)=>[d.id,'№'+String(i+1).padStart(3,'0')]));
   const byId=new Map(defs.map(d=>[d.id,d]));
   const records=new Map(defs.map(d=>[d.id,componentRecord(d)]));
   const category=d=>records.get(d.id).category;
   const groups=[...new Set(defs.map(category))];
-  let group='',list=false;
+  const subcategory=d=>d.subcategory||'Префикс '+d.prefix;
+  const picker=[{label:'Все',count:defs.length}];
+  for(const group of groups){
+    const members=defs.filter(d=>category(d)===group);
+    picker.push({group,label:group,count:members.length});
+    for(const sub of new Set(members.map(subcategory))){
+      picker.push({group,sub,label:sub,count:members.filter(d=>subcategory(d)===sub).length});
+    }
+  }
+  let group='',sub='',list=false;
   const normalize=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е');
   let tab='all';
   function refresh(){
     const terms=normalize(by('input',modal).value).trim().split(/\s+/);
     by('.catalog',modal).classList.toggle('list-view',list);
     const source=tab==='recent'?recent.map(id=>byId.get(id)).filter(Boolean):defs;
-    by('.catalog',modal).innerHTML=source.filter(d=>
+    const matches=source.filter(d=>
       (tab!=='favorites'||favorites.has(d.id))&&
-      (!group||category(d)===group)&&
-      terms.every(term=>normalize([d.name,d.prefix,category(d),records.get(d.id).technicalName,...records.get(d.id).synonyms].join(' ')).includes(term))
-    ).map(d=>{
+      (!group||category(d)===group)&&(!sub||subcategory(d)===sub)&&
+      terms.every(term=>normalize([numbers.get(d.id),d.name,d.prefix,category(d),records.get(d.id).technicalName,...records.get(d.id).synonyms].join(' ')).includes(term))
+    );
+    by('.catalog-count',modal).textContent='Найдено: '+matches.length;
+    by('.catalog',modal).innerHTML=matches.map(d=>{
       const checked=favorites.has(d.id);
       return '<article class="catalog-card">'+btn('sym:'+d.id,d.name,
-        '<svg viewBox="-65 -70 130 140" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
+        '<svg viewBox="-65 -70 130 140" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span><small class="catalog-number">'+numbers.get(d.id)+'</small>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
         '<button type="button" class="favorite" aria-pressed="'+checked+'" aria-label="'+esc((checked?'Убрать из избранного: ':'В избранное: ')+d.name)+'" data-action="favorite:'+esc(d.id)+'">'+(checked?'★':'☆')+'</button>'+btn('info:'+d.id,'Сведения: '+d.name,'ⓘ','favorite')+'</article>';
     }).join('')||'<p>Компоненты не найдены.</p>';
     for(const button of modal.querySelectorAll('.catalog-tabs button')){
@@ -133,9 +156,19 @@ function catalog(insert){
       button.setAttribute('aria-pressed',selected);
     }
   }
-  dialog('Библиотека компонентов','<div class="filters"><input type="search" placeholder="Поиск обозначений" aria-label="Поиск обозначений"></div><details class="category-picker"><summary>Категория · <span>Все</span></summary>'+buttons([['group:','Все ('+defs.length+')'],...groups.map((g,i)=>['group:'+i,g+' ('+defs.filter(d=>category(d)===g).length+')'])])+'</details><div>'+btn('layout','Список / сетка')+'</div><div class="catalog-tabs">'+buttons([['tab:all','Все'],['tab:favorites','Избранное'],['tab:recent','Недавние']])+'</div>'+(insert?field('placementAngle','Угол размещения, °',0,'number'):'')+btn('custom','Создать обозначение')+'<div class="catalog"></div>',a=>{
+  dialog('Библиотека компонентов · '+defs.length,'<div class="filters"><input type="search" placeholder="Поиск обозначений" aria-label="Поиск обозначений"></div><details class="category-picker"><summary>Категория · <span>Все</span></summary>'+'<div class="category-options">'+picker.filter(p=>!p.sub).map(p=>{
+    const i=picker.indexOf(p);
+    const item=btn('group:'+i,p.label+' ('+p.count+')');
+    const children=picker.filter(child=>child.sub&&child.group===p.group);
+    return children.length?'<details><summary>'+esc(p.label)+' ('+p.count+')</summary>'+item+children.map(child=>btn('group:'+picker.indexOf(child),child.label+' ('+child.count+')')).join('')+'</details>':item;
+  }).join('')+'</div>'+'</details><div>'+btn('layout','Список / сетка')+'</div><div class="catalog-tabs">'+buttons([['tab:all','Все'],['tab:favorites','Избранное'],['tab:recent','Недавние']])+'</div>'+(insert?field('placementAngle','Угол размещения, °',0,'number'):'')+btn('custom','Создать обозначение')+'<output class="catalog-count" aria-live="polite"></output><div class="catalog"></div>',a=>{
     if(a==='layout'){list=!list;refresh();return;}
-    if(a.startsWith('group:')){const i=a.slice(6);group=i===''?'':groups[Number(i)];by('.category-picker span',modal).textContent=group||'Все';by('details',modal).open=false;refresh();return;}
+    if(a.startsWith('group:')){
+      const entry=picker[Number(a.slice(6))];
+      group=entry.group??'';sub=entry.sub??'';
+      by('.category-picker > summary span',modal).textContent=entry.label+' ('+entry.count+')';
+      by('.category-picker',modal).open=false;refresh();return;
+    }
     if(a==='custom'){custom(insert);return;}
     if(a.startsWith('tab:')){tab=a.slice(4);refresh();return;}
     if(a.startsWith('info:')){const def=byId.get(a.slice(5));if(def)symbolDetail(def,insert);return;}
