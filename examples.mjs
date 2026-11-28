@@ -14,15 +14,28 @@ const demos=[
   ['Задержка включения','Замкните выключатель. Через 1 с модельного времени включится лампа.',[
     ['battery','P','N'],['switch','P','A'],['timer','A','N'],['no','P','B',2],['lamp','B','N']]],
   ['Замыкание источника','Замкните выключатель для проверки диагностики короткого замыкания.',[
-    ['battery','P','N'],['switch','P','N']]]
+    ['battery','P','N'],['switch','P','N']]],
+  ['Сигнальная лампа с выключателем','При включении выключателя на лампе 24 В. Лампа моделируется сопротивлением 100 Ом.',[
+    ['battery','P','N'],['switch','P','L'],['lamp','L','N']]],
+  ['Управление контактором','Выключатель подаёт питание на катушку. Вспомогательный контакт включает лампу.',[
+    ['battery','P','N'],['switch','P','A'],['coil','A','N'],['no','P','B',2],['lamp','B','N']]],
+  ['Управление концевым выключателем','Роликовый концевой выключатель замыкает цепь сигнальной лампы.',[
+    ['battery','P','N'],['roller','P','L'],['lamp','L','N']]],
+  ['Аварийная остановка','Зафиксированный аварийный выключатель размыкает питание катушки и гасит лампу.',[
+    ['battery','P','N'],['emergency','P','A'],['coil','A','N'],['no','P','B',2],['lamp','B','N']]],
+  ['Пуск и стоп без самоподхвата','Катушка включена только пока удерживается Пуск и замкнута цепь Стоп.',[
+    ['battery','P','N'],['stop','P','A'],['start','A','B'],['coil','B','N']]],
+  ['Задержка отключения','После размыкания выключателя лампа горит ещё 1 с модельного времени.',[
+    ['battery','P','N'],['switch','P','A'],['timer','A','N',null,'off'],['no','P','B',2],['lamp','B','N']]]
 ];
 export const demoDescriptions=new Map(demos.map(([name,description])=>[name,description]));
 export function makeDemo(name){
   const def=demos.find(row=>row[0]===name);
   if(!def)return;
   const p=project(name),s=p.pages[0],symbols=definitions(p),nets=new Map();
-  for(const [i,[type,a,b]] of def[2].entries()){
+  for(const [i,[type,a,b,,timerMode]] of def[2].entries()){
     const o=component(symbols.get(type),point(120+i%3*200,100+Math.floor(i/3)*130),p.pages);
+    if(timerMode)o.timerMode=timerMode;
     s.items.push(o);
     for(const [n,net] of [a,b].entries()){
       const end={item:o.id,pin:String(n+1)};
@@ -32,6 +45,6 @@ export function makeDemo(name){
       }else nets.set(net,{end,x:o.x+(n?60:-60),y:o.y,lane:35+nets.size*10});
     }
   }
-  def[2].forEach((row,i)=>{if(row[3]!==undefined)s.items[i].coilId=s.items[row[3]].id;});
+  def[2].forEach((row,i)=>{if(Number.isInteger(row[3]))s.items[i].coilId=s.items[row[3]].id;});
   return p;
 }

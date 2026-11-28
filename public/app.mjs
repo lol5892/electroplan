@@ -319,11 +319,13 @@ function properties(){
   const fields=symbol?props:wire?[['label','Маркировка'],['number','Номер провода'],['section','Сечение'],['material','Материал']]:o.kind==='text'?[['text','Текст']]:[];
   const def=symbol?definitions(active.value).get(o.symbol):null;
   const link=symbol&&contactTypes.has(o.symbol)?'<label>Катушка на листе<select name="coilId"><option value="">Выберите катушку</option>'+s.items.filter(x=>coilTypes.has(x.symbol)).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===o.coilId?'selected':'')+'>'+esc(x.ref)+'</option>').join('')+'</select></label>':'';
-  dialog('Свойства',link+fields.map(([a,b])=>field(a,b,o[a])).join('')+field('color','Цвет',o.color??'#202c40','color')+field('width','Толщина линии',o.width??2,'number')+
+  const timer=o.symbol==='timer'?'<label>Режим таймера<select name="timerMode"><option value="on">Задержка включения</option><option value="off" '+(o.timerMode==='off'?'selected':'')+'>Задержка отключения</option></select></label>'+field('delayMs','Задержка, мс',o.delayMs??1000,'number'):'';
+  dialog('Свойства',link+timer+fields.map(([a,b])=>field(a,b,o[a])).join('')+field('color','Цвет',o.color??'#202c40','color')+field('width','Толщина линии',o.width??2,'number')+
     (symbol?field('size','Масштаб символа',o.size,'number')+field('angle','Поворот, °',o.angle,'number')+def.pins.map(p=>field('pin-'+p.id,'Вывод '+p.label,o.pinLabels?.[p.id]??p.label)).join(''):'')+
     (wire?field('via','Точки маршрута x,y; x,y',o.via.map(p=>p.x+','+p.y).join('; ')):'')+buttons([['apply','Сохранить']]),a=>{
     if(a!=='apply'||locked){if(locked)notice('Элемент заблокирован');return;}
     const values=Object.fromEntries([...modal.querySelectorAll('input')].map(i=>[i.name,i.value]));
+    if(timer&&(!values.delayMs.trim()||!Number.isFinite(Number(values.delayMs))||Number(values.delayMs)<0)){notice('Укажите неотрицательную задержку');return;}
     let via;
     if(wire){
       via=values.via.trim()?values.via.split(';').map(pair=>pair.split(',').map(x=>x.trim())):[];
@@ -331,6 +333,7 @@ function properties(){
     }
     edit(s=>{
       const target=[...s.items,...s.wires].find(v=>v.id===o.id);
+      if(timer){target.timerMode=by('[name=timerMode]',modal).value;target.delayMs=Number(values.delayMs);}
       if(link)target.coilId=by('[name=coilId]',modal).value;
       for(const [k] of fields)target[k]=values[k];
       target.color=values.color;target.width=Math.max(.25,Math.min(30,Number(values.width)||2));

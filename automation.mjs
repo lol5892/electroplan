@@ -37,8 +37,13 @@ export function advance(sheet,values={},previous={},dt=0){
     for(const coil of coils){
       const rated=coil.coilVolts??24,delay=coil.symbol==='timer'?(coil.delayMs??1000):0;
       const on=Number.isFinite(rated)&&rated>0&&Math.abs(readings.get(coil.id)?.u??0)>=rated*.999999;
-      elapsed[coil.id]=on?(previous.elapsed?.[coil.id]??0)+dt:0;
-      next[coil.id]=on&&elapsed[coil.id]>=delay;
+      if(coil.symbol==='timer'&&coil.timerMode==='off'){
+        elapsed[coil.id]=on?0:(previous.elapsed?.[coil.id]??0)+dt;
+        next[coil.id]=on||Boolean(previous.active?.[coil.id]&&elapsed[coil.id]<delay);
+      }else{
+        elapsed[coil.id]=on?(previous.elapsed?.[coil.id]??0)+dt:0;
+        next[coil.id]=on&&elapsed[coil.id]>=delay;
+      }
     }
     if(r.errors.length||coils.every(o=>!!active[o.id]===next[o.id]))return {...r,active:next,elapsed};
     if(seen.has(state))return {...r,errors:[...r.errors,'Неустойчивое переключение контактов'],active:{},elapsed:{}};

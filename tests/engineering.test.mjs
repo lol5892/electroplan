@@ -12,6 +12,22 @@ import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('off-delay keeps the relay active until the configured deadline',async()=>{
+  const p=demo(demoDescriptions.size-1),s=(await importProject(new Blob([JSON.stringify(p)]))).pages[0];
+  const [,sw,timer,,lamp]=s.items;
+  assert.equal(timer.timerMode,'off');
+  let r=advance(s,{[sw.id]:1});assert.equal(r.active[timer.id],true);
+  r=advance(s,{[sw.id]:0},r,999);assert.equal(r.active[timer.id],true);
+  close(r.readings.find(x=>x.id===lamp.id).u,24);
+  r=advance(s,{[sw.id]:0},r,1);assert.equal(r.active[timer.id],false);
+});
+test('new automation examples switch their load or actuator',()=>{
+  for(const [n,control,output] of [[6,1,2],[7,1,4],[8,1,2],[9,1,4],[10,2,3]]){
+    const s=demo(n).pages[0];
+    const read=value=>advance(s,{[s.items[control].id]:value}).readings.find(x=>x.id===s.items[output].id)?.u??0;
+    close(read(1),24);close(read(0),0);
+  }
+});
 test('catalog registry keeps all stable IDs and separates models from review status',()=>{
   const rows=builtin.map(componentRecord);
   assert.equal(new Set(rows.map(r=>r.id)).size,builtin.length);
