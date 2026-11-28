@@ -12,9 +12,24 @@ import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('cabinet blocks preserve released catalog order and expose distinct terminal roles',()=>{
+  const additions=builtin.slice(208);
+  assert.equal(additions.length,42);
+  assert.equal(new Set(additions.map(d=>JSON.stringify(d.shapes))).size,42);
+  for(const def of additions){
+    const record=componentRecord(def);
+    assert.ok(record.source?.url.startsWith('https://'));
+    assert.equal(record.normativeStatus,'unreviewed');
+    for(const pin of def.pins)assert.ok(def.shapes.some(shape=>shape.points?.some(p=>p.x===pin.x&&p.y===pin.y)),def.id);
+  }
+  const get=id=>additions.find(d=>d.id==='cabinet-'+id);
+  assert.ok(get('rcbo-4').shapes.some(s=>s.text==='IΔ / I>'));
+  assert.ok(get('rccb-4').shapes.some(s=>s.text==='IΔ'));
+  assert.equal(get('thermal-dual-signal').pins.filter(p=>/^(95|96|97|98)$/.test(p.label)).length,4);
+});
 test('magnetic component additions keep legacy numbering and connect every terminal',()=>{
   const lastLegacy=builtin.findIndex(d=>d.id==='schottkyDiode');
-  const added=builtin.slice(lastLegacy+1);
+  const added=builtin.slice(lastLegacy+1,lastLegacy+13);
   assert.equal(lastLegacy,195);
   assert.equal(added.length,12);
   assert.equal(new Set(added.map(d=>JSON.stringify(d.shapes))).size,12);

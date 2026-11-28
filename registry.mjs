@@ -55,11 +55,14 @@ export function componentRecord(def){
     id,technicalName,shortName,synonyms,
     category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),
     prefix,terminals:pins.map(({id,label,x,y})=>({id,label,x,y})),
-    source:source?{edition:source[0],reference:source[1],url:source[2]}:null,
+    source:source?{edition:source[0],reference:source[1],url:source[2]}:def.catalogReference?
+      {edition:'Документация производителя',...def.catalogReference}:null,
     normativeStatus:source?'partial':'unreviewed',
     terminalStatus:'unreviewed',
     electricalModel:modelFor(id)??null,
     reviewDate:source?'2026-11-28':null,
-    limitations:source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':'Нормативная сверка не завершена.'
+    limitations:source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':def.catalogReference?
+      'Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена.':
+      'Нормативная сверка не завершена.'
   };
 }

@@ -8167,5 +8167,2261 @@
     "electricalModel": null,
     "reviewDate": "2026-11-28",
     "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "cabinet-isw-1",
+    "technicalName": "Выключатель-разъединитель, 1P",
+    "shortName": "Выключатель-разъединитель, 1P",
+    "synonyms": [],
+    "category": "Коммутационные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · iSW",
+      "url": "https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-isw-2",
+    "technicalName": "Выключатель-разъединитель, 2P",
+    "shortName": "Выключатель-разъединитель, 2P",
+    "synonyms": [],
+    "category": "Коммутационные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "2",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · iSW",
+      "url": "https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-isw-3",
+    "technicalName": "Выключатель-разъединитель, 3P",
+    "shortName": "Выключатель-разъединитель, 3P",
+    "synonyms": [],
+    "category": "Коммутационные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "2",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "5",
+        "label": "4",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · iSW",
+      "url": "https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-isw-4",
+    "technicalName": "Выключатель-разъединитель, 4P",
+    "shortName": "Выключатель-разъединитель, 4P",
+    "synonyms": [],
+    "category": "Коммутационные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "7",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "2",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "4",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "6",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "8",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · iSW",
+      "url": "https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-fuse-isolator-1p",
+    "technicalName": "Выключатель-разъединитель с предохранителями, 1P",
+    "shortName": "Выключатель-разъединитель с предохранителями, 1P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Eaton xPole · Switch-Disconnector-Fuse D0",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/eaton-xpole-catalog-en-be-lr.pdf"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-fuse-isolator-1pn",
+    "technicalName": "Выключатель-разъединитель с предохранителями, 1P+N",
+    "shortName": "Выключатель-разъединитель с предохранителями, 1P+N",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "N↑",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "2",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "N↓",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Eaton xPole · Switch-Disconnector-Fuse D0",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/eaton-xpole-catalog-en-be-lr.pdf"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-fuse-isolator-2p",
+    "technicalName": "Выключатель-разъединитель с предохранителями, 2P",
+    "shortName": "Выключатель-разъединитель с предохранителями, 2P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "2",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Eaton xPole · Switch-Disconnector-Fuse D0",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/eaton-xpole-catalog-en-be-lr.pdf"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-fuse-isolator-3p",
+    "technicalName": "Выключатель-разъединитель с предохранителями, 3P",
+    "shortName": "Выключатель-разъединитель с предохранителями, 3P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "2",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "5",
+        "label": "4",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Eaton xPole · Switch-Disconnector-Fuse D0",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/eaton-xpole-catalog-en-be-lr.pdf"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-fuse-isolator-3pn",
+    "technicalName": "Выключатель-разъединитель с предохранителями, 3P+N",
+    "shortName": "Выключатель-разъединитель с предохранителями, 3P+N",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "N↑",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "2",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "4",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "6",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "N↓",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Eaton xPole · Switch-Disconnector-Fuse D0",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/eaton-xpole-catalog-en-be-lr.pdf"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-rcbo-2",
+    "technicalName": "Автоматический выключатель дифференциального тока, 2P",
+    "shortName": "Автоматический выключатель дифференциального тока, 2P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "2",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti9 iC60 RCBO · D384245",
+      "url": "https://www.se.com/uk/en/download/document/D384245/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-rcbo-3",
+    "technicalName": "Автоматический выключатель дифференциального тока, 3P",
+    "shortName": "Автоматический выключатель дифференциального тока, 3P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "2",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "5",
+        "label": "4",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti9 iC60 RCBO · D384245",
+      "url": "https://www.se.com/uk/en/download/document/D384245/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-rcbo-4",
+    "technicalName": "Автоматический выключатель дифференциального тока, 4P",
+    "shortName": "Автоматический выключатель дифференциального тока, 4P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "7",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "2",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "4",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "6",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "8",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti9 iC60 RCBO · D384245",
+      "url": "https://www.se.com/uk/en/download/document/D384245/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-rccb-4",
+    "technicalName": "Выключатель дифференциального тока без защиты от сверхтока, 4P",
+    "shortName": "Выключатель дифференциального тока без защиты от сверхтока, 4P",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "N↑",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "T1",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "T2",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "T3",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "N↓",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · iID, 4P",
+      "url": "https://shop.se.com/pro/om/en/category/acti-9-residual-current-devices-rcds-381/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-ladn13",
+    "technicalName": "Блок вспомогательных контактов контактора, 1 НО / 3 НЗ",
+    "shortName": "Блок вспомогательных контактов контактора, 1 НО / 3 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "21",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "31",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "41",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "14",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "22",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "32",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "42",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "LADN13",
+      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-ladn22",
+    "technicalName": "Блок вспомогательных контактов контактора, 2 НО / 2 НЗ",
+    "shortName": "Блок вспомогательных контактов контактора, 2 НО / 2 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "23",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "31",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "41",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "14",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "24",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "32",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "42",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "LADN22",
+      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-ladn40",
+    "technicalName": "Блок вспомогательных контактов контактора, 4 НО / 0 НЗ",
+    "shortName": "Блок вспомогательных контактов контактора, 4 НО / 0 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "23",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "33",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "43",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "14",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "24",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "34",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "44",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "LADN40",
+      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-ladn04",
+    "technicalName": "Блок вспомогательных контактов контактора, 0 НО / 4 НЗ",
+    "shortName": "Блок вспомогательных контактов контактора, 0 НО / 4 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "11",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "21",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "31",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "41",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "12",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "22",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "32",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "42",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "LADN04",
+      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-ladn31",
+    "technicalName": "Блок вспомогательных контактов контактора, 3 НО / 1 НЗ",
+    "shortName": "Блок вспомогательных контактов контактора, 3 НО / 1 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "23",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "33",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "41",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "14",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "24",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "34",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "42",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "LADN31",
+      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-zbe203",
+    "technicalName": "Контактный блок кнопочного поста, 2 НО / 0 НЗ",
+    "shortName": "Контактный блок кнопочного поста, 2 НО / 0 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "SB",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "23",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "14",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "24",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "ZBE203",
+      "url": "https://www.se.com/us/en/faqs/FA321024/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-zbe204",
+    "technicalName": "Контактный блок кнопочного поста, 0 НО / 2 НЗ",
+    "shortName": "Контактный блок кнопочного поста, 0 НО / 2 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "SB",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "11",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "21",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "12",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "22",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "ZBE204",
+      "url": "https://www.se.com/us/en/faqs/FA321024/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-zbe205",
+    "technicalName": "Контактный блок кнопочного поста, 1 НО / 1 НЗ",
+    "shortName": "Контактный блок кнопочного поста, 1 НО / 1 НЗ",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "SB",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "21",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "14",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "22",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "ZBE205",
+      "url": "https://www.se.com/us/en/faqs/FA321024/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-of",
+    "technicalName": "Контакт положения автоматического выключателя",
+    "shortName": "Контакт положения автоматического выключателя",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "C",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "NC",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "NO",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · электрические аксессуары",
+      "url": "https://download.se.com/files?p_Doc_Ref=CA909006NL&p_File_Ext=.PDF"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-sd",
+    "technicalName": "Контакт сигнализации аварийного отключения",
+    "shortName": "Контакт сигнализации аварийного отключения",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "C",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "NC",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "NO",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · электрические аксессуары",
+      "url": "https://download.se.com/files?p_Doc_Ref=CA909006NL&p_File_Ext=.PDF"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-of-sd",
+    "technicalName": "Блок контактов положения и аварийного отключения",
+    "shortName": "Блок контактов положения и аварийного отключения",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "OF:C",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "SD:C",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "OF:NC",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "4",
+        "label": "OF:NO",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "5",
+        "label": "SD:NC",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "6",
+        "label": "SD:NO",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · электрические аксессуары",
+      "url": "https://download.se.com/files?p_Doc_Ref=CA909006NL&p_File_Ext=.PDF"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-mx",
+    "technicalName": "Независимый расцепитель",
+    "shortName": "Независимый расцепитель",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "Y",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U1",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "U2",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · электрические аксессуары",
+      "url": "https://download.se.com/files?p_Doc_Ref=CA909006NL&p_File_Ext=.PDF"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-mn",
+    "technicalName": "Расцепитель минимального напряжения",
+    "shortName": "Расцепитель минимального напряжения",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "Y",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U1",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "U2",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Acti 9 · электрические аксессуары",
+      "url": "https://download.se.com/files?p_Doc_Ref=CA909006NL&p_File_Ext=.PDF"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-phase-order",
+    "technicalName": "Реле контроля чередования и обрыва фаз",
+    "shortName": "Реле контроля чередования и обрыва фаз",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "C",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "5",
+        "label": "NC",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "NO",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Harmony · семейства реле контроля",
+      "url": "https://download.se.com/files?p_Doc_Ref=NRNT_NRNT7_E173076_Control"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-phase-window",
+    "technicalName": "Трёхфазное реле контроля напряжения",
+    "shortName": "Трёхфазное реле контроля напряжения",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "C1",
+        "x": 57,
+        "y": -27.5
+      },
+      {
+        "id": "5",
+        "label": "NC1",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "NO1",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "C2",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "NC2",
+        "x": 57,
+        "y": 16.5
+      },
+      {
+        "id": "9",
+        "label": "NO2",
+        "x": 57,
+        "y": 27.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Harmony · семейства реле контроля",
+      "url": "https://download.se.com/files?p_Doc_Ref=NRNT_NRNT7_E173076_Control"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-overvoltage",
+    "technicalName": "Реле максимального напряжения",
+    "shortName": "Реле максимального напряжения",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "U2",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "C",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "4",
+        "label": "NC",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "NO",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Harmony · семейства реле контроля",
+      "url": "https://download.se.com/files?p_Doc_Ref=NRNT_NRNT7_E173076_Control"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-undervoltage",
+    "technicalName": "Реле минимального напряжения",
+    "shortName": "Реле минимального напряжения",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "U2",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "C",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "4",
+        "label": "NC",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "NO",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Harmony · семейства реле контроля",
+      "url": "https://download.se.com/files?p_Doc_Ref=NRNT_NRNT7_E173076_Control"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-spd-tt-single",
+    "technicalName": "Устройство защиты от импульсных перенапряжений, 1+1",
+    "shortName": "Устройство защиты от импульсных перенапряжений, 1+1",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "FV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "PE",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "DEHNguard modular · топологии TT/TN",
+      "url": "https://www.dehn-international.com/en-INT/store/f/295255/dehnguard-modular-7f1140c5"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-spd-tt-three",
+    "technicalName": "Устройство защиты от импульсных перенапряжений, 3+1",
+    "shortName": "Устройство защиты от импульсных перенапряжений, 3+1",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "FV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "N",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "PE",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "DEHNguard modular · топологии TT/TN",
+      "url": "https://www.dehn-international.com/en-INT/store/f/295255/dehnguard-modular-7f1140c5"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-spd-tn-three",
+    "technicalName": "Устройство защиты от импульсных перенапряжений, 4+0",
+    "shortName": "Устройство защиты от импульсных перенапряжений, 4+0",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "FV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "N",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "PE",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "DEHNguard modular · топологии TT/TN",
+      "url": "https://www.dehn-international.com/en-INT/store/f/295255/dehnguard-modular-7f1140c5"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-spd-tt-three-remote",
+    "technicalName": "Устройство защиты от импульсных перенапряжений, 3+1 с сигнальным контактом",
+    "shortName": "Устройство защиты от импульсных перенапряжений, 3+1 с сигнальным контактом",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "FV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -16.5
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "4",
+        "label": "N",
+        "x": -57,
+        "y": 16.5
+      },
+      {
+        "id": "5",
+        "label": "PE",
+        "x": 57,
+        "y": -16.5
+      },
+      {
+        "id": "6",
+        "label": "C",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "7",
+        "label": "NC",
+        "x": 57,
+        "y": 5.5
+      },
+      {
+        "id": "8",
+        "label": "NO",
+        "x": 57,
+        "y": 16.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "DEHNguard modular · топологии TT/TN",
+      "url": "https://www.dehn-international.com/en-INT/store/f/295255/dehnguard-modular-7f1140c5"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-starter-direct",
+    "technicalName": "Пускатель прямого пуска двигателя",
+    "shortName": "Пускатель прямого пуска двигателя",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -22
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "A1",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "5",
+        "label": "A2",
+        "x": -57,
+        "y": 22
+      },
+      {
+        "id": "6",
+        "label": "T1",
+        "x": 57,
+        "y": -22
+      },
+      {
+        "id": "7",
+        "label": "T2",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "8",
+        "label": "T3",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "9",
+        "label": "95",
+        "x": 57,
+        "y": 11
+      },
+      {
+        "id": "10",
+        "label": "96",
+        "x": 57,
+        "y": 22
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "TeSys Deca · силовые и управляющие выводы",
+      "url": "https://download.se.com/files?p_Doc_Ref=S1A72877"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-starter-reversing",
+    "technicalName": "Реверсивный пускатель двигателя с блокировкой",
+    "shortName": "Реверсивный пускатель двигателя с блокировкой",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -33
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -22
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "4",
+        "label": "F1",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "F2",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "6",
+        "label": "R1",
+        "x": -57,
+        "y": 22
+      },
+      {
+        "id": "7",
+        "label": "R2",
+        "x": -57,
+        "y": 33
+      },
+      {
+        "id": "8",
+        "label": "T1",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "9",
+        "label": "T2",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "10",
+        "label": "T3",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "TeSys Deca · LC2D",
+      "url": "https://download.se.com/files?p_Doc_Ref=S1A72877"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-thermal-dual-signal",
+    "technicalName": "Тепловое реле перегрузки с двумя сигнальными контактами",
+    "shortName": "Тепловое реле перегрузки с двумя сигнальными контактами",
+    "synonyms": [],
+    "category": "Защитные аппараты",
+    "prefix": "KK",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -57,
+        "y": -22
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "95",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "5",
+        "label": "97",
+        "x": -57,
+        "y": 22
+      },
+      {
+        "id": "6",
+        "label": "T1",
+        "x": 57,
+        "y": -22
+      },
+      {
+        "id": "7",
+        "label": "T2",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "8",
+        "label": "T3",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "9",
+        "label": "96",
+        "x": 57,
+        "y": 11
+      },
+      {
+        "id": "10",
+        "label": "98",
+        "x": 57,
+        "y": 22
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "TeSys LRD · FA107663",
+      "url": "https://www.se.com/be/en/faqs/FA107663/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-selector-two",
+    "technicalName": "Кнопочный пост с двухпозиционным переключателем и отдельными контактами",
+    "shortName": "Кнопочный пост с двухпозиционным переключателем и отдельными контактами",
+    "synonyms": [],
+    "category": "Коммутационные аппараты",
+    "prefix": "SA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "I1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "I2",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "O1",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "O2",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Harmony XB4/XB5 · варианты контактных блоков",
+      "url": "https://www.se.com/us/en/faqs/FA321024/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-selector-three",
+    "technicalName": "Трёхпозиционный переключатель с отдельными контактами положения",
+    "shortName": "Трёхпозиционный переключатель с отдельными контактами положения",
+    "synonyms": [],
+    "category": "Коммутационные аппараты",
+    "prefix": "SA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "I1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "I2",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "I3",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "O1",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "5",
+        "label": "O2",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "O3",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Harmony XB4/XB5 · FA139903",
+      "url": "https://www.se.com/ie/en/faqs/FA139903/"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-main-contact-1",
+    "technicalName": "Группа главных замыкающих контактов, 1P",
+    "shortName": "Группа главных замыкающих контактов, 1P",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "TeSys Deca · главные контакты",
+      "url": "https://download.se.com/files?p_Doc_Ref=S1A72877"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-main-contact-2",
+    "technicalName": "Группа главных замыкающих контактов, 2P",
+    "shortName": "Группа главных замыкающих контактов, 2P",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -5.5
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 5.5
+      },
+      {
+        "id": "3",
+        "label": "2",
+        "x": 57,
+        "y": -5.5
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 57,
+        "y": 5.5
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "TeSys Deca · главные контакты",
+      "url": "https://download.se.com/files?p_Doc_Ref=S1A72877"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+  },
+  {
+    "id": "cabinet-main-contact-3",
+    "technicalName": "Группа главных замыкающих контактов, 3P",
+    "shortName": "Группа главных замыкающих контактов, 3P",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -57,
+        "y": -11
+      },
+      {
+        "id": "2",
+        "label": "3",
+        "x": -57,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "5",
+        "x": -57,
+        "y": 11
+      },
+      {
+        "id": "4",
+        "label": "2",
+        "x": 57,
+        "y": -11
+      },
+      {
+        "id": "5",
+        "label": "4",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": 57,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "TeSys Deca · главные контакты",
+      "url": "https://download.se.com/files?p_Doc_Ref=S1A72877"
+    },
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   }
 ]

@@ -243,3 +243,79 @@ export function magneticSymbols({line,rect,pins,symbol}){
       ],pins([-12,-36,'1'],[-12,36,'2'],[12,-36,'3'],[12,36,'4'])))
   ];
 }
+
+export function cabinetSymbols({line,rect,text,pins,symbol}){
+  const switchgear='Коммутационные аппараты', protection='Защитные аппараты', automation='Промышленная автоматика';
+  const records=[];
+  const switches='https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021';
+  const fuseSwitches='https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/circuit-breakers/xpole-rccb/eaton-xpole-catalog-en-be-lr.pdf';
+  const rcbo='https://www.se.com/uk/en/download/document/D384245/';
+  const contacts='https://www.se.com/us/en/faqs/FA321024/';
+  const contactors='https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604';
+  const accessories='https://download.se.com/files?p_Doc_Ref=CA909006NL&p_File_Ext=.PDF';
+  const add=(id,name,prefix,category,subcategory,mark,left,right,reference,url)=>{
+    const side=(labels,x)=>labels.split(' ').filter(Boolean).map((label,i,all)=>[x,(i-(all.length-1)/2)*11,label]);
+    const terminals=[...side(left,-57),...side(right,57)];
+    const half=Math.max(18,...terminals.map(([,y])=>Math.abs(y)+16));
+    const def=symbol('cabinet-'+id,name,prefix,category,[
+      rect(-41,-half,82,2*half),
+      {...text(0,-half+10,mark),anchor:'middle',size:8},
+      ...terminals.flatMap(([x,y,label])=>[
+        line(x,y,Math.sign(x)*41,y),
+        {...text(Math.sign(x)*38,y+3,label),anchor:x<0?'start':'end',size:8}
+      ])
+    ],pins(...terminals));
+    def.subcategory=subcategory;
+    def.catalogReference={reference,url};
+    records.push(def);
+  };
+  const poles=(count,out=false)=>Array.from({length:count},(_,i)=>(out?2:1)+i*2).join(' ');
+  for(const count of [1,2,3,4]){
+    add('isw-'+count,'Выключатель-разъединитель, '+count+'P','QS',switchgear,'Выключатели-разъединители','iSW '+count+'P',poles(count),poles(count,true),'Acti 9 · iSW',switches);
+  }
+  for(const [id,count,neutral] of [['1p',1,false],['1pn',1,true],['2p',2,false],['3p',3,false],['3pn',3,true]]){
+    add('fuse-isolator-'+id,'Выключатель-разъединитель с предохранителями, '+id.toUpperCase().replace('PN','P+N'),'QS',protection,'Предохранители','QS/FU',poles(count)+(neutral?' N↑':''),poles(count,true)+(neutral?' N↓':''),'Eaton xPole · Switch-Disconnector-Fuse D0',fuseSwitches);
+  }
+  for(const count of [2,3,4]){
+    add('rcbo-'+count,'Автоматический выключатель дифференциального тока, '+count+'P','QF',protection,'АВДТ','IΔ / I>',poles(count),poles(count,true),'Acti9 iC60 RCBO · D384245',rcbo);
+  }
+  add('rccb-4','Выключатель дифференциального тока без защиты от сверхтока, 4P','QF',protection,'УЗО','IΔ','L1 L2 L3 N↑','T1 T2 T3 N↓','Acti 9 · iID, 4P','https://shop.se.com/pro/om/en/category/acti-9-residual-current-devices-rcds-381/');
+  const contactLabels=(types,side)=>types.map((type,i)=>String((i+1)*10+(type==='O'?(side?4:3):(side?2:1)))).join(' ');
+  for(const [model,types] of [['LADN13','OCCC'],['LADN22','OOCC'],['LADN40','OOOO'],['LADN04','CCCC'],['LADN31','OOOC'],['ZBE203','OO'],['ZBE204','CC'],['ZBE205','OC']]){
+    const isButton=model.startsWith('ZBE');
+    const label=[...types].filter(t=>t==='O').length+' НО / '+[...types].filter(t=>t==='C').length+' НЗ';
+    add(model.toLowerCase(),(isButton?'Контактный блок кнопочного поста, ':'Блок вспомогательных контактов контактора, ')+label,
+      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,contactLabels([...types],false),contactLabels([...types],true),model,isButton?contacts:contactors);
+  }
+  for(const [id,name,mark,left,right] of [
+    ['of','Контакт положения автоматического выключателя','OF','C','NC NO'],
+    ['sd','Контакт сигнализации аварийного отключения','SD','C','NC NO'],
+    ['of-sd','Блок контактов положения и аварийного отключения','OF/SD','OF:C SD:C','OF:NC OF:NO SD:NC SD:NO'],
+    ['mx','Независимый расцепитель','MX','U1','U2'],
+    ['mn','Расцепитель минимального напряжения','MN','U1','U2']
+  ])add(id,name,id==='mx'||id==='mn'?'Y':'QF',protection,'Аксессуары выключателей',mark,left,right,'Acti 9 · электрические аксессуары',accessories);
+  const monitoring='https://download.se.com/files?p_Doc_Ref=NRNT_NRNT7_E173076_Control';
+  for(const [id,name,mark,left,right] of [
+    ['phase-order','Реле контроля чередования и обрыва фаз','SEQ','L1 L2 L3','C NC NO'],
+    ['phase-window','Трёхфазное реле контроля напряжения','3~ U','L1 L2 L3','C1 NC1 NO1 C2 NC2 NO2'],
+    ['overvoltage','Реле максимального напряжения','U>','U1 U2','C NC NO'],
+    ['undervoltage','Реле минимального напряжения','U<','U1 U2','C NC NO']
+  ])add(id,name,'KV',automation,'Реле контроля',mark,left,right,'Harmony · семейства реле контроля',monitoring);
+  const surge='https://www.dehn-international.com/en-INT/store/f/295255/dehnguard-modular-7f1140c5';
+  for(const [id,topology,left,right] of [
+    ['tt-single','1+1','L N','PE'],
+    ['tt-three','3+1','L1 L2 L3 N','PE'],
+    ['tn-three','4+0','L1 L2 L3 N','PE'],
+    ['tt-three-remote','3+1 с сигнальным контактом','L1 L2 L3 N','PE C NC NO']
+  ])add('spd-'+id,'Устройство защиты от импульсных перенапряжений, '+topology,'FV',protection,'УЗИП','SPD '+topology.split(' ')[0],left,right,'DEHNguard modular · топологии TT/TN',surge);
+  const tesys='https://download.se.com/files?p_Doc_Ref=S1A72877';
+  add('starter-direct','Пускатель прямого пуска двигателя','KM',automation,'Пускатели','DOL','L1 L2 L3 A1 A2','T1 T2 T3 95 96','TeSys Deca · силовые и управляющие выводы',tesys);
+  add('starter-reversing','Реверсивный пускатель двигателя с блокировкой','KM',automation,'Пускатели','REV','L1 L2 L3 F1 F2 R1 R2','T1 T2 T3','TeSys Deca · LC2D',tesys);
+  add('thermal-dual-signal','Тепловое реле перегрузки с двумя сигнальными контактами','KK',protection,'Тепловые реле','OL','L1 L2 L3 95 97','T1 T2 T3 96 98','TeSys LRD · FA107663','https://www.se.com/be/en/faqs/FA107663/');
+  add('selector-two','Кнопочный пост с двухпозиционным переключателем и отдельными контактами','SA',switchgear,'Переключатели','0–1','I1 I2','O1 O2','Harmony XB4/XB5 · варианты контактных блоков',contacts);
+  add('selector-three','Трёхпозиционный переключатель с отдельными контактами положения','SA',switchgear,'Переключатели','I–0–II','I1 I2 I3','O1 O2 O3','Harmony XB4/XB5 · FA139903','https://www.se.com/ie/en/faqs/FA139903/');
+  for(const count of [1,2,3]){
+    add('main-contact-'+count,'Группа главных замыкающих контактов, '+count+'P','KM',automation,'Главные контакты','MAIN '+count+'P',poles(count),poles(count,true),'TeSys Deca · главные контакты',tesys);
+  }
+  return records;
+}
