@@ -1,3 +1,4 @@
+import {simulationLines,simulationPdf,simulationStatus} from './simulation-report.mjs';
 import {componentRecord} from './registry.mjs';
 import {voltageBetween} from './dc.mjs';
 import {demoDescriptions,makeDemo} from './examples.mjs';
@@ -400,8 +401,16 @@ function simulation(){
   let values=Object.fromEntries(entries.map(o=>[o.id,initial(o)])),clock=0,tick;
   const adjustable=entries.filter(o=>['source','load'].includes(modelFor(o.symbol)));
   const params=adjustable.map(o=>'<label>'+esc(o.ref)+(modelFor(o.symbol)==='source'?' · напряжение, В':' · сопротивление, Ом')+'<input type="number" step="any" data-param="'+esc(o.id)+'" value="'+initial(o)+'"></label>').join('');
-  const body='<p>Текущий лист · постоянный ток. Коснитесь выключателя на схеме. Кнопки «Пуск» и «Стоп» действуют при удержании.</p><div class="sim-preview"></div>'+buttons([['run','Пуск времени'],['pause','Пауза'],['step','Шаг 100 мс'],['reset','Сброс'],['check','Проверить схему'],['probe','Вольтметр']])+'<output class="sim-time"></output><details><summary>Параметры источников и нагрузок</summary>'+params+'</details><section class="dc-result" aria-live="polite"></section>';
-  dialog('Симуляция',body,a=>{
+  const body='<p>Текущий лист · постоянный ток. Коснитесь выключателя на схеме. Кнопки «Пуск» и «Стоп» действуют при удержании.</p><div class="sim-preview"></div>'+buttons([['run','Пуск времени'],['pause','Пауза'],['step','Шаг 100 мс'],['reset','Сброс'],['check','Проверить схему'],['probe','Вольтметр'],['report','Отчёт PDF']])+'<output class="sim-time"></output><details><summary>Параметры источников и нагрузок</summary>'+params+'</details><section class="dc-result" aria-live="polite"></section>';
+  dialog('Симуляция',body,async a=>{
+    if(a==='report'){
+      if(!latest||pending)return notice('Дождитесь результата расчёта');
+      const parameters=adjustable.map(o=>o.ref+' · '+Number(values[o.id]).toLocaleString('ru')+(modelFor(o.symbol)==='source'?' В':' Ом'));
+      const lines=simulationLines(active.value.name,current,latest,parameters,clock);
+      if(probing&&probes.length===2)lines.push('Вольтметр: '+meter.textContent);
+      await deliver(await simulationPdf(lines),true);
+      return;
+    }
     if(a==='probe'){probing=!probing;probes=[];preview.querySelector('.probe-pins').style.display=probing?'':'none';meter.textContent=probing?'Коснитесь двух выводов на схеме':'';return;}
     if(a==='run'&&!tick)tick=setInterval(()=>run(100),100);
     if(a==='pause'||a==='reset'){clearInterval(tick);tick=null;}
@@ -439,7 +448,7 @@ function simulation(){
   worker.onerror=()=>{cleanup();output.textContent='Не удалось выполнить расчёт';};
   worker.onmessage=({data:r})=>{
     pending=false;latest=r;showMeter();
-    const title=r.errors.length?'Обнаружены ошибки':!r.readings.length?'Недостаточно данных для проверки':r.warnings.length||r.unsupported.length?'Проверка выполнена частично':'Расчёт выполнен';
+    const title=simulationStatus(r);
     const unit=x=>Number(x.toPrecision(5)).toLocaleString('ru',{maximumSignificantDigits:5});
     const results=new Map(r.readings.map(t=>[t.id,t]));
     for(const g of preview.querySelectorAll('[data-item]')){

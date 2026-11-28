@@ -83,6 +83,14 @@ try{
   assert.equal(await page.locator('#scene [data-item][transform]').count(),500);
   const start=performance.now();await button('Вся схема').tap();await page.waitForFunction(()=>document.querySelector('output').textContent.endsWith('%') && document.querySelector('#world').getAttribute('transform').includes('scale(0.'));
   console.log('500 symbols: fit and DOM confirmation '+Math.round(performance.now()-start)+' ms');
+  await button('Мои проекты').tap();
+  await button('Шаблоны').tap();
+  await button('Две нагрузки последовательно').tap();
+  await button('Симуляция').tap();
+  await page.getByRole('heading',{name:'Проверенные сценарии выполнены'}).waitFor();
+  const report=page.waitForEvent('download');
+  await button('Отчёт PDF').tap();
+  assert.ok((await report).suggestedFilename().endsWith('.pdf'));
   assert.deepEqual(errors,[]);
   console.log(name+': editing, rotation, undo/redo, persistence, offline, both orientations, downloads and 500-symbol import passed.');
 }finally{await network('online').catch(()=>{});await browser.close();}
