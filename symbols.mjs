@@ -1,0 +1,53 @@
+import {additionalSymbols} from './catalog.mjs';
+const line=(...xy)=>({kind:'path',points:Array.from({length:xy.length/2},(_,i)=>({x:xy[i*2],y:xy[i*2+1]}))});
+const rect=(x,y,w,h)=>({kind:'rect',x,y,w,h});
+const circle=(x,y,r)=>({kind:'ellipse',x,y,w:r,h:r});
+const text=(x,y,value)=>({kind:'text',x,y,text:value});
+const pins=(...pairs)=>pairs.map(([x,y,label],i)=>({id:String(i+1),x,y,label:label??String(i+1)}));
+const pair=pins([-40,0],[40,0]);
+const leads=[line(-40,0,-18,0),line(18,0,40,0)];
+const nc=[line(-40,0,-15,0,14,0,40,0),line(-9,8,9,-8)];
+const no=[line(-40,0,-15,0,13,-14),line(15,0,40,0)];
+const lamp=[...leads,circle(0,0,18),line(-12,-12,12,12),line(-12,12,12,-12)];
+const box=(label)=>[...leads,rect(-18,-13,36,26),text(-12,4,label)];
+const symbol=(id,name,prefix,category,shapes,contacts=pair)=>({id,name,prefix,category,shapes,pins:contacts});
+const power='Электроснабжение',control='Автоматика',machine='Электрические машины',home='Бытовая электрика',radio='Радиоэлектроника',io='Соединения и измерения';
+export const builtin=[
+  ...[1,2,3,4].map(n=>{const rows=Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);return symbol('breaker'+n,'Автомат · '+n+' пол.', 'QF',power,[rect(-23,rows[0]-10,46,n*20),...rows.flatMap(y=>[line(-40,y,-15,y,12,y-7),line(15,y,40,y)])],pins(...rows.flatMap(y=>[[-40,y],[40,y]])));}),
+  symbol('fuse','Предохранитель','FU',power,[line(-40,0,40,0),rect(-18,-8,36,16)]),
+  symbol('isolator','Разъединитель','QS',power,[...no,circle(-15,0,3),circle(15,0,3)]),
+  symbol('battery','Аккумулятор','GB',power,[line(-40,0,-8,0),line(-8,-17,-8,17),line(8,-9,8,9),line(8,0,40,0)]),
+  symbol('supply','Источник питания','G',power,box('DC')),
+  symbol('rcd','УЗО','QF',power,[...box('ΔI'),line(-40,10,-18,10),line(18,10,40,10)],pins([-40,0],[-40,10],[40,0],[40,10])),
+  symbol('coil','Катушка контактора','KM',control,[...leads,rect(-18,-11,36,22)],pins([-40,0,'A1'],[40,0,'A2'])),
+  symbol('no','Нормально открытый контакт','KM',control,no,pins([-40,0,'13'],[40,0,'14'])),
+  symbol('nc','Нормально закрытый контакт','KM',control,nc,pins([-40,0,'21'],[40,0,'22'])),
+  symbol('change','Переключающий контакт','SA',control,[...no,line(15,15,40,15)],pins([-40,0],[40,0],[40,15])),
+  symbol('start','Кнопка «Пуск»','SB',control,[...no,line(0,-11,0,-23,-10,-23,10,-23)]),
+  symbol('stop','Кнопка «Стоп»','SB',control,[...nc,line(0,-11,0,-23,-10,-23,10,-23)]),
+  symbol('relay','Промежуточное реле','KA',control,box('KA')),
+  symbol('timer','Реле времени','KT',control,box('t')),
+  symbol('sensor','Датчик','B',control,box('B')),
+  symbol('vfd','Частотный преобразователь','U',control,box('f')),
+  symbol('plc','Программируемый контроллер','A',control,box('PLC')),
+  ...[['motor1','Однофазный двигатель','M','1~'],['motor3','Трёхфазный двигатель','M','3~'],['motordc','Двигатель постоянного тока','M','DC'],['generator','Генератор','G','G']].map(([i,n,p,t])=>symbol(i,n,p,machine,i==='motor3'?[circle(0,0,20),text(-10,4,t),...[-12,0,12].map(y=>line(-40,y,-Math.sqrt(400-y*y),y))]:[...leads,circle(0,0,18),text(-10,4,t)],i==='motor3'?pins([-40,-12,'U'],[-40,0,'V'],[-40,12,'W']):pair)),
+  symbol('transformer','Трансформатор','T',machine,[circle(-12,0,13),circle(12,0,13),line(-40,-10,-25,-10),line(-40,10,-25,10),line(25,-10,40,-10),line(25,10,40,10)],pins([-40,-10],[-40,10],[40,-10],[40,10])),
+  symbol('switch','Выключатель','SA',home,no),
+  symbol('lamp','Светильник','EL',home,lamp),
+  symbol('socket','Розетка','XS',home,[circle(0,0,13),line(-40,0,-13,0),line(13,0,40,0),line(-7,-6,-7,6),line(7,-6,7,6)]),
+  symbol('meter','Счётчик электроэнергии','PI',home,box('Wh')),
+  symbol('resistor','Резистор','R',radio,[...leads,rect(-18,-7,36,14)]),
+  symbol('variable','Переменный резистор','RP',radio,[...leads,rect(-18,-7,36,14),line(0,-27,0,-7,-4,-12,0,-7,4,-12)],pins([-40,0],[40,0],[0,-27])),
+  symbol('cap','Конденсатор','C',radio,[line(-40,0,-5,0),line(5,0,40,0),line(-5,-13,-5,13),line(5,-13,5,13)]),
+  ...[['diode','Диод',[]],['led','Светодиод',[line(-6,-14,0,-23,-5,-22),line(4,-14,10,-23,5,-22)]],['zener','Стабилитрон',[line(5,-10,9,-13),line(5,10,1,13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra])),
+  symbol('inductor','Индуктивность','L',radio,[line(-40,0,-18,0),line(18,0,40,0),...[-12,0,12].map(x=>({kind:'arc',x,y:0,w:6,h:9}))]),
+  ...[['ic','Микросхема','DA','IC'],['and','Логический элемент И','DD','&'],['opamp','Операционный усилитель','DA','A']].map(([i,n,p,t])=>symbol(i,n,p,radio,[rect(-18,-16,36,32),text(-9,4,t),line(-40,-10,-18,-10),line(-40,10,-18,10),line(18,0,40,0)],pins([-40,-10],[-40,10],[40,0]))),
+  symbol('terminal','Клемма','XT',io,[...leads,line(-18,0,-6,0),circle(0,0,6),line(6,0,18,0)]),
+  symbol('ground','Заземление','PE',io,[line(0,-25,0,0),line(-14,0,14,0),line(-9,5,9,5),line(-4,10,4,10)],pins([0,-25,'PE'])),
+  ...['PE','N','L1','L2','L3'].map(n=>symbol('net'+n,'Метка '+n,n,io,[line(-40,0,-13,0),rect(-13,-10,27,20),text(-10,4,n)],pins([-40,0,n]))),
+  ...[['voltage','Вольтметр','V'],['current','Амперметр','A'],['watt','Ваттметр','W']].map(([i,n,t])=>symbol(i,n,'P'+t,io,[...leads,circle(0,0,18),text(-5,4,t)])),
+  symbol('indicator','Контрольная лампа','HL',io,lamp),
+  ...additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads})
+];
+export const definitions=p=>new Map([...builtin,...p.symbols].map(d=>[d.id,d]));
+
