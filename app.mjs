@@ -25,7 +25,7 @@ function persist(p){
   const data=structuredClone(p);
   const i=projects.findIndex(x=>x.id===p.id);
   if(i<0)projects.push(data);else projects[i]=data;
-  saves++;return save(data).catch(()=>{saveFailed=true;notice('Не удалось сохранить проект. Экспортируйте резервную копию.');}).finally(()=>saves--);
+  saves++;return save(data).catch(()=>{saveFailed=true;notice('Не удалось сохранить проект. Экспортируйте резервную копию.');}).finally(()=>{saves--;if(!saves)document.dispatchEvent(new Event('project-storage-idle'));});
 }
 function dialog(title,body,handler){
   if(modal.open)modal.close();
@@ -521,6 +521,8 @@ if('serviceWorker'in navigator){
     registration=r;
     const check=()=>{if(document.visibilityState==='visible'){r.update().catch(()=>{});activate();}};
     r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')setTimeout(activate,0);});});
+    document.addEventListener('project-storage-idle',activate);
+    modal.addEventListener('close',activate);
     window.addEventListener('online',check);
     document.addEventListener('visibilitychange',check);
     app.addEventListener('click',()=>setTimeout(activate,0));

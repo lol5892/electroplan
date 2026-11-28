@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {advance} from '../public/automation.mjs';
+import {voltageBetween} from '../public/dc.mjs';
 import {demoDescriptions,makeDemo} from '../public/examples.mjs';
 import {endpoints,renumber} from '../public/model.mjs';
 import {definitions} from '../public/symbols.mjs';
@@ -22,6 +23,13 @@ test('start, latch, release and stop',()=>{
   r=advance(s,{[start.id]:1},r);assert.equal(r.active[coil.id],true);
   r=advance(s,{},r);assert.equal(r.active[coil.id],true);
   r=advance(s,{[stop.id]:0},r);assert.equal(r.active[coil.id],false);
+});
+test('voltmeter measures between components on the same electrical island',()=>{
+  const s=demo(0).pages[0],[source,first,second]=s.items;
+  const r=advance(s);
+  close(voltageBetween(r,{item:source.id,pin:'1'},{item:second.id,pin:'1'}),12);
+  close(voltageBetween(r,{item:first.id,pin:'2'},{item:source.id,pin:'1'}),-12);
+  assert.equal(voltageBetween(r,{item:'unknown',pin:'1'},{item:source.id,pin:'1'}),null);
 });
 test('electrical interlock and simultaneous command instability',()=>{
   const s=demo(3).pages[0],[,sw,,first,sw2,,second]=s.items;

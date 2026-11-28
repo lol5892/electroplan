@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: backup/v0.1-beta
+          path: baseline
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,3 +25,4 @@ jobs:
         run: |
           node scripts/serve.mjs &
           node tests/browser.mjs webkit
+      - run: node tests/update.mjs baseline
