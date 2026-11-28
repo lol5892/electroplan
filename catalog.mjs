@@ -49,7 +49,7 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       ['psu1','Блок питания 230 В → 24 В','G','PSU','L N PE','+24 0V'],
       ['psu3','Трёхфазный блок питания','G','PSU','L1 L2 L3 PE','+24 0V'],
       ['spd','Устройство защиты от импульсных перенапряжений','FV','SPD','L N','PE'],
-      ['rcbo','Дифференциальный автомат','QF','RCBO','L N','L′ N′'],
+      ['rcbo','Автоматический выключатель дифференциального тока, L+N','QF','IΔ / I>','L N','L′ N′'],
       ['phaseMeter','Трёхфазный счётчик прямого включения','PI','kWh','L1 L2 L3 N','L1′ L2′ L3′ N′'],
       ['ct','Трансформатор тока','TA','CT','P1 P2','S1 S2'],
       ['vt','Трансформатор напряжения','TV','VT','A X','a x'],
@@ -136,8 +136,11 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   for(const poles of [2,3,4]){
     const rows=Array.from({length:poles},(_,i)=>i*14-(poles-1)*7);
     add('contactor'+poles,'Контактор силовой · '+poles+' пол.','KM','Промышленная автоматика',[
-      ...rows.flatMap(y=>[line(-40,y,-14,y,12,y-6),line(14,y,40,y)]),
-      line(0,rows[0]-3,0,rows.at(-1)+15),rect(-12,rows.at(-1)+15,24,12),
+      ...rows.flatMap(y=>[line(-40,y,-14,y,12,y-6),line(14,y,40,y),circle(19,y,2)]),
+      ...Array.from({length:Math.ceil((rows.at(-1)-rows[0]+18)/4)},(_,i)=>{
+        const y=rows[0]-3+i*4;
+        return line(0,y,0,Math.min(y+2,rows.at(-1)+15));
+      }),rect(-12,rows.at(-1)+15,24,12),
       line(-40,rows.at(-1)+21,-12,rows.at(-1)+21),line(12,rows.at(-1)+21,40,rows.at(-1)+21)
     ],pins(...rows.flatMap((y,i)=>[[-40,y,'L'+(i+1)],[40,y,'T'+(i+1)]]),[-40,rows.at(-1)+21,'A1'],[40,rows.at(-1)+21,'A2']));
   }

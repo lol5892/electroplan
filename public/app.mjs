@@ -190,8 +190,14 @@ function catalog(insert){
 function symbolDetail(def,insert=false){
   const r=componentRecord(def);
   const source=r.source?'<p>'+esc(r.source.edition+' · '+r.source.reference)+'</p>':'';
+  const representation={
+    'gost-reference':'Графика частично сверена по ГОСТ',
+    functional:'Функциональный блок с условными метками',
+    unconfirmed:'Обозначение ожидает подтверждения',
+    user:'Пользовательское обозначение'
+  }[r.representation];
   const terminals=r.terminals.map(t=>esc(t.label)+' (#'+esc(t.id)+')').join(', ');
-  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+' · выводы: '+(terminals||'нет')+'</p>'+source+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
+  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+' · выводы: '+(terminals||'нет')+'</p><p>'+esc(representation)+'</p>'+source+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
     if(a==='return')catalog(insert);
     if(a==='variant')custom(insert,def);
   });

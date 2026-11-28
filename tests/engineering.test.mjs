@@ -205,3 +205,27 @@ test('expanded library keeps the released numbering and draws each unique port',
     }
   }
 });
+
+test('switching symbols distinguish a breaker from a disconnector without moving pins',()=>{
+  for(const n of [1,2,3,4]){
+    const d=builtin.find(d=>d.id==='breaker'+n);
+    const rows=Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);
+    assert.deepEqual(d.pins.map(({x,y})=>[x,y]),rows.flatMap(y=>[[-40,y],[40,y]]));
+    assert.ok(!d.shapes.some(s=>s.kind==='rect'));
+    for(const y of rows){
+      const hasLine=(x1,y1,x2,y2)=>d.shapes.some(s=>s.points?.length===2&&
+        s.points[0].x===x1&&s.points[0].y===y1&&s.points[1].x===x2&&s.points[1].y===y2);
+      assert.ok(hasLine(18,y-4,26,y+4)&&hasLine(18,y+4,26,y-4));
+    }
+    assert.equal(componentRecord(d).audit.graphics,'partial');
+  }
+  const isolator=builtin.find(d=>d.id==='isolator');
+  assert.deepEqual(isolator.pins.map(({id,x,y})=>[id,x,y]),[['1',-40,0],['2',40,0]]);
+  assert.ok(isolator.shapes.some(s=>s.points?.length===2&&s.points.every(p=>p.x===21)));
+  assert.ok(!isolator.shapes.some(s=>s.kind==='ellipse'));
+  const get=id=>componentRecord(builtin.find(d=>d.id===id));
+  assert.equal(get('rcd').terminologySource.edition,'ГОСТ IEC 61008-1-2020');
+  assert.equal(get('rcbo').terminologySource.edition,'ГОСТ IEC 61009-1-2020');
+  assert.equal(get('rcbo').representation,'functional');
+  assert.equal(get('rcbo').normativeStatus,'unreviewed');
+});

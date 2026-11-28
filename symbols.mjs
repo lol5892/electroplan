@@ -11,15 +11,28 @@ const no=[line(-40,0,-15,0,13,-14),line(15,0,40,0)];
 const contactNO=[line(-40,0,-14,0,14,-14),line(14,0,40,0)];
 const contactNC=[line(-40,0,-14,0,14,-14),line(14,-16,14,0,40,0)];
 const contactChange=[...contactNC,line(14,8,14,15,40,15)];
+// ГОСТ 2.755-87: the function mark belongs to the fixed contact.
+const switchPole=(y,automatic)=>[
+  line(-40,y,-14,y,14,y-14),line(14,y-3,14,y+3),line(14,y,40,y),
+  ...(automatic?[
+    line(18,y-4,26,y+4),line(18,y+4,26,y-4),
+    line(-2,y-6,0,y-2,4,y-4,2,y-8)
+  ]:[line(21,y-5,21,y+5)])
+];
 const winding=[line(-40,0,-24,0),rect(-24,-12,48,24),line(24,0,40,0)];
 const lamp=[...leads,circle(0,0,18),line(-12,-12,12,12),line(-12,12,12,-12)];
 const box=(label)=>[...leads,rect(-18,-13,36,26),text(-12,4,label)];
 const symbol=(id,name,prefix,category,shapes,contacts=pair)=>({id,name,prefix,category,shapes,pins:contacts});
 const power='Электроснабжение',control='Автоматика',machine='Электрические машины',home='Бытовая электрика',radio='Радиоэлектроника',io='Соединения и измерения';
 export const builtin=[
-  ...[1,2,3,4].map(n=>{const rows=Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);return symbol('breaker'+n,'Автомат · '+n+' пол.', 'QF',power,[rect(-23,rows[0]-10,46,n*20),...rows.flatMap(y=>[line(-40,y,-15,y,12,y-7),line(15,y,40,y)])],pins(...rows.flatMap(y=>[[-40,y],[40,y]])));}),
+  ...[1,2,3,4].map(n=>{
+    const rows=Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);
+    const coupling=rows.slice(1).flatMap(y=>[line(-9,y-20,-9,y-16),line(-9,y-13,-9,y-9),line(-9,y-6,-9,y-2)]);
+    return symbol('breaker'+n,'Автоматический выключатель, '+n+(n===1?' полюс':' полюса'),'QF',power,
+      [...rows.flatMap(y=>switchPole(y,true)),...coupling],pins(...rows.flatMap(y=>[[-40,y],[40,y]])));
+  }),
   symbol('fuse','Плавкий предохранитель','FU',power,[line(-40,0,40,0),rect(-18,-8,36,16)]),
-  symbol('isolator','Разъединитель','QS',power,[...no,circle(-15,0,3),circle(15,0,3)]),
+  symbol('isolator','Разъединитель','QS',power,switchPole(0,false)),
   symbol('battery','Аккумулятор','GB',power,[line(-40,0,-8,0),line(-8,-17,-8,17),line(8,-9,8,9),line(8,0,40,0)]),
   symbol('supply','Источник питания','G',power,box('DC')),
   symbol('rcd','УЗО','QF',power,[...box('ΔI'),line(-40,10,-18,10),line(18,10,40,10)],pins([-40,0],[-40,10],[40,0],[40,10])),
@@ -37,7 +50,7 @@ export const builtin=[
   ...[['motor1','Однофазный двигатель','M','1~'],['motor3','Трёхфазный двигатель','M','3~'],['motordc','Двигатель постоянного тока','M','DC'],['generator','Генератор','G','G']].map(([i,n,p,t])=>symbol(i,n,p,machine,i==='motor3'?[circle(0,0,20),text(-10,4,t),...[-12,0,12].map(y=>line(-40,y,-Math.sqrt(400-y*y),y))]:[...leads,circle(0,0,18),text(-10,4,t)],i==='motor3'?pins([-40,-12,'U'],[-40,0,'V'],[-40,12,'W']):pair)),
   symbol('transformer','Трансформатор','T',machine,[circle(-12,0,13),circle(12,0,13),line(-40,-10,-25,-10),line(-40,10,-25,10),line(25,-10,40,-10),line(25,10,40,10)],pins([-40,-10],[-40,10],[40,-10],[40,10])),
   symbol('switch','Выключатель','SA',home,no),
-  symbol('lamp','Светильник','EL',home,lamp),
+  symbol('lamp','Осветительная лампа накаливания','EL',home,lamp),
   symbol('socket','Розетка','XS',home,[circle(0,0,13),line(-40,0,-13,0),line(13,0,40,0),line(-7,-6,-7,6),line(7,-6,7,6)]),
   symbol('meter','Счётчик электроэнергии','PI',home,box('Wh')),
   symbol('resistor','Резистор','R',radio,[line(-40,0,-20,0),rect(-20,-8,40,16),line(20,0,40,0)]),
@@ -55,7 +68,7 @@ export const builtin=[
     ['frequencyMeter','Частотомер','Hz'],['phaseAngleMeter','Фазометр','φ'],
     ['milliammeter','Миллиамперметр','mA'],['millivoltmeter','Милливольтметр','mV']
   ].map(([i,n,t])=>symbol(i,n,'P',io,[line(-40,0,-20,0),circle(0,0,20),line(20,0,40,0),{...text(0,5,t),anchor:'middle'}])),
-  symbol('indicator','Контрольная лампа','HL',io,lamp),
+  symbol('indicator','Сигнальная лампа накаливания','HL',io,lamp),
   ...additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads}),
   ...[
     ['tunnelDiode','Туннельный диод',line(0,-10,6,-10,6,10,0,10),6],
