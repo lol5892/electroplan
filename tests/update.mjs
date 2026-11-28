@@ -48,6 +48,14 @@ try{
   await button('Симуляция').waitFor();
   assert.equal(await page.locator('#scene [data-item][transform]').count(),1);
   assert.equal(await page.locator('.editor-title').textContent(),'Проект из бета-версии');
+  const migration=await page.evaluate(async()=>{
+    const {all,get,migrateProjects}=await import('./storage.mjs');
+    await migrateProjects();
+    const [restored]=await all(),[backup]=await get('backup-before-layout-v1');
+    const {layout,...rest}=restored.pages[0];
+    return {layout,unchanged:JSON.stringify(rest)===JSON.stringify(backup.pages[0]),sameId:restored.id===backup.id};
+  });
+  assert.deepEqual(migration,{layout:'vertical',unchanged:true,sameId:true});
   offline=true;
   await page.reload();
   await button('Симуляция').waitFor();

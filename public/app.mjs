@@ -1,7 +1,7 @@
 import {voltageBetween} from './dc.mjs';
 import {demoDescriptions,makeDemo} from './examples.mjs';
 import {modelFor,coilTypes,contactTypes} from './automation.mjs';
-import {all,save,remove,get,put} from './storage.mjs';
+import {all,save,remove,get,put,migrateProjects} from './storage.mjs';
 import {id,page,project,history,component,point,renumber,transform} from './model.mjs';
 import {builtin,definitions} from './symbols.mjs';
 import {esc,shape,svgFile,bounds,artwork} from './render.mjs';
@@ -501,6 +501,7 @@ function findItems(){
   };input.oninput();
 }
 try{
+  await migrateProjects().catch(()=>notice("Обновление структуры проектов отложено"));
   const [savedProjects,savedTheme,savedLibrary,savedFavorites,savedRecent]=await Promise.all([all(),get('theme'),get('symbols'),get('favorites'),get('recent')]);
   projects=savedProjects;theme=savedTheme??'dark';library=savedLibrary??[];favorites=new Set(savedFavorites??[]);recent=savedRecent??[];
   document.documentElement.dataset.theme=theme;
