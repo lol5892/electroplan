@@ -40,14 +40,16 @@ try{
   assert.equal(await button('Симуляция').count(),0);
   offline=false;unavailable=false;
   await page.evaluate(async()=>{const registration=await navigator.serviceWorker.ready;await registration.update();});
-  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.ready).waiting);
+  await page.waitForFunction(async()=>!(await caches.keys()).includes('electroplan-1c171255dfd6'));
   assert.equal(await button('Симуляция').count(),0);
-  await page.close();
+  const oldPage=page;
   page=await context.newPage();
   await page.goto(url);
   await button('Симуляция').waitFor();
   assert.equal(await page.locator('#scene [data-item][transform]').count(),1);
   assert.equal(await page.locator('.editor-title').textContent(),'Проект из бета-версии');
+  assert.equal(await oldPage.getByRole('button',{name:'Симуляция',exact:true}).count(),0);
+  await oldPage.close();
   const migration=await page.evaluate(async()=>{
     const {all,get,migrateProjects}=await import('./storage.mjs');
     await migrateProjects();

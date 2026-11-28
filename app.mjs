@@ -92,8 +92,15 @@ function projectMenu(p){
     if(a==='delete')confirmAction('Удалить проект «'+p.name+'»?',async()=>{try{await remove(p.id);projects=projects.filter(x=>x.id!==p.id);home();}catch(e){notice(e.message);}});
   });
 }
+const appVersion='0.2-dev.1';
+let updateStatus='Проверка обновлений запускается';
+function showUpdateStatus(status){
+  updateStatus=status;
+  const output=by('[data-update-status]',modal);
+  if(output)output.textContent=status;
+}
 function settings(){
-  dialog('Настройки',buttons([['dark','Тёмная тема'],['light','Светлая тема']])+'<p>ElectroPlan v0.2-dev</p><p>Установка на iPhone через Safari: «Поделиться» → «На экран Домой».</p>',a=>{
+  dialog('Настройки',buttons([['dark','Тёмная тема'],['light','Светлая тема']])+'<p>ElectroPlan v'+appVersion+'</p><p role="status" data-update-status>'+esc(updateStatus)+'</p><p>Установка на iPhone через Safari: «Поделиться» → «На экран Домой».</p>',a=>{
     theme=a;document.documentElement.dataset.theme=a;put('theme',a).catch(()=>{});modal.close();
   });
 }
@@ -529,18 +536,37 @@ try{
 }catch(e){notice('Хранилище недоступно: '+e.message);home();}
 if('serviceWorker'in navigator){
   const controlled=!!navigator.serviceWorker.controller;
-  let registration, changed=false;
+  let registration, changed=false, checking=false;
   const safe=()=>!saves&&!saveFailed&&!active&&!modal.open&&document.visibilityState==='visible';
   function activate(){
     if(!safe())return;
     if(changed){location.reload();return;}
     registration?.waiting?.postMessage('activate');
   }
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled){changed=true;activate();}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled){changed=true;showUpdateStatus('Обновление загружено. Ожидается выход из редактора.');activate();}});
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
     registration=r;
-    const check=()=>{if(document.visibilityState==='visible'){r.update().catch(()=>{});activate();}};
-    r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')setTimeout(activate,0);});});
+    const check=async()=>{
+      if(checking||document.visibilityState!=='visible')return;
+      checking=true;
+      showUpdateStatus('Проверка обновлений…');
+      try{
+        await r.update();
+        if(!changed)showUpdateStatus(r.waiting?'Обновление готово к активации':r.installing?'Загрузка обновления…':'Новых обновлений нет');
+        activate();
+      }catch{showUpdateStatus('Проверка не удалась. Повторим при следующей проверке.');}
+      finally{checking=false;}
+    };
+    r.addEventListener('updatefound',()=>{
+      const w=r.installing;
+      w?.addEventListener('statechange',()=>{
+        if(w.state==='installed'){
+          showUpdateStatus(r.waiting?'Обновление готово к активации':'Ресурсы проверены');
+          setTimeout(activate,0);
+        }
+        if(w.state==='redundant')showUpdateStatus('Загрузка обновления прервана. Проверка будет повторена.');
+      });
+    });
     document.addEventListener('project-storage-idle',activate);
     modal.addEventListener('close',activate);
     window.addEventListener('online',check);
@@ -548,7 +574,7 @@ if('serviceWorker'in navigator){
     app.addEventListener('click',()=>setTimeout(activate,0));
     setInterval(check,120000);
     check();
-  }).catch(()=>notice('Автономный режим недоступен'));
+  }).catch(()=>showUpdateStatus('Автономный режим недоступен'));
 }
 
 
