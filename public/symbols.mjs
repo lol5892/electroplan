@@ -1,4 +1,4 @@
-import {additionalSymbols} from './catalog.mjs';
+import {additionalSymbols,magneticSymbols} from './catalog.mjs';
 const line=(...xy)=>({kind:'path',points:Array.from({length:xy.length/2},(_,i)=>({x:xy[i*2],y:xy[i*2+1]}))});
 const rect=(x,y,w,h)=>({kind:'rect',x,y,w,h});
 const circle=(x,y,r)=>({kind:'ellipse',x,y,w:r,h:r});
@@ -44,7 +44,7 @@ export const builtin=[
   symbol('variable','Переменный резистор','RP',radio,[...leads,rect(-18,-7,36,14),line(0,-27,0,-7,-4,-12,0,-7,4,-12)],pins([-40,0],[40,0],[0,-27])),
   symbol('cap','Конденсатор','C',radio,[line(-40,0,-3,0),line(3,0,40,0),line(-3,-16,-3,16),line(3,-16,3,16)]),
   ...[['diode','Диод',[]],['led','Светодиод',[line(-6,-14,0,-23,-5,-22),line(4,-14,10,-23,5,-22)]],['zener','Стабилитрон',[line(5,-10,9,-13),line(5,10,1,13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra])),
-  symbol('inductor','Индуктивность','L',radio,[line(-40,0,-18,0),line(18,0,40,0),...[-12,0,12].map(x=>({kind:'arc',x,y:0,w:6,h:9}))]),
+  symbol('inductor','Катушка индуктивности без магнитопровода','L',radio,[line(-40,0,-18,0),line(18,0,40,0),...[-13.5,-4.5,4.5,13.5].map(x=>({kind:'arc',x,y:0,w:4.5,h:4.5}))]),
   ...[['ic','Микросхема','DA','IC'],['and','Логический элемент И','DD','&'],['opamp','Операционный усилитель','DA','A']].map(([i,n,p,t])=>symbol(i,n,p,radio,[rect(-18,-16,36,32),text(-9,4,t),line(-40,-10,-18,-10),line(-40,10,-18,10),line(18,0,40,0)],pins([-40,-10],[-40,10],[40,0]))),
   symbol('terminal','Клемма','XT',io,[...leads,line(-18,0,-6,0),circle(0,0,6),line(6,0,18,0)]),
   symbol('ground','Заземление','PE',io,[line(0,-25,0,0),line(-14,0,14,0),line(-9,5,9,5),line(-4,10,4,10)],pins([0,-25,'PE'])),
@@ -65,7 +65,8 @@ export const builtin=[
     line(-40,0,-12,0),line(-12,-10,6,0,-12,10,-12,-10),
     ...(id==='varactorDiode'?[line(6,-10,6,10)]:[]),
     detail,line(lead,0,40,0)
-  ],pins([-40,0,'А'],[40,0,'К'])))
+  ],pins([-40,0,'А'],[40,0,'К']))),
+  ...magneticSymbols({line,rect,pins,symbol})
 ];
 export const definitions=p=>new Map([...builtin,...p.symbols].map(d=>[d.id,d]));
 

@@ -6,6 +6,13 @@ const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Sta
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
 const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
 const audited={
+  ...Object.fromEntries(Object.entries({
+    inductor:'1','inductor-tapped':'3','inductor-powder-core':'5','inductor-tunable-core':'6','inductor-tunable-copper':'7',
+    'choke-ferromagnetic':'8','reactor-power':'2','transformer-air-fixed':'12а','transformer-air-variable':'12б',
+    'transformer-powder-core':'13','transformer-screened':'17'
+  }).map(([id,n])=>[id,['ГОСТ 2.723-68','Таблица 2, п. '+n,'https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf']])),
+  'relay-coil-dual':['ГОСТ 2.756-76','Таблица 1, п. 3','https://files.stroyinf.ru/Data/26/2696.pdf'],
+  'relay-coil-opposed':['ГОСТ 2.756-76','Таблица 1, п. 5','https://files.stroyinf.ru/Data/26/2696.pdf'],
   fuse:['ГОСТ 2.727-68','Таблица 3, п. 2','https://meganorm.ru/Data/431/43188.pdf'],
   diode:semiconductor('1'),zener:semiconductor('4а'),
   tunnelDiode:semiconductor('2'),varactorDiode:semiconductor('6'),schottkyDiode:semiconductor('9')

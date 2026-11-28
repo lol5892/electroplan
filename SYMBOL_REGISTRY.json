@@ -1195,8 +1195,8 @@
   },
   {
     "id": "inductor",
-    "technicalName": "Индуктивность",
-    "shortName": "Индуктивность",
+    "technicalName": "Катушка индуктивности без магнитопровода",
+    "shortName": "Катушка индуктивности без магнитопровода",
     "synonyms": [],
     "category": "Радиоэлектроника",
     "prefix": "L",
@@ -1214,12 +1214,16 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 1",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "electricalModel": null,
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   },
   {
     "id": "ic",
@@ -7689,6 +7693,474 @@
       "edition": "ГОСТ 2.730-73",
       "reference": "Таблица 5, п. 9",
       "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "inductor-tapped",
+    "technicalName": "Катушка индуктивности с одним отводом",
+    "shortName": "Катушка индуктивности с одним отводом",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "Отвод",
+        "x": 0,
+        "y": -25
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 3",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "inductor-powder-core",
+    "technicalName": "Катушка индуктивности с магнитодиэлектрическим магнитопроводом",
+    "shortName": "Катушка индуктивности с магнитодиэлектрическим магнитопроводом",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 5",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "inductor-tunable-core",
+    "technicalName": "Подстраиваемая катушка с магнитодиэлектрическим магнитопроводом",
+    "shortName": "Подстраиваемая катушка с магнитодиэлектрическим магнитопроводом",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 6",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "inductor-tunable-copper",
+    "technicalName": "Подстраиваемая катушка с медным сердечником",
+    "shortName": "Подстраиваемая катушка с медным сердечником",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 7",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "choke-ferromagnetic",
+    "technicalName": "Дроссель с ферромагнитным магнитопроводом",
+    "shortName": "Дроссель с ферромагнитным магнитопроводом",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 8",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "reactor-power",
+    "technicalName": "Реактор для схем электроснабжения",
+    "shortName": "Реактор для схем электроснабжения",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 2",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "transformer-air-fixed",
+    "technicalName": "Трансформатор без магнитопровода с постоянной связью",
+    "shortName": "Трансформатор без магнитопровода с постоянной связью",
+    "synonyms": [],
+    "category": "Трансформаторы",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": -13
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": -13
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -44,
+        "y": 13
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 44,
+        "y": 13
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 12а",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "transformer-air-variable",
+    "technicalName": "Трансформатор без магнитопровода с переменной связью",
+    "shortName": "Трансформатор без магнитопровода с переменной связью",
+    "synonyms": [],
+    "category": "Трансформаторы",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": -13
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": -13
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -44,
+        "y": 13
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 44,
+        "y": 13
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 12б",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "transformer-powder-core",
+    "technicalName": "Трансформатор с магнитодиэлектрическим магнитопроводом",
+    "shortName": "Трансформатор с магнитодиэлектрическим магнитопроводом",
+    "synonyms": [],
+    "category": "Трансформаторы",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": -13
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": -13
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -44,
+        "y": 13
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 44,
+        "y": 13
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 13",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "transformer-screened",
+    "technicalName": "Однофазный трансформатор с межобмоточным экраном",
+    "shortName": "Однофазный трансформатор с межобмоточным экраном",
+    "synonyms": [],
+    "category": "Трансформаторы",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -44,
+        "y": -13
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 44,
+        "y": -13
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -44,
+        "y": 13
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 44,
+        "y": 13
+      },
+      {
+        "id": "5",
+        "label": "Экран",
+        "x": 38,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.723-68",
+      "reference": "Таблица 2, п. 17",
+      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "relay-coil-dual",
+    "technicalName": "Катушка реле с двумя независимыми обмотками",
+    "shortName": "Катушка реле с двумя независимыми обмотками",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -12,
+        "y": -36
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -12,
+        "y": 36
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 12,
+        "y": -36
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 12,
+        "y": 36
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.756-76",
+      "reference": "Таблица 1, п. 3",
+      "url": "https://files.stroyinf.ru/Data/26/2696.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "relay-coil-opposed",
+    "technicalName": "Катушка реле с двумя встречными обмотками",
+    "shortName": "Катушка реле с двумя встречными обмотками",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -12,
+        "y": -36
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -12,
+        "y": 36
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 12,
+        "y": -36
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 12,
+        "y": 36
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.756-76",
+      "reference": "Таблица 1, п. 5",
+      "url": "https://files.stroyinf.ru/Data/26/2696.pdf"
     },
     "normativeStatus": "partial",
     "terminalStatus": "unreviewed",

@@ -12,6 +12,18 @@ import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('magnetic component additions keep legacy numbering and connect every terminal',()=>{
+  const lastLegacy=builtin.findIndex(d=>d.id==='schottkyDiode');
+  const added=builtin.slice(lastLegacy+1);
+  assert.equal(lastLegacy,195);
+  assert.equal(added.length,12);
+  assert.equal(new Set(added.map(d=>JSON.stringify(d.shapes))).size,12);
+  for(const d of added){
+    assert.equal(componentRecord(d).normativeStatus,'partial');
+    for(const pin of d.pins)assert.ok(d.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)),d.id);
+  }
+  assert.deepEqual(builtin.find(d=>d.id==='inductor').pins.map(({id,x,y})=>[id,x,y]),[['1',-40,0],['2',40,0]]);
+});
 test('logic and diode families use different functions or terminal topologies',()=>{
   const entries=builtin.filter(d=>/^(logic-|diode-array-)/.test(d.id));
   assert.equal(entries.length,24);

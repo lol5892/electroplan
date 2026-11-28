@@ -195,3 +195,51 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   }
   return catalog;
 }
+
+export function magneticSymbols({line,rect,pins,symbol}){
+  const arc=(x,y,w,h)=>({kind:'arc',x,y,w,h});
+  const winding=(y=0)=>[-21,-7,7,21].map(x=>arc(x,y,7,7));
+  const leads=y=>[line(-44,y,-28,y),line(28,y,44,y)];
+  const core=(y,dashed=false)=>dashed
+    ?[-24,-12,0,12,24].map(x=>line(x-3,y,x+3,y))
+    :[line(-28,y,28,y)];
+  const adjustment=[line(-19,16,19,-23),line(11,-20,19,-23,17,-15)];
+  const coil=(id,name,extra=[],contacts=pins([-44,0,'1'],[44,0,'2']))=>
+    symbol(id,name,'L','Электроснабжение',[...winding(),...leads(0),...extra],contacts);
+  const transformer=(id,name,extra=[],taps=[])=>{
+    const upper=winding(-13).map(({x,y,w,h})=>({
+      kind:'path',points:Array.from({length:13},(_,i)=>{
+        const angle=Math.PI*i/12;
+        return {x:x-w*Math.cos(angle),y:y+h*Math.sin(angle)};
+      })
+    }));
+    return symbol(id,name,'T','Трансформаторы',[
+      ...upper,...winding(13),...leads(-13),...leads(13),...extra
+    ],pins([-44,-13,'1'],[44,-13,'2'],[-44,13,'3'],[44,13,'4'],...taps));
+  };
+  return [
+    coil('inductor-tapped','Катушка индуктивности с одним отводом',[line(0,0,0,-25)],pins([-44,0,'1'],[44,0,'2'],[0,-25,'Отвод'])),
+    coil('inductor-powder-core','Катушка индуктивности с магнитодиэлектрическим магнитопроводом',core(-13,true)),
+    coil('inductor-tunable-core','Подстраиваемая катушка с магнитодиэлектрическим магнитопроводом',[...core(-13,true),...adjustment]),
+    coil('inductor-tunable-copper','Подстраиваемая катушка с медным сердечником',[
+      ...adjustment,{kind:'text',x:18,y:-12,text:'Cu',size:8}
+    ]),
+    coil('choke-ferromagnetic','Дроссель с ферромагнитным магнитопроводом',core(-13)),
+    symbol('reactor-power','Реактор для схем электроснабжения','L','Электроснабжение',[
+      arc(0,0,19,19),line(-44,0,-19,0),line(19,0,44,0),line(-14,0,14,0)
+    ],pins([-44,0,'1'],[44,0,'2'])),
+    transformer('transformer-air-fixed','Трансформатор без магнитопровода с постоянной связью'),
+    transformer('transformer-air-variable','Трансформатор без магнитопровода с переменной связью',adjustment),
+    transformer('transformer-powder-core','Трансформатор с магнитодиэлектрическим магнитопроводом',core(4,true)),
+    transformer('transformer-screened','Однофазный трансформатор с межобмоточным экраном',[
+      line(-28,0,38,0)
+    ],[[38,0,'Экран']]),
+    ...[false,true].map(opposed=>symbol(opposed?'relay-coil-opposed':'relay-coil-dual',
+      opposed?'Катушка реле с двумя встречными обмотками':'Катушка реле с двумя независимыми обмотками',
+      'KA','Промышленная автоматика',[
+        rect(-24,-16,48,32),
+        ...[-12,12].flatMap(x=>[line(x,-36,x,-16),line(x,16,x,36)]),
+        line(-19,7,-5,-7),opposed?line(5,-7,19,7):line(5,7,19,-7)
+      ],pins([-12,-36,'1'],[-12,36,'2'],[12,-36,'3'],[12,36,'4'])))
+  ];
+}
