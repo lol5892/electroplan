@@ -41,7 +41,9 @@ export function componentRecord(def){
     ['Автоматический выключатель, '+poles+(poles==='1'?' полюс':' полюса'),'Автоматический выключатель',['автомат','выключатель',name]]:
     [name,name,[]]);
   const source=['no','nc','change'].includes(id)?contact:id==='coil'?winding:
-    ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:audited[id]??null;
+    ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:audited[id]??(
+      /^logic-/.test(id)||id==='and'?['ГОСТ 2.743-91','Таблица 2, п. 41 и таблица 8, п. 4','https://www.gostrf.com/normadata/1/4294849/4294849507.pdf']:
+      id.startsWith('diode-array-')?semiconductor(id.includes('-anode-')?'8':'8а'):null);
   return {
     id,technicalName,shortName,synonyms,
     category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),

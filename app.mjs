@@ -92,7 +92,7 @@ function projectMenu(p){
     if(a==='delete')confirmAction('Удалить проект «'+p.name+'»?',async()=>{try{await remove(p.id);projects=projects.filter(x=>x.id!==p.id);home();}catch(e){notice(e.message);}});
   });
 }
-const appVersion='0.2-dev.2';
+const appVersion='0.2-dev.3';
 let updateStatus='Проверка обновлений запускается';
 function showUpdateStatus(status){
   updateStatus=status;

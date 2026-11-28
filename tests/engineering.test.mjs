@@ -12,6 +12,19 @@ import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('logic and diode families use different functions or terminal topologies',()=>{
+  const entries=builtin.filter(d=>/^(logic-|diode-array-)/.test(d.id));
+  assert.equal(entries.length,24);
+  assert.equal(new Set(entries.map(d=>JSON.stringify(d.shapes))).size,entries.length);
+  for(const def of entries){
+    assert.equal(def.pins.length,1+Number(def.id.split('-').at(-1)));
+    assert.equal(new Set(def.pins.map(p=>p.label)).size,def.pins.length);
+    for(const p of def.pins)assert.ok(def.shapes.some(shape=>shape.points?.some(q=>q.x===p.x&&q.y===p.y)));
+    assert.equal(componentRecord(def).normativeStatus,'partial');
+  }
+  assert.equal(builtin.find(d=>d.id==='logic-nand-4').shapes.filter(s=>s.kind==='ellipse').length,1);
+  assert.equal(builtin.find(d=>d.id==='logic-and-4').shapes.filter(s=>s.kind==='ellipse').length,0);
+});
 test('probe meters use solved branch data and distinguish electrical nodes',()=>{
   const s=demo(0).pages[0];
   const [supply,load,next]=s.items;

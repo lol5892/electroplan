@@ -1282,12 +1282,16 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "electricalModel": null,
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   },
   {
     "id": "opamp",
@@ -6456,6 +6460,1140 @@
     "electricalModel": null,
     "reviewDate": null,
     "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "logic-and-3",
+    "technicalName": "Логический элемент И, входов: 3",
+    "shortName": "Логический элемент И, входов: 3",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -12
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 12
+      },
+      {
+        "id": "4",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-and-4",
+    "technicalName": "Логический элемент И, входов: 4",
+    "shortName": "Логический элемент И, входов: 4",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "5",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-and-8",
+    "technicalName": "Логический элемент И, входов: 8",
+    "shortName": "Логический элемент И, входов: 8",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -42
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -30
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "5",
+        "label": "X5",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "6",
+        "label": "X6",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "7",
+        "label": "X7",
+        "x": -40,
+        "y": 30
+      },
+      {
+        "id": "8",
+        "label": "X8",
+        "x": -40,
+        "y": 42
+      },
+      {
+        "id": "9",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nand-2",
+    "technicalName": "Логический элемент И-НЕ, входов: 2",
+    "shortName": "Логический элемент И-НЕ, входов: 2",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nand-3",
+    "technicalName": "Логический элемент И-НЕ, входов: 3",
+    "shortName": "Логический элемент И-НЕ, входов: 3",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -12
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 12
+      },
+      {
+        "id": "4",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nand-4",
+    "technicalName": "Логический элемент И-НЕ, входов: 4",
+    "shortName": "Логический элемент И-НЕ, входов: 4",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "5",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nand-8",
+    "technicalName": "Логический элемент И-НЕ, входов: 8",
+    "shortName": "Логический элемент И-НЕ, входов: 8",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -42
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -30
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "5",
+        "label": "X5",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "6",
+        "label": "X6",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "7",
+        "label": "X7",
+        "x": -40,
+        "y": 30
+      },
+      {
+        "id": "8",
+        "label": "X8",
+        "x": -40,
+        "y": 42
+      },
+      {
+        "id": "9",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-or-2",
+    "technicalName": "Логический элемент ИЛИ, входов: 2",
+    "shortName": "Логический элемент ИЛИ, входов: 2",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-or-3",
+    "technicalName": "Логический элемент ИЛИ, входов: 3",
+    "shortName": "Логический элемент ИЛИ, входов: 3",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -12
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 12
+      },
+      {
+        "id": "4",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-or-4",
+    "technicalName": "Логический элемент ИЛИ, входов: 4",
+    "shortName": "Логический элемент ИЛИ, входов: 4",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "5",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-or-8",
+    "technicalName": "Логический элемент ИЛИ, входов: 8",
+    "shortName": "Логический элемент ИЛИ, входов: 8",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -42
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -30
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "5",
+        "label": "X5",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "6",
+        "label": "X6",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "7",
+        "label": "X7",
+        "x": -40,
+        "y": 30
+      },
+      {
+        "id": "8",
+        "label": "X8",
+        "x": -40,
+        "y": 42
+      },
+      {
+        "id": "9",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nor-2",
+    "technicalName": "Логический элемент ИЛИ-НЕ, входов: 2",
+    "shortName": "Логический элемент ИЛИ-НЕ, входов: 2",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nor-3",
+    "technicalName": "Логический элемент ИЛИ-НЕ, входов: 3",
+    "shortName": "Логический элемент ИЛИ-НЕ, входов: 3",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -12
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 12
+      },
+      {
+        "id": "4",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nor-4",
+    "technicalName": "Логический элемент ИЛИ-НЕ, входов: 4",
+    "shortName": "Логический элемент ИЛИ-НЕ, входов: 4",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "5",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-nor-8",
+    "technicalName": "Логический элемент ИЛИ-НЕ, входов: 8",
+    "shortName": "Логический элемент ИЛИ-НЕ, входов: 8",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -42
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": -30
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": -18
+      },
+      {
+        "id": "4",
+        "label": "X4",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "5",
+        "label": "X5",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "6",
+        "label": "X6",
+        "x": -40,
+        "y": 18
+      },
+      {
+        "id": "7",
+        "label": "X7",
+        "x": -40,
+        "y": 30
+      },
+      {
+        "id": "8",
+        "label": "X8",
+        "x": -40,
+        "y": 42
+      },
+      {
+        "id": "9",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-xor-2",
+    "technicalName": "Логический элемент Исключающее ИЛИ, входов: 2",
+    "shortName": "Логический элемент Исключающее ИЛИ, входов: 2",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-xnor-2",
+    "technicalName": "Логический элемент Исключающее ИЛИ-НЕ, входов: 2",
+    "shortName": "Логический элемент Исключающее ИЛИ-НЕ, входов: 2",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -6
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 6
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-not-1",
+    "technicalName": "Логический элемент НЕ, входов: 1",
+    "shortName": "Логический элемент НЕ, входов: 1",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-buffer-1",
+    "technicalName": "Логический элемент Буфер, входов: 1",
+    "shortName": "Логический элемент Буфер, входов: 1",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "logic-majority-3",
+    "technicalName": "Логический элемент Большинство, входов: 3",
+    "shortName": "Логический элемент Большинство, входов: 3",
+    "synonyms": [],
+    "category": "Цифровая электроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "X1",
+        "x": -40,
+        "y": -12
+      },
+      {
+        "id": "2",
+        "label": "X2",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "X3",
+        "x": -40,
+        "y": 12
+      },
+      {
+        "id": "4",
+        "label": "Y",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.743-91",
+      "reference": "Таблица 2, п. 41 и таблица 8, п. 4",
+      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "diode-array-anode-2",
+    "technicalName": "Диодная сборка с общим анодом, диодов: 2",
+    "shortName": "Диодная сборка с общим анодом, диодов: 2",
+    "synonyms": [],
+    "category": "Силовая электроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "А",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "К1",
+        "x": 44,
+        "y": -11
+      },
+      {
+        "id": "3",
+        "label": "К2",
+        "x": 44,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 8",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "diode-array-anode-3",
+    "technicalName": "Диодная сборка с общим анодом, диодов: 3",
+    "shortName": "Диодная сборка с общим анодом, диодов: 3",
+    "synonyms": [],
+    "category": "Силовая электроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "А",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "К1",
+        "x": 44,
+        "y": -22
+      },
+      {
+        "id": "3",
+        "label": "К2",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "К3",
+        "x": 44,
+        "y": 22
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 8",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "diode-array-cathode-2",
+    "technicalName": "Диодная сборка с общим катодом, диодов: 2",
+    "shortName": "Диодная сборка с общим катодом, диодов: 2",
+    "synonyms": [],
+    "category": "Силовая электроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "К",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "А1",
+        "x": -44,
+        "y": -11
+      },
+      {
+        "id": "3",
+        "label": "А2",
+        "x": -44,
+        "y": 11
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 8а",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "diode-array-cathode-3",
+    "technicalName": "Диодная сборка с общим катодом, диодов: 3",
+    "shortName": "Диодная сборка с общим катодом, диодов: 3",
+    "synonyms": [],
+    "category": "Силовая электроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "К",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "А1",
+        "x": -44,
+        "y": -22
+      },
+      {
+        "id": "3",
+        "label": "А2",
+        "x": -44,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "А3",
+        "x": -44,
+        "y": 22
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 8а",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
   },
   {
     "id": "tunnelDiode",

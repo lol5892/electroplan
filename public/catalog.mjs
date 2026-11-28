@@ -146,5 +146,52 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   add('ptc','Позистор','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'+t')]);
   add('ntc','Термистор NTC','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'−t')]);
   add('varistor','Варистор','RU','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'U')]);
+  const logicFunctions=[
+    ['and','И','&',false,[3,4,8]],
+    ['nand','И-НЕ','&',true,[2,3,4,8]],
+    ['or','ИЛИ','≥1',false,[2,3,4,8]],
+    ['nor','ИЛИ-НЕ','≥1',true,[2,3,4,8]],
+    ['xor','Исключающее ИЛИ','=1',false,[2]],
+    ['xnor','Исключающее ИЛИ-НЕ','=1',true,[2]],
+    ['not','НЕ','1',true,[1]],
+    ['buffer','Буфер','1',false,[1]],
+    ['majority','Большинство','≥2',false,[3]]
+  ];
+  for(const [family,label,operation,inverted,inputCounts] of logicFunctions){
+    for(const count of inputCounts){
+      const rows=Array.from({length:count},(_,i)=>(i-(count-1)/2)*12);
+      const halfHeight=Math.max(16,rows.at(-1)+9);
+      const def=symbol('logic-'+family+'-'+count,`Логический элемент ${label}, входов: ${count}`,'DD','Цифровая электроника',[
+        rect(-20,-halfHeight,40,halfHeight*2),
+        {...text(0,-halfHeight+14,operation),anchor:'middle'},
+        ...rows.map(y=>line(-40,y,-20,y)),
+        ...(inverted?[circle(24,0,4)]:[]),
+        line(inverted?28:20,0,40,0)
+      ],pins(...rows.map((y,i)=>[-40,y,'X'+(i+1)]),[40,0,'Y']));
+      def.subcategory='Логические элементы';
+      catalog.push(def);
+    }
+  }
+  for(const common of ['anode','cathode']){
+    for(const count of [2,3]){
+      const leftCommon=common==='anode';
+      const rows=Array.from({length:count},(_,i)=>(i-(count-1)/2)*22);
+      const busX=leftCommon?-26:26;
+      const commonLeadX=leftCommon?-44:44;
+      const separateLeadX=-commonLeadX;
+      const def=symbol(`diode-array-${common}-${count}`,`Диодная сборка с общим ${leftCommon?'анодом':'катодом'}, диодов: ${count}`,'VD','Силовая электроника',[
+        line(commonLeadX,0,busX,0),line(busX,rows[0],busX,rows.at(-1)),
+        ...rows.flatMap(y=>[
+          line(leftCommon?busX:separateLeadX,y,-9,y),
+          line(-9,y-7,6,y,-9,y+7,-9,y-7),
+          line(6,y-7,6,y+7),
+          line(6,y,leftCommon?separateLeadX:busX,y),
+          circle(busX,y,1.8)
+        ])
+      ],pins([commonLeadX,0,leftCommon?'А':'К'],...rows.map((y,i)=>[separateLeadX,y,(leftCommon?'К':'А')+(i+1)])));
+      def.subcategory='Диодные сборки';
+      catalog.push(def);
+    }
+  }
   return catalog;
 }
