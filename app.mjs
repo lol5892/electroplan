@@ -1,3 +1,4 @@
+import {componentRecord} from './registry.mjs';
 import {voltageBetween} from './dc.mjs';
 import {demoDescriptions,makeDemo} from './examples.mjs';
 import {modelFor,coilTypes,contactTypes} from './automation.mjs';
@@ -98,10 +99,10 @@ function settings(){
 function catalog(insert){
   const defs=insert?[...definitions(active.value).values()]:[...builtin,...library];
   const byId=new Map(defs.map(d=>[d.id,d]));
-  const category=d=>({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[d.category]??d.category??'Личная библиотека');
+  const records=new Map(defs.map(d=>[d.id,componentRecord(d)]));
+  const category=d=>records.get(d.id).category;
   const groups=[...new Set(defs.map(category))];
   let group='',list=false;
-  const aliases={vfd3:'трёхфазный преобразователь частоты частотник vfd',vfd1:'однофазный преобразователь частоты частотник vfd',coil:'катушка контактор пускатель',no:'но замыкающий',nc:'нз размыкающий',breaker1:'автомат выключатель',battery:'аккумулятор батарея',resistor:'сопротивление',lamp:'индикатор лампочка'};
   const normalize=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е');
   let tab='all';
   function refresh(){
@@ -111,12 +112,12 @@ function catalog(insert){
     by('.catalog',modal).innerHTML=source.filter(d=>
       (tab!=='favorites'||favorites.has(d.id))&&
       (!group||category(d)===group)&&
-      terms.every(term=>normalize(d.name+' '+d.prefix+' '+category(d)+' '+(aliases[d.id]??'')).includes(term))
+      terms.every(term=>normalize([d.name,d.prefix,category(d),records.get(d.id).technicalName,...records.get(d.id).synonyms].join(' ')).includes(term))
     ).map(d=>{
       const checked=favorites.has(d.id);
       return '<article class="catalog-card">'+btn('sym:'+d.id,d.name,
-        '<svg viewBox="-65 -70 130 140" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span>'+esc(d.name)+'</span>','symbol')+
-        '<button type="button" class="favorite" aria-pressed="'+checked+'" aria-label="'+esc((checked?'Убрать из избранного: ':'В избранное: ')+d.name)+'" data-action="favorite:'+esc(d.id)+'">'+(checked?'★':'☆')+'</button></article>';
+        '<svg viewBox="-65 -70 130 140" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
+        '<button type="button" class="favorite" aria-pressed="'+checked+'" aria-label="'+esc((checked?'Убрать из избранного: ':'В избранное: ')+d.name)+'" data-action="favorite:'+esc(d.id)+'">'+(checked?'★':'☆')+'</button>'+btn('info:'+d.id,'Сведения: '+d.name,'ⓘ','favorite')+'</article>';
     }).join('')||'<p>Компоненты не найдены.</p>';
     for(const button of modal.querySelectorAll('.catalog-tabs button')){
       const selected=button.dataset.action==='tab:'+tab;
@@ -129,6 +130,7 @@ function catalog(insert){
     if(a.startsWith('group:')){const i=a.slice(6);group=i===''?'':groups[Number(i)];by('.category-picker span',modal).textContent=group||'Все';by('details',modal).open=false;refresh();return;}
     if(a==='custom'){custom(insert);return;}
     if(a.startsWith('tab:')){tab=a.slice(4);refresh();return;}
+    if(a.startsWith('info:')){const def=byId.get(a.slice(5));if(def)symbolDetail(def,insert);return;}
     if(a.startsWith('favorite:')){
       const id=a.slice(9);
       if(favorites.has(id))favorites.delete(id);else favorites.add(id);
@@ -144,7 +146,15 @@ function catalog(insert){
   by('input[type=search]',modal).oninput=refresh;
   refresh();
 }
-function symbolDetail(def){dialog(def.name,'<p>Префикс '+esc(def.prefix)+' · выводов '+def.pins.length+'</p>'+buttons([['variant','Создать вариант']]),()=>custom(false,def));}
+function symbolDetail(def,insert=false){
+  const r=componentRecord(def);
+  const source=r.source?'<p>'+esc(r.source.edition+' · '+r.source.reference)+'</p>':'';
+  const terminals=r.terminals.map(t=>esc(t.label)+' (#'+esc(t.id)+')').join(', ');
+  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+' · выводы: '+(terminals||'нет')+'</p>'+source+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
+    if(a==='return')catalog(insert);
+    if(a==='variant')custom(insert,def);
+  });
+}
 function custom(insert,initial){
   const shapes=structuredClone(initial?.shapes??[]),pins=structuredClone(initial?.pins??[]);
   let first=null;

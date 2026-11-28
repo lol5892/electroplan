@@ -1,0 +1,41 @@
+import {modelFor} from './automation.mjs';
+
+const contact=['ГОСТ 2.755-87','Таблица 1 и таблица 10, п. 1','https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf'];
+const winding=['ГОСТ 2.756-76','Таблица 1, пп. 1–2, таблица 2, п. 2','https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf'];
+const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Standart/2.728-74.pdf'];
+const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
+const instruments=new Set(['ohmmeter','megohmmeter','frequencyMeter','phaseAngleMeter','milliammeter','millivoltmeter']);
+const names={
+  no:['Замыкающий контакт','Контакт НО',['нормально открытый контакт','NO','НО']],
+  nc:['Размыкающий контакт','Контакт НЗ',['нормально закрытый контакт','NC','НЗ']],
+  change:['Переключающий контакт','Переключающий контакт',['SPDT','перекидной контакт']],
+  coil:['Катушка контактора','Катушка контактора',['катушка магнитного пускателя','A1 A2']],
+  rcd:['Устройство защитного отключения','УЗО',['УЗО','RCD']],
+  plc:['Программируемый логический контроллер','ПЛК',['ПЛК','PLC']],
+  vfd1:['Преобразователь частоты с однофазным входом','ПЧ, однофазный вход',['однофазный преобразователь','частотник','VFD']],
+  vfd3:['Преобразователь частоты с трёхфазным входом','ПЧ, трёхфазный вход',['трёхфазный преобразователь','частотник','VFD']],
+  battery:['Батарея гальванических элементов','Батарея',['батарейка','источник постоянного напряжения']],
+  resistor:['Постоянный резистор','Резистор',['резистор','сопротивление']],
+  cap:['Конденсатор постоянной ёмкости','Конденсатор',['неполярный конденсатор']],
+  lamp:['Сигнальная лампа','Лампа',['лампочка','индикатор']]
+};
+export function componentRecord(def){
+  const {id,name,category,prefix,pins}=def;
+  const poles=/^breaker([1-4])$/.exec(id)?.[1];
+  const [technicalName,shortName,synonyms]=names[id]??(poles?
+    ['Автоматический выключатель, '+poles+(poles==='1'?' полюс':' полюса'),'Автоматический выключатель',['автомат','выключатель',name]]:
+    [name,name,[]]);
+  const source=['no','nc','change'].includes(id)?contact:id==='coil'?winding:
+    ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:null;
+  return {
+    id,technicalName,shortName,synonyms,
+    category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),
+    prefix,terminals:pins.map(({id,label,x,y})=>({id,label,x,y})),
+    source:source?{edition:source[0],reference:source[1],url:source[2]}:null,
+    normativeStatus:source?'partial':'unreviewed',
+    terminalStatus:'unreviewed',
+    electricalModel:modelFor(id)??null,
+    reviewDate:source?'2026-11-28':null,
+    limitations:source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':'Нормативная сверка не завершена.'
+  };
+}

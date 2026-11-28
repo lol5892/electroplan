@@ -1,0 +1,6427 @@
+[
+  {
+    "id": "breaker1",
+    "technicalName": "Автоматический выключатель, 1 полюс",
+    "shortName": "Автоматический выключатель",
+    "synonyms": [
+      "автомат",
+      "выключатель",
+      "Автомат · 1 пол."
+    ],
+    "category": "Электроснабжение",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "breaker2",
+    "technicalName": "Автоматический выключатель, 2 полюса",
+    "shortName": "Автоматический выключатель",
+    "synonyms": [
+      "автомат",
+      "выключатель",
+      "Автомат · 2 пол."
+    ],
+    "category": "Электроснабжение",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -10
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": -10
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 40,
+        "y": 10
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "breaker3",
+    "technicalName": "Автоматический выключатель, 3 полюса",
+    "shortName": "Автоматический выключатель",
+    "synonyms": [
+      "автомат",
+      "выключатель",
+      "Автомат · 3 пол."
+    ],
+    "category": "Электроснабжение",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -20
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": -20
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "5",
+        "x": -40,
+        "y": 20
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": 40,
+        "y": 20
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "breaker4",
+    "technicalName": "Автоматический выключатель, 4 полюса",
+    "shortName": "Автоматический выключатель",
+    "synonyms": [
+      "автомат",
+      "выключатель",
+      "Автомат · 4 пол."
+    ],
+    "category": "Электроснабжение",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -30
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": -30
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -40,
+        "y": -10
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 40,
+        "y": -10
+      },
+      {
+        "id": "5",
+        "label": "5",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": 40,
+        "y": 10
+      },
+      {
+        "id": "7",
+        "label": "7",
+        "x": -40,
+        "y": 30
+      },
+      {
+        "id": "8",
+        "label": "8",
+        "x": 40,
+        "y": 30
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "fuse",
+    "technicalName": "Предохранитель",
+    "shortName": "Предохранитель",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "FU",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "isolator",
+    "technicalName": "Разъединитель",
+    "shortName": "Разъединитель",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "battery",
+    "technicalName": "Батарея гальванических элементов",
+    "shortName": "Батарея",
+    "synonyms": [
+      "батарейка",
+      "источник постоянного напряжения"
+    ],
+    "category": "Электроснабжение",
+    "prefix": "GB",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "source",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "supply",
+    "technicalName": "Источник питания",
+    "shortName": "Источник питания",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "G",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "source",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "rcd",
+    "technicalName": "Устройство защитного отключения",
+    "shortName": "УЗО",
+    "synonyms": [
+      "УЗО",
+      "RCD"
+    ],
+    "category": "Электроснабжение",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 40,
+        "y": 10
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "coil",
+    "technicalName": "Катушка контактора",
+    "shortName": "Катушка контактора",
+    "synonyms": [
+      "катушка магнитного пускателя",
+      "A1 A2"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.756-76",
+      "reference": "Таблица 1, пп. 1–2, таблица 2, п. 2",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "coil",
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "no",
+    "technicalName": "Замыкающий контакт",
+    "shortName": "Контакт НО",
+    "synonyms": [
+      "нормально открытый контакт",
+      "NO",
+      "НО"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "13",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "14",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.755-87",
+      "reference": "Таблица 1 и таблица 10, п. 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "contact",
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "nc",
+    "technicalName": "Размыкающий контакт",
+    "shortName": "Контакт НЗ",
+    "synonyms": [
+      "нормально закрытый контакт",
+      "NC",
+      "НЗ"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "21",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "22",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.755-87",
+      "reference": "Таблица 1 и таблица 10, п. 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "contact",
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "change",
+    "technicalName": "Переключающий контакт",
+    "shortName": "Переключающий контакт",
+    "synonyms": [
+      "SPDT",
+      "перекидной контакт"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "SA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 40,
+        "y": 15
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.755-87",
+      "reference": "Таблица 1 и таблица 10, п. 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "start",
+    "technicalName": "Кнопка «Пуск»",
+    "shortName": "Кнопка «Пуск»",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "SB",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "stop",
+    "technicalName": "Кнопка «Стоп»",
+    "shortName": "Кнопка «Стоп»",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "SB",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "closed",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "relay",
+    "technicalName": "Промежуточное реле",
+    "shortName": "Промежуточное реле",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "coil",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "timer",
+    "technicalName": "Реле времени",
+    "shortName": "Реле времени",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "coil",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "sensor",
+    "technicalName": "Датчик",
+    "shortName": "Датчик",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "vfd",
+    "technicalName": "Частотный преобразователь",
+    "shortName": "Частотный преобразователь",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "plc",
+    "technicalName": "Программируемый логический контроллер",
+    "shortName": "ПЛК",
+    "synonyms": [
+      "ПЛК",
+      "PLC"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "A",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motor1",
+    "technicalName": "Однофазный двигатель",
+    "shortName": "Однофазный двигатель",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motor3",
+    "technicalName": "Трёхфазный двигатель",
+    "shortName": "Трёхфазный двигатель",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U",
+        "x": -40,
+        "y": -12
+      },
+      {
+        "id": "2",
+        "label": "V",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "W",
+        "x": -40,
+        "y": 12
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motordc",
+    "technicalName": "Двигатель постоянного тока",
+    "shortName": "Двигатель постоянного тока",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "generator",
+    "technicalName": "Генератор",
+    "shortName": "Генератор",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "G",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "transformer",
+    "technicalName": "Трансформатор",
+    "shortName": "Трансформатор",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -10
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 40,
+        "y": -10
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": 40,
+        "y": 10
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "switch",
+    "technicalName": "Выключатель",
+    "shortName": "Выключатель",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "SA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "lamp",
+    "technicalName": "Сигнальная лампа",
+    "shortName": "Лампа",
+    "synonyms": [
+      "лампочка",
+      "индикатор"
+    ],
+    "category": "Бытовая электрика",
+    "prefix": "EL",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "load",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "socket",
+    "technicalName": "Розетка",
+    "shortName": "Розетка",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "meter",
+    "technicalName": "Счётчик электроэнергии",
+    "shortName": "Счётчик электроэнергии",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "PI",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "resistor",
+    "technicalName": "Постоянный резистор",
+    "shortName": "Резистор",
+    "synonyms": [
+      "резистор",
+      "сопротивление"
+    ],
+    "category": "Радиоэлектроника",
+    "prefix": "R",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.728-74",
+      "reference": "Таблица 6",
+      "url": "https://prikladmeh.ru/Standart/2.728-74.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "load",
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "variable",
+    "technicalName": "Переменный резистор",
+    "shortName": "Переменный резистор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "RP",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 0,
+        "y": -27
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "cap",
+    "technicalName": "Конденсатор постоянной ёмкости",
+    "shortName": "Конденсатор",
+    "synonyms": [
+      "неполярный конденсатор"
+    ],
+    "category": "Радиоэлектроника",
+    "prefix": "C",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.728-74",
+      "reference": "Таблица 6",
+      "url": "https://prikladmeh.ru/Standart/2.728-74.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "diode",
+    "technicalName": "Диод",
+    "shortName": "Диод",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "led",
+    "technicalName": "Светодиод",
+    "shortName": "Светодиод",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "zener",
+    "technicalName": "Стабилитрон",
+    "shortName": "Стабилитрон",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "inductor",
+    "technicalName": "Индуктивность",
+    "shortName": "Индуктивность",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "L",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ic",
+    "technicalName": "Микросхема",
+    "shortName": "Микросхема",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -10
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "and",
+    "technicalName": "Логический элемент И",
+    "shortName": "Логический элемент И",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -10
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "opamp",
+    "technicalName": "Операционный усилитель",
+    "shortName": "Операционный усилитель",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": -10
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -40,
+        "y": 10
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "terminal",
+    "technicalName": "Клемма",
+    "shortName": "Клемма",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "XT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ground",
+    "technicalName": "Заземление",
+    "shortName": "Заземление",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PE",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "PE",
+        "x": 0,
+        "y": -25
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "netPE",
+    "technicalName": "Метка PE",
+    "shortName": "Метка PE",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PE",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "PE",
+        "x": -40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "netN",
+    "technicalName": "Метка N",
+    "shortName": "Метка N",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "N",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "N",
+        "x": -40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "netL1",
+    "technicalName": "Метка L1",
+    "shortName": "Метка L1",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "L1",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "netL2",
+    "technicalName": "Метка L2",
+    "shortName": "Метка L2",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "L2",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L2",
+        "x": -40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "netL3",
+    "technicalName": "Метка L3",
+    "shortName": "Метка L3",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "L3",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L3",
+        "x": -40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "voltage",
+    "technicalName": "Вольтметр",
+    "shortName": "Вольтметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "current",
+    "technicalName": "Амперметр",
+    "shortName": "Амперметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "watt",
+    "technicalName": "Ваттметр",
+    "shortName": "Ваттметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PW",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ohmmeter",
+    "technicalName": "Омметр",
+    "shortName": "Омметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "P",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "Таблица обозначений приборов",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "megohmmeter",
+    "technicalName": "Мегаомметр",
+    "shortName": "Мегаомметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "P",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "Таблица обозначений приборов",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "frequencyMeter",
+    "technicalName": "Частотомер",
+    "shortName": "Частотомер",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "P",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "Таблица обозначений приборов",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "phaseAngleMeter",
+    "technicalName": "Фазометр",
+    "shortName": "Фазометр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "P",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "Таблица обозначений приборов",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "milliammeter",
+    "technicalName": "Миллиамперметр",
+    "shortName": "Миллиамперметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "P",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "Таблица обозначений приборов",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "millivoltmeter",
+    "technicalName": "Милливольтметр",
+    "shortName": "Милливольтметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "P",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "Таблица обозначений приборов",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf"
+    },
+    "normativeStatus": "partial",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": "2026-11-28",
+    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+  },
+  {
+    "id": "indicator",
+    "technicalName": "Контрольная лампа",
+    "shortName": "Контрольная лампа",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "HL",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "safety",
+    "technicalName": "Реле безопасности",
+    "shortName": "Реле безопасности",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "S11",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "S12",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "13",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "6",
+        "label": "14",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "7",
+        "label": "23",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "8",
+        "label": "24",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "timerOn",
+    "technicalName": "Реле задержки включения",
+    "shortName": "Реле задержки включения",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "15",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "4",
+        "label": "16",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "18",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "timerOff",
+    "technicalName": "Реле задержки отключения",
+    "shortName": "Реле задержки отключения",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "B1",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "15",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "5",
+        "label": "16",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "18",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "latch",
+    "technicalName": "Импульсное реле",
+    "shortName": "Импульсное реле",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "S",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "11",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "5",
+        "label": "12",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "14",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ssrAc",
+    "technicalName": "Твердотельное реле переменного тока",
+    "shortName": "Твердотельное реле переменного тока",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "VS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "L",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "T",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ssrDc",
+    "technicalName": "Твердотельное реле постоянного тока",
+    "shortName": "Твердотельное реле постоянного тока",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "VS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "+OUT",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "−OUT",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "phaseMon",
+    "technicalName": "Реле контроля фаз",
+    "shortName": "Реле контроля фаз",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "11",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "5",
+        "label": "12",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "14",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "thermal",
+    "technicalName": "Тепловое реле перегрузки",
+    "shortName": "Тепловое реле перегрузки",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KK",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "T1",
+        "x": 56,
+        "y": -28
+      },
+      {
+        "id": "5",
+        "label": "T2",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "6",
+        "label": "T3",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "7",
+        "label": "95",
+        "x": 56,
+        "y": 14
+      },
+      {
+        "id": "8",
+        "label": "96",
+        "x": 56,
+        "y": 28
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "vfd1",
+    "technicalName": "Преобразователь частоты с однофазным входом",
+    "shortName": "ПЧ, однофазный вход",
+    "synonyms": [
+      "однофазный преобразователь",
+      "частотник",
+      "VFD"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "PE",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "U",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "5",
+        "label": "V",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "W",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "vfd3",
+    "technicalName": "Преобразователь частоты с трёхфазным входом",
+    "shortName": "ПЧ, трёхфазный вход",
+    "synonyms": [
+      "трёхфазный преобразователь",
+      "частотник",
+      "VFD"
+    ],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "PE",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "U",
+        "x": 56,
+        "y": -28
+      },
+      {
+        "id": "6",
+        "label": "V",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "7",
+        "label": "W",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "8",
+        "label": "P+",
+        "x": 56,
+        "y": 14
+      },
+      {
+        "id": "9",
+        "label": "BR",
+        "x": 56,
+        "y": 28
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "soft",
+    "technicalName": "Устройство плавного пуска",
+    "shortName": "Устройство плавного пуска",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -28
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "A1",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "5",
+        "label": "A2",
+        "x": -56,
+        "y": 28
+      },
+      {
+        "id": "6",
+        "label": "T1",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "7",
+        "label": "T2",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "8",
+        "label": "T3",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "servo",
+    "technicalName": "Сервопривод с обратной связью",
+    "shortName": "Сервопривод с обратной связью",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "CMD",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "EN",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "U",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "6",
+        "label": "V",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "7",
+        "label": "W",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "8",
+        "label": "FB",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "stepperDrive",
+    "technicalName": "Драйвер шагового двигателя",
+    "shortName": "Драйвер шагового двигателя",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "V+",
+        "x": -56,
+        "y": -28
+      },
+      {
+        "id": "2",
+        "label": "GND",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "3",
+        "label": "STEP",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "DIR",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "5",
+        "label": "EN",
+        "x": -56,
+        "y": 28
+      },
+      {
+        "id": "6",
+        "label": "A+",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "7",
+        "label": "A−",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "8",
+        "label": "B+",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "9",
+        "label": "B−",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "plcIn",
+    "technicalName": "Модуль дискретных входов ПЛК",
+    "shortName": "Модуль дискретных входов ПЛК",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "A",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "I0",
+        "x": -56,
+        "y": -28
+      },
+      {
+        "id": "2",
+        "label": "I1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "3",
+        "label": "I2",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "I3",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "5",
+        "label": "COM",
+        "x": -56,
+        "y": 28
+      },
+      {
+        "id": "6",
+        "label": "BUS",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "plcOut",
+    "technicalName": "Модуль дискретных выходов ПЛК",
+    "shortName": "Модуль дискретных выходов ПЛК",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "A",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "BUS",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "L+",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "M",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "Q0",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "5",
+        "label": "Q1",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "Q2",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "7",
+        "label": "Q3",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "plcAnalog",
+    "technicalName": "Модуль аналогового ввода ПЛК",
+    "shortName": "Модуль аналогового ввода ПЛК",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "A",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "AI+",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "AI−",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "SH",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "BUS",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "pnpSensor",
+    "technicalName": "Датчик приближения PNP",
+    "shortName": "Датчик приближения PNP",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "BN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "BU",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "BK",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "npnSensor",
+    "technicalName": "Датчик приближения NPN",
+    "shortName": "Датчик приближения NPN",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "BN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "BU",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "BK",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "encoder",
+    "technicalName": "Инкрементальный энкодер",
+    "shortName": "Инкрементальный энкодер",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "V+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "GND",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "A",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "4",
+        "label": "B",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "Z",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "pressure",
+    "technicalName": "Датчик давления 4–20 мА",
+    "shortName": "Датчик давления 4–20 мА",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+LOOP",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "−LOOP",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "loadCell",
+    "technicalName": "Тензодатчик мостовой",
+    "shortName": "Тензодатчик мостовой",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "EX+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "EX−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "SIG+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "SIG−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "rtd3",
+    "technicalName": "Термосопротивление трёхпроводное",
+    "shortName": "Термосопротивление трёхпроводное",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "B",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "B′",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "thermocouple",
+    "technicalName": "Термопара",
+    "shortName": "Термопара",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "T+",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "T−",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "isolated",
+    "technicalName": "Гальванический развязыватель аналогового сигнала",
+    "shortName": "Гальванический развязыватель аналогового сигнала",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "IN+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "IN−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "OUT+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "OUT−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "valve5",
+    "technicalName": "Распределитель с двумя электромагнитами",
+    "shortName": "Распределитель с двумя электромагнитами",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "Y",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "Y1+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "Y1−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "Y2+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "Y2−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "brake",
+    "technicalName": "Электромагнитный тормоз",
+    "shortName": "Электромагнитный тормоз",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "Y",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "−",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ats",
+    "technicalName": "Автоматический ввод резерва",
+    "shortName": "Автоматический ввод резерва",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "QS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "N1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "L2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "N2",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "L",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "N",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ups",
+    "technicalName": "Источник бесперебойного питания",
+    "shortName": "Источник бесперебойного питания",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -28
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "3",
+        "label": "PE",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "BAT+",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "5",
+        "label": "BAT−",
+        "x": -56,
+        "y": 28
+      },
+      {
+        "id": "6",
+        "label": "L",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "7",
+        "label": "N",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "8",
+        "label": "PE",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "rectifier",
+    "technicalName": "Однофазный диодный мост",
+    "shortName": "Однофазный диодный мост",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "~",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "~",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "rectifier3",
+    "technicalName": "Трёхфазный выпрямитель",
+    "shortName": "Трёхфазный выпрямитель",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "VD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "inverter",
+    "technicalName": "Инвертор постоянного напряжения",
+    "shortName": "Инвертор постоянного напряжения",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "DC+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "DC−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "L",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "N",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "buck",
+    "technicalName": "Понижающий преобразователь",
+    "shortName": "Понижающий преобразователь",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "VIN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "GND",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "VOUT",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "GND",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "boost",
+    "technicalName": "Повышающий преобразователь",
+    "shortName": "Повышающий преобразователь",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "VIN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "GND",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "VOUT",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "GND",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "dcIso",
+    "technicalName": "Изолированный преобразователь DC/DC",
+    "shortName": "Изолированный преобразователь DC/DC",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "IN+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "IN−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "OUT+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "OUT−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "psu1",
+    "technicalName": "Блок питания 230 В → 24 В",
+    "shortName": "Блок питания 230 В → 24 В",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "G",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "PE",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "+24",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "0V",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "psu3",
+    "technicalName": "Трёхфазный блок питания",
+    "shortName": "Трёхфазный блок питания",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "G",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "PE",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "+24",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "0V",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "spd",
+    "technicalName": "Устройство защиты от импульсных перенапряжений",
+    "shortName": "Устройство защиты от импульсных перенапряжений",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "FV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "PE",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "rcbo",
+    "technicalName": "Дифференциальный автомат",
+    "shortName": "Дифференциальный автомат",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "QF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "L′",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "N′",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "phaseMeter",
+    "technicalName": "Трёхфазный счётчик прямого включения",
+    "shortName": "Трёхфазный счётчик прямого включения",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "PI",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "L2",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "L3",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "N",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "L1′",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "6",
+        "label": "L2′",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "7",
+        "label": "L3′",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "8",
+        "label": "N′",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ct",
+    "technicalName": "Трансформатор тока",
+    "shortName": "Трансформатор тока",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "TA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "P1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "P2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "S1",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "S2",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "vt",
+    "technicalName": "Трансформатор напряжения",
+    "shortName": "Трансформатор напряжения",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "TV",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "X",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "a",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "x",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "autot",
+    "technicalName": "Автотрансформатор с отводом",
+    "shortName": "Автотрансформатор с отводом",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "X",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "a",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "splitT",
+    "technicalName": "Трансформатор со средней точкой",
+    "shortName": "Трансформатор со средней точкой",
+    "synonyms": [],
+    "category": "Электроснабжение",
+    "prefix": "T",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "P1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "P2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "S1",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "4",
+        "label": "CT",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "S2",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motor6",
+    "technicalName": "Асинхронный двигатель с шестью выводами",
+    "shortName": "Асинхронный двигатель с шестью выводами",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U1",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "V1",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "W1",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "U2",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "5",
+        "label": "V2",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "6",
+        "label": "W2",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motorCap",
+    "technicalName": "Однофазный двигатель с дополнительной обмоткой",
+    "shortName": "Однофазный двигатель с дополнительной обмоткой",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "U2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "Z1",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "Z2",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motorPM",
+    "technicalName": "Двигатель с постоянными магнитами",
+    "shortName": "Двигатель с постоянными магнитами",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A+",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "A−",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motorField",
+    "technicalName": "Двигатель с независимым возбуждением",
+    "shortName": "Двигатель с независимым возбуждением",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "F1",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "F2",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motorBldc",
+    "technicalName": "Бесщёточный двигатель с датчиками Холла",
+    "shortName": "Бесщёточный двигатель с датчиками Холла",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "U",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "V",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "W",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "+",
+        "x": 56,
+        "y": -28
+      },
+      {
+        "id": "5",
+        "label": "−",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "6",
+        "label": "H1",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "7",
+        "label": "H2",
+        "x": 56,
+        "y": 14
+      },
+      {
+        "id": "8",
+        "label": "H3",
+        "x": 56,
+        "y": 28
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motorStep",
+    "technicalName": "Биполярный шаговый двигатель",
+    "shortName": "Биполярный шаговый двигатель",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "A−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "B+",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "B−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "gen3",
+    "technicalName": "Трёхфазный генератор",
+    "shortName": "Трёхфазный генератор",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "G",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "E+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "E−",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "U",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "4",
+        "label": "V",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "W",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "6",
+        "label": "N",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "resolver",
+    "technicalName": "Поворотный трансформатор (резольвер)",
+    "shortName": "Поворотный трансформатор (резольвер)",
+    "synonyms": [],
+    "category": "Электрические машины",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "R1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "R2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "SIN+",
+        "x": 56,
+        "y": -21
+      },
+      {
+        "id": "4",
+        "label": "SIN−",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "COS+",
+        "x": 56,
+        "y": 7
+      },
+      {
+        "id": "6",
+        "label": "COS−",
+        "x": 56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "socketPE",
+    "technicalName": "Розетка с защитным контактом",
+    "shortName": "Розетка с защитным контактом",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "PE",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "dimmer",
+    "technicalName": "Светорегулятор",
+    "shortName": "Светорегулятор",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "SA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "OUT",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "motion",
+    "technicalName": "Датчик движения для освещения",
+    "shortName": "Датчик движения для освещения",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "L′",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "photoRelay",
+    "technicalName": "Фотореле для освещения",
+    "shortName": "Фотореле для освещения",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "KA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "L′",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "doorbell",
+    "technicalName": "Звонок",
+    "shortName": "Звонок",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "HA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A1",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "A2",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "doorChime",
+    "technicalName": "Звонок с двумя входами",
+    "shortName": "Звонок с двумя входами",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "HA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "FRONT",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "REAR",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "COM",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "thermostat",
+    "technicalName": "Электронный термостат с выносным датчиком",
+    "shortName": "Электронный термостат с выносным датчиком",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "SK",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "T1",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "T2",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "COM",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "NO",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "fanDelay",
+    "technicalName": "Вентилятор с таймером",
+    "shortName": "Вентилятор с таймером",
+    "synonyms": [],
+    "category": "Бытовая электрика",
+    "prefix": "M",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "N",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "LT",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "PE",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "npn",
+    "technicalName": "Биполярный транзистор NPN",
+    "shortName": "Биполярный транзистор NPN",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "B",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "C",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "E",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "pnp",
+    "technicalName": "Биполярный транзистор PNP",
+    "shortName": "Биполярный транзистор PNP",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "B",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "C",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "E",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "nmos",
+    "technicalName": "Полевой транзистор N-MOSFET",
+    "shortName": "Полевой транзистор N-MOSFET",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "G",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "D",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "S",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "pmos",
+    "technicalName": "Полевой транзистор P-MOSFET",
+    "shortName": "Полевой транзистор P-MOSFET",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "G",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "D",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "S",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "igbt",
+    "technicalName": "Биполярный транзистор с изолированным затвором",
+    "shortName": "Биполярный транзистор с изолированным затвором",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VT",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "G",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "C",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "E",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "scr",
+    "technicalName": "Тиристор",
+    "shortName": "Тиристор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "G",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "K",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "triac",
+    "technicalName": "Симистор",
+    "shortName": "Симистор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "VS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "MT1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "G",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "MT2",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "optocoupler",
+    "technicalName": "Оптопара с транзисторным выходом",
+    "shortName": "Оптопара с транзисторным выходом",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "K",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "C",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "E",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "reg",
+    "technicalName": "Линейный стабилизатор",
+    "shortName": "Линейный стабилизатор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "IN",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "EN",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "GND",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "OUT",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "comp",
+    "technicalName": "Компаратор с открытым коллектором",
+    "shortName": "Компаратор с открытым коллектором",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "IN+",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "IN−",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "VCC",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "GND",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "OC",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "nand",
+    "technicalName": "Логический элемент И-НЕ",
+    "shortName": "Логический элемент И-НЕ",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "B",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "nor",
+    "technicalName": "Логический элемент ИЛИ-НЕ",
+    "shortName": "Логический элемент ИЛИ-НЕ",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "B",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "or",
+    "technicalName": "Логический элемент ИЛИ",
+    "shortName": "Логический элемент ИЛИ",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "B",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "xor",
+    "technicalName": "Логический элемент исключающее ИЛИ",
+    "shortName": "Логический элемент исключающее ИЛИ",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "B",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "not",
+    "technicalName": "Инвертор логического уровня",
+    "shortName": "Инвертор логического уровня",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "schmitt",
+    "technicalName": "Триггер Шмитта",
+    "shortName": "Триггер Шмитта",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "dff",
+    "technicalName": "D-триггер",
+    "shortName": "D-триггер",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "D",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "CLK",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "CLR",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "SET",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "Q",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "Q̅",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "mux",
+    "technicalName": "Цифровой мультиплексор 2:1",
+    "shortName": "Цифровой мультиплексор 2:1",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DD",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "A",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "B",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "S",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "Y",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "adc",
+    "technicalName": "Аналого-цифровой преобразователь",
+    "shortName": "Аналого-цифровой преобразователь",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "AIN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "VREF",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "SCK",
+        "x": 56,
+        "y": -14
+      },
+      {
+        "id": "4",
+        "label": "DATA",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "CS",
+        "x": 56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "dac",
+    "technicalName": "Цифро-аналоговый преобразователь",
+    "shortName": "Цифро-аналоговый преобразователь",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "SCK",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "DATA",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "CS",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "VREF",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "OUT",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "rs485",
+    "technicalName": "Приёмопередатчик RS-485",
+    "shortName": "Приёмопередатчик RS-485",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "DI",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "RO",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "DE",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "RE",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "A",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "B",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "can",
+    "technicalName": "Приёмопередатчик CAN",
+    "shortName": "Приёмопередатчик CAN",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "TX",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "RX",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "EN",
+        "x": -56,
+        "y": 14
+      },
+      {
+        "id": "4",
+        "label": "CANH",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "CANL",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "i2c",
+    "technicalName": "Датчик с интерфейсом I²C",
+    "shortName": "Датчик с интерфейсом I²C",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "B",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "VCC",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "GND",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "SDA",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "SCL",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "opampSupply",
+    "technicalName": "Операционный усилитель с выводами питания",
+    "shortName": "Операционный усилитель с выводами питания",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "DA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+IN",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "−IN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "V+",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "V−",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "OUT",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "scope",
+    "technicalName": "Осциллограф, два канала",
+    "shortName": "Осциллограф, два канала",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "CH1",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "GND1",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "CH2",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "GND2",
+        "x": -56,
+        "y": 21
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "freq",
+    "technicalName": "Частотомер",
+    "shortName": "Частотомер",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PF",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "IN",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "GND",
+        "x": -56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ohm",
+    "technicalName": "Омметр",
+    "shortName": "Омметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PR",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "−",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "insulation",
+    "technicalName": "Мегаомметр",
+    "shortName": "Мегаомметр",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PR",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "LINE",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "EARTH",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "GUARD",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "wattInput",
+    "technicalName": "Ваттметр с раздельными цепями тока и напряжения",
+    "shortName": "Ваттметр с раздельными цепями тока и напряжения",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PW",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "I+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "U+",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "I−",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "U−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "shunt",
+    "technicalName": "Шунт с измерительными выводами",
+    "shortName": "Шунт с измерительными выводами",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "RS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "I+",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "S+",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "3",
+        "label": "I−",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "S−",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "loopMeter",
+    "technicalName": "Измеритель тока петли",
+    "shortName": "Измеритель тока петли",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "PA",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+LOOP",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "−LOOP",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "usb",
+    "technicalName": "Разъём USB 2.0",
+    "shortName": "Разъём USB 2.0",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "VBUS",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "D−",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "D+",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "GND",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "SH",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ethernet",
+    "technicalName": "Разъём Ethernet RJ45",
+    "shortName": "Разъём Ethernet RJ45",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -56,
+        "y": -49
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": -56,
+        "y": -35
+      },
+      {
+        "id": "3",
+        "label": "3",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "4",
+        "label": "4",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "5",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "6",
+        "label": "6",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "7",
+        "label": "7",
+        "x": -56,
+        "y": 35
+      },
+      {
+        "id": "8",
+        "label": "8",
+        "x": -56,
+        "y": 49
+      },
+      {
+        "id": "9",
+        "label": "SH",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "coax",
+    "technicalName": "Коаксиальный разъём",
+    "shortName": "Коаксиальный разъём",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "SIG",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "SH",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "xlr",
+    "technicalName": "Микрофонный разъём XLR",
+    "shortName": "Микрофонный разъём XLR",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "GND",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "HOT",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "COLD",
+        "x": -56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "jack",
+    "technicalName": "Стереоразъём TRS",
+    "shortName": "Стереоразъём TRS",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "XS",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "TIP",
+        "x": -56,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "RING",
+        "x": -56,
+        "y": 0
+      },
+      {
+        "id": "3",
+        "label": "SLEEVE",
+        "x": -56,
+        "y": 14
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "fibre",
+    "technicalName": "Оптический приёмопередатчик",
+    "shortName": "Оптический приёмопередатчик",
+    "synonyms": [],
+    "category": "Соединения и измерения",
+    "prefix": "U",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "TXD",
+        "x": -56,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "RXD",
+        "x": -56,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "VCC",
+        "x": -56,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "GND",
+        "x": -56,
+        "y": 21
+      },
+      {
+        "id": "5",
+        "label": "TX",
+        "x": 56,
+        "y": -7
+      },
+      {
+        "id": "6",
+        "label": "RX",
+        "x": 56,
+        "y": 7
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "emergency",
+    "technicalName": "Аварийная кнопка с грибовидным приводом",
+    "shortName": "Аварийная кнопка с грибовидным приводом",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "closed",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "roller",
+    "technicalName": "Концевой выключатель с роликом",
+    "shortName": "Концевой выключатель с роликом",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "plunger",
+    "technicalName": "Концевой выключатель с толкателем",
+    "shortName": "Концевой выключатель с толкателем",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "pedal",
+    "technicalName": "Педальный выключатель",
+    "shortName": "Педальный выключатель",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "keySwitch",
+    "technicalName": "Ключевой выключатель",
+    "shortName": "Ключевой выключатель",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": "switch",
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "pull",
+    "technicalName": "Тросовый аварийный выключатель",
+    "shortName": "Тросовый аварийный выключатель",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "float",
+    "technicalName": "Поплавковый выключатель",
+    "shortName": "Поплавковый выключатель",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "reed",
+    "technicalName": "Герконовый выключатель",
+    "shortName": "Герконовый выключатель",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "selector",
+    "technicalName": "Переключатель с поворотной рукояткой",
+    "shortName": "Переключатель с поворотной рукояткой",
+    "synonyms": [],
+    "category": "Кнопки и выключатели",
+    "prefix": "SQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "contactor2",
+    "technicalName": "Контактор силовой · 2 пол.",
+    "shortName": "Контактор силовой · 2 пол.",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -40,
+        "y": -7
+      },
+      {
+        "id": "2",
+        "label": "T1",
+        "x": 40,
+        "y": -7
+      },
+      {
+        "id": "3",
+        "label": "L2",
+        "x": -40,
+        "y": 7
+      },
+      {
+        "id": "4",
+        "label": "T2",
+        "x": 40,
+        "y": 7
+      },
+      {
+        "id": "5",
+        "label": "A1",
+        "x": -40,
+        "y": 28
+      },
+      {
+        "id": "6",
+        "label": "A2",
+        "x": 40,
+        "y": 28
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "contactor3",
+    "technicalName": "Контактор силовой · 3 пол.",
+    "shortName": "Контактор силовой · 3 пол.",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -40,
+        "y": -14
+      },
+      {
+        "id": "2",
+        "label": "T1",
+        "x": 40,
+        "y": -14
+      },
+      {
+        "id": "3",
+        "label": "L2",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "4",
+        "label": "T2",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "id": "5",
+        "label": "L3",
+        "x": -40,
+        "y": 14
+      },
+      {
+        "id": "6",
+        "label": "T3",
+        "x": 40,
+        "y": 14
+      },
+      {
+        "id": "7",
+        "label": "A1",
+        "x": -40,
+        "y": 35
+      },
+      {
+        "id": "8",
+        "label": "A2",
+        "x": 40,
+        "y": 35
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "contactor4",
+    "technicalName": "Контактор силовой · 4 пол.",
+    "shortName": "Контактор силовой · 4 пол.",
+    "synonyms": [],
+    "category": "Промышленная автоматика",
+    "prefix": "KM",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "L1",
+        "x": -40,
+        "y": -21
+      },
+      {
+        "id": "2",
+        "label": "T1",
+        "x": 40,
+        "y": -21
+      },
+      {
+        "id": "3",
+        "label": "L2",
+        "x": -40,
+        "y": -7
+      },
+      {
+        "id": "4",
+        "label": "T2",
+        "x": 40,
+        "y": -7
+      },
+      {
+        "id": "5",
+        "label": "L3",
+        "x": -40,
+        "y": 7
+      },
+      {
+        "id": "6",
+        "label": "T3",
+        "x": 40,
+        "y": 7
+      },
+      {
+        "id": "7",
+        "label": "L4",
+        "x": -40,
+        "y": 21
+      },
+      {
+        "id": "8",
+        "label": "T4",
+        "x": 40,
+        "y": 21
+      },
+      {
+        "id": "9",
+        "label": "A1",
+        "x": -40,
+        "y": 42
+      },
+      {
+        "id": "10",
+        "label": "A2",
+        "x": 40,
+        "y": 42
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "capPolar",
+    "technicalName": "Конденсатор полярный",
+    "shortName": "Конденсатор полярный",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "C",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "+",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "−",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "crystal",
+    "technicalName": "Кварцевый резонатор",
+    "shortName": "Кварцевый резонатор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "ZQ",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ptc",
+    "technicalName": "Позистор",
+    "shortName": "Позистор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "RK",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "ntc",
+    "technicalName": "Термистор NTC",
+    "shortName": "Термистор NTC",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "RK",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  },
+  {
+    "id": "varistor",
+    "technicalName": "Варистор",
+    "shortName": "Варистор",
+    "synonyms": [],
+    "category": "Радиоэлектроника",
+    "prefix": "RU",
+    "terminals": [
+      {
+        "id": "1",
+        "label": "1",
+        "x": -40,
+        "y": 0
+      },
+      {
+        "id": "2",
+        "label": "2",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "source": null,
+    "normativeStatus": "unreviewed",
+    "terminalStatus": "unreviewed",
+    "electricalModel": null,
+    "reviewDate": null,
+    "limitations": "Нормативная сверка не завершена."
+  }
+]

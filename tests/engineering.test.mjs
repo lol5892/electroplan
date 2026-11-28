@@ -8,9 +8,21 @@ import {demoDescriptions,makeDemo} from '../public/examples.mjs';
 import {endpoints,renumber} from '../public/model.mjs';
 import {definitions} from '../public/symbols.mjs';
 import {builtin} from '../public/symbols.mjs';
+import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('catalog registry keeps all stable IDs and separates models from review status',()=>{
+  const rows=builtin.map(componentRecord);
+  assert.equal(new Set(rows.map(r=>r.id)).size,builtin.length);
+  for(const r of rows){
+    assert.ok(r.technicalName&&r.shortName);
+    assert.ok(r.terminals.every(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)));
+    assert.equal(r.normativeStatus==='partial',Boolean(r.source&&r.reviewDate));
+  }
+  assert.equal(rows.find(r=>r.id==='ohmmeter').electricalModel,null);
+  assert.ok(rows.find(r=>r.id==='no').synonyms.includes('NO'));
+});
 test('redrawn legacy symbols preserve terminal IDs and coordinates',()=>{
   for(const name of ['coil','no','nc','change']){
     const pins=builtin.find(d=>d.id===name).pins.map(({id,x,y})=>[id,x,y]);
