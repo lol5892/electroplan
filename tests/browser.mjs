@@ -11,8 +11,10 @@ const context=await browser.newContext({viewport:{width:390,height:844},hasTouch
 const page=await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 const button=(name,root=page)=>root.getByRole('button',{name,exact:true});
+const url=process.env.EPLAN_URL??'http://localhost:4173/';
+const network=async mode=>{assert.equal((await context.request.post(new URL('__test/'+mode,url).href)).status(),204);};
 try{
-  await page.goto(process.env.EPLAN_URL??'http://localhost:4173/');
+  await page.goto(url);
   await button('Новый проект').tap();
   await page.getByLabel('Название').fill('Проверка');
   await button('Сохранить').tap();
@@ -54,9 +56,9 @@ try{
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await page.reload();await canvas.waitFor();
   assert.equal(await page.locator('#scene [data-wire]').count(),1);
-  await context.setOffline(true);await page.reload();await canvas.waitFor();
+  await network('offline');await page.reload();await canvas.waitFor();
   assert.equal(await page.locator('#scene [data-item]').count(),4);
-  await context.setOffline(false);
+  await network('online');
   for(const size of [{width:390,height:844},{width:844,height:390}]){
     await page.setViewportSize(size);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -83,5 +85,5 @@ try{
   console.log('500 symbols: fit and DOM confirmation '+Math.round(performance.now()-start)+' ms');
   assert.deepEqual(errors,[]);
   console.log(name+': editing, rotation, undo/redo, persistence, offline, both orientations, downloads and 500-symbol import passed.');
-}finally{await browser.close();}
+}finally{await network('online').catch(()=>{});await browser.close();}
 

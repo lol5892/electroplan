@@ -5,11 +5,12 @@ import {createRequire} from 'node:module';
 import {extname,join} from 'node:path';
 
 const {webkit}=createRequire(import.meta.url)('playwright');
-let root=process.argv[2], unavailable=false;
+let root=process.argv[2], unavailable=false,offline=false;
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{
   const file=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
   try{
+    if(offline){res.writeHead(503).end();return;}
     if(unavailable&&file==='dc.mjs'){res.writeHead(503).end();return;}
     const bytes=await readFile(join(root,file));
     res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream','Cache-Control':'no-store'}).end(bytes);
@@ -33,11 +34,11 @@ try{
   root='dist';unavailable=true;
   await page.evaluate(async()=>{const registration=await navigator.serviceWorker.ready;await registration.update();});
   await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.ready;return !r.installing&&!r.waiting;});
-  await context.setOffline(true);
+  offline=true;
   await page.reload();
   await page.locator('#scene [data-item][transform]').waitFor();
   assert.equal(await button('Симуляция').count(),0);
-  await context.setOffline(false);unavailable=false;
+  offline=false;unavailable=false;
   await page.evaluate(async()=>{const registration=await navigator.serviceWorker.ready;await registration.update();});
   await page.waitForFunction(async()=>!!(await navigator.serviceWorker.ready).waiting);
   assert.equal(await button('Симуляция').count(),0);
@@ -47,7 +48,7 @@ try{
   await button('Симуляция').waitFor();
   assert.equal(await page.locator('#scene [data-item][transform]').count(),1);
   assert.equal(await page.locator('.editor-title').textContent(),'Проект из бета-версии');
-  await context.setOffline(true);
+  offline=true;
   await page.reload();
   await button('Симуляция').waitFor();
   assert.equal(await page.locator('#scene [data-item][transform]').count(),1);
