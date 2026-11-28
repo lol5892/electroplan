@@ -1,6 +1,6 @@
 import {simulationLines,simulationPdf,simulationStatus} from './simulation-report.mjs';
 import {componentRecord} from './registry.mjs';
-import {voltageBetween} from './dc.mjs';
+import {readMeter} from './dc.mjs';
 import {demoDescriptions,makeDemo} from './examples.mjs';
 import {modelFor,coilTypes,contactTypes} from './automation.mjs';
 import {all,save,remove,get,put,migrateProjects} from './storage.mjs';
@@ -444,17 +444,17 @@ function simulation(){
   let values=Object.fromEntries(entries.map(o=>[o.id,initial(o)])),clock=0,tick;
   const adjustable=entries.filter(o=>['source','load'].includes(modelFor(o.symbol)));
   const params=adjustable.map(o=>'<label>'+esc(o.ref)+(modelFor(o.symbol)==='source'?' · напряжение, В':' · сопротивление, Ом')+'<input type="number" step="any" data-param="'+esc(o.id)+'" value="'+initial(o)+'"></label>').join('');
-  const body='<p>Текущий лист · постоянный ток. Коснитесь выключателя на схеме. Кнопки «Пуск» и «Стоп» действуют при удержании.</p><div class="sim-preview"></div>'+buttons([['run','Пуск времени'],['pause','Пауза'],['step','Шаг 100 мс'],['reset','Сброс'],['check','Проверить схему'],['probe','Вольтметр'],['report','Отчёт PDF']])+'<output class="sim-time"></output><details><summary>Параметры источников и нагрузок</summary>'+params+'</details><section class="dc-result" aria-live="polite"></section>';
+  const body='<p>Текущий лист · постоянный ток. Коснитесь выключателя на схеме. Кнопки «Пуск» и «Стоп» действуют при удержании.</p><div class="sim-preview"></div>'+buttons([['run','Пуск времени'],['pause','Пауза'],['step','Шаг 100 мс'],['reset','Сброс'],['check','Проверить схему'],['probe','Вольтметр'],['current','Амперметр'],['power','Ваттметр'],['resistance','Сопротивление ветви'],['continuity','Прозвонка узла'],['report','Отчёт PDF']])+'<output class="sim-time"></output><details><summary>Параметры источников и нагрузок</summary>'+params+'</details><section class="dc-result" aria-live="polite"></section>';
   dialog('Симуляция',body,async a=>{
     if(a==='report'){
       if(!latest||pending)return notice('Дождитесь результата расчёта');
       const parameters=adjustable.map(o=>o.ref+' · '+Number(values[o.id]).toLocaleString('ru')+(modelFor(o.symbol)==='source'?' В':' Ом'));
       const lines=simulationLines(active.value.name,current,latest,parameters,clock);
-      if(probing&&probes.length===2)lines.push('Вольтметр: '+meter.textContent);
+      if(probing&&probes.length===2)lines.push('Измерение: '+meter.textContent);
       await deliver(await simulationPdf(lines),true);
       return;
     }
-    if(a==='probe'){probing=!probing;probes=[];preview.querySelector('.probe-pins').style.display=probing?'':'none';meter.textContent=probing?'Коснитесь двух выводов на схеме':'';return;}
+    if(['probe','current','power','resistance','continuity'].includes(a)){const mode=a==='probe'?'voltage':a;probing=probing===mode?null:mode;probes=[];preview.querySelector('.probe-pins').style.display=probing?'':'none';meter.textContent=probing?(['voltage','continuity'].includes(probing)?'Коснитесь двух выводов на схеме':'Коснитесь двух выводов одной расчётной ветви'):'';return;}
     if(a==='run'&&!tick)tick=setInterval(()=>run(100),100);
     if(a==='pause'||a==='reset'){clearInterval(tick);tick=null;}
     if(a==='reset'){clock=0;values=Object.fromEntries(entries.map(o=>[o.id,initial(o)]));for(const el of modal.querySelectorAll('[data-param]'))el.value=values[el.dataset.param];}
@@ -477,8 +477,9 @@ function simulation(){
   svg.append(marks);
   function showMeter(){
     if(!probing||probes.length!==2||!latest)return;
-    const u=voltageBetween(latest,...probes);
-    meter.textContent=u===null?'Разность потенциалов не определена':Number(u.toPrecision(6)).toLocaleString('ru')+' В';
+    const value=readMeter(latest,probing,...probes);
+    const unit={voltage:'В',current:'А',power:'Вт',resistance:'Ом'}[probing];
+    meter.textContent=value===null?'Измерение для выбранных выводов недоступно':probing==='continuity'?(value?'Один электрический узел':'Разные электрические узлы'):Number(value.toPrecision(6)).toLocaleString('ru')+' '+unit;
   }
   function run(dt=0,reset=false){
     if(!modal.open||!output.isConnected){cleanup();return;}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {advance} from '../public/automation.mjs';
-import {voltageBetween} from '../public/dc.mjs';
+import {voltageBetween,readMeter,calculate} from '../public/dc.mjs';
 import {demoDescriptions,makeDemo} from '../public/examples.mjs';
 import {endpoints,renumber} from '../public/model.mjs';
 import {definitions} from '../public/symbols.mjs';
@@ -12,6 +12,25 @@ import {componentRecord} from '../public/registry.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('probe meters use solved branch data and distinguish electrical nodes',()=>{
+  const s=demo(0).pages[0];
+  const [supply,load,next]=s.items;
+  const r=advance(s),a={item:load.id,pin:'1'},b={item:load.id,pin:'2'};
+  close(readMeter(r,'current',a,b),.12);
+  close(readMeter(r,'current',b,a),-.12);
+  close(readMeter(r,'power',a,b),1.44);
+  close(readMeter(r,'resistance',a,b),100);
+  assert.equal(readMeter(r,'continuity',a,b),0);
+  assert.equal(readMeter(r,'continuity',a,{item:supply.id,pin:'1'}),1);
+  assert.equal(readMeter(r,'current',a,{item:next.id,pin:'1'}),null);
+});
+test('parallel conflicting ideal sources are diagnosed explicitly',()=>{
+  const s=demo(0).pages[0],source=s.items[0],second={...source,id:'other-supply',ref:'GB2'};
+  s.items.push(second);
+  for(const pin of ['1','2'])s.wires.push({a:{item:source.id,pin},b:{item:second.id,pin}});
+  const result=calculate(s,{[source.id]:24,[second.id]:12});
+  assert.ok(result.errors.some(e=>e.includes('GB2')&&e.includes('конфликт')));
+});
 test('new diode symbols have distinct graphics and connect at the polar terminals',()=>{
   const ids=['tunnelDiode','varactorDiode','schottkyDiode'];
   const entries=ids.map(id=>builtin.find(def=>def.id===id));
