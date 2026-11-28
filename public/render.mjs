@@ -10,7 +10,7 @@ export function shape(o){
   }
   if(o.kind==='ellipse')return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'"/>';
   if(o.kind==='arc')return '<path d="M '+(x-w)+' '+y+' A '+w+' '+h+' 0 0 1 '+(x+w)+' '+y+'"/>';
-  if(o.kind==='text')return String(o.text).split('\n').map((l,i)=>'<text x="'+x+'" y="'+(y+16*i)+'" fill="currentColor" stroke="none" font-size="'+(o.size===8?8:14)+'" text-anchor="'+(o.anchor==='end'?'end':'start')+'">'+esc(l)+'</text>').join('');
+  if(o.kind==='text')return String(o.text).split('\n').map((l,i)=>'<text x="'+x+'" y="'+(y+16*i)+'" fill="currentColor" stroke="none" font-size="'+(o.size===8?8:14)+'" text-anchor="'+(['end','middle'].includes(o.anchor)?o.anchor:'start')+'">'+esc(l)+'</text>').join('');
   if(o.kind==='polygon')return '<polygon points="'+coords(o.points)+'"/>';
   if(o.kind==='arrow'){
     const [a,b]=[o.points[0],o.points.at(-1)],t=Math.atan2(b.y-a.y,b.x-a.x);

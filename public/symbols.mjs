@@ -8,6 +8,10 @@ const pair=pins([-40,0],[40,0]);
 const leads=[line(-40,0,-18,0),line(18,0,40,0)];
 const nc=[line(-40,0,-15,0,14,0,40,0),line(-9,8,9,-8)];
 const no=[line(-40,0,-15,0,13,-14),line(15,0,40,0)];
+const contactNO=[line(-40,0,-14,0,14,-14),line(14,0,40,0)];
+const contactNC=[line(-40,0,-14,0,14,-14),line(14,-16,14,0,40,0)];
+const contactChange=[...contactNC,line(14,8,14,15,40,15)];
+const winding=[line(-40,0,-24,0),rect(-24,-12,48,24),line(24,0,40,0)];
 const lamp=[...leads,circle(0,0,18),line(-12,-12,12,12),line(-12,12,12,-12)];
 const box=(label)=>[...leads,rect(-18,-13,36,26),text(-12,4,label)];
 const symbol=(id,name,prefix,category,shapes,contacts=pair)=>({id,name,prefix,category,shapes,pins:contacts});
@@ -19,10 +23,10 @@ export const builtin=[
   symbol('battery','Аккумулятор','GB',power,[line(-40,0,-8,0),line(-8,-17,-8,17),line(8,-9,8,9),line(8,0,40,0)]),
   symbol('supply','Источник питания','G',power,box('DC')),
   symbol('rcd','УЗО','QF',power,[...box('ΔI'),line(-40,10,-18,10),line(18,10,40,10)],pins([-40,0],[-40,10],[40,0],[40,10])),
-  symbol('coil','Катушка контактора','KM',control,[...leads,rect(-18,-11,36,22)],pins([-40,0,'A1'],[40,0,'A2'])),
-  symbol('no','Нормально открытый контакт','KM',control,no,pins([-40,0,'13'],[40,0,'14'])),
-  symbol('nc','Нормально закрытый контакт','KM',control,nc,pins([-40,0,'21'],[40,0,'22'])),
-  symbol('change','Переключающий контакт','SA',control,[...no,line(15,15,40,15)],pins([-40,0],[40,0],[40,15])),
+  symbol('coil','Катушка контактора','KM',control,winding,pins([-40,0,'A1'],[40,0,'A2'])),
+  symbol('no','Нормально открытый контакт','KM',control,contactNO,pins([-40,0,'13'],[40,0,'14'])),
+  symbol('nc','Нормально закрытый контакт','KM',control,contactNC,pins([-40,0,'21'],[40,0,'22'])),
+  symbol('change','Переключающий контакт','SA',control,contactChange,pins([-40,0],[40,0],[40,15])),
   symbol('start','Кнопка «Пуск»','SB',control,[...no,line(0,-11,0,-23,-10,-23,10,-23)]),
   symbol('stop','Кнопка «Стоп»','SB',control,[...nc,line(0,-11,0,-23,-10,-23,10,-23)]),
   symbol('relay','Промежуточное реле','KA',control,box('KA')),
@@ -46,6 +50,11 @@ export const builtin=[
   symbol('ground','Заземление','PE',io,[line(0,-25,0,0),line(-14,0,14,0),line(-9,5,9,5),line(-4,10,4,10)],pins([0,-25,'PE'])),
   ...['PE','N','L1','L2','L3'].map(n=>symbol('net'+n,'Метка '+n,n,io,[line(-40,0,-13,0),rect(-13,-10,27,20),text(-10,4,n)],pins([-40,0,n]))),
   ...[['voltage','Вольтметр','V'],['current','Амперметр','A'],['watt','Ваттметр','W']].map(([i,n,t])=>symbol(i,n,'P'+t,io,[...leads,circle(0,0,18),text(-5,4,t)])),
+  ...[
+    ['ohmmeter','Омметр','Ω'],['megohmmeter','Мегаомметр','MΩ'],
+    ['frequencyMeter','Частотомер','Hz'],['phaseAngleMeter','Фазометр','φ'],
+    ['milliammeter','Миллиамперметр','mA'],['millivoltmeter','Милливольтметр','mV']
+  ].map(([i,n,t])=>symbol(i,n,'P',io,[line(-40,0,-20,0),circle(0,0,20),line(20,0,40,0),{...text(0,5,t),anchor:'middle'}])),
   symbol('indicator','Контрольная лампа','HL',io,lamp),
   ...additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads})
 ];

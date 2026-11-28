@@ -7,9 +7,18 @@ import {voltageBetween} from '../public/dc.mjs';
 import {demoDescriptions,makeDemo} from '../public/examples.mjs';
 import {endpoints,renumber} from '../public/model.mjs';
 import {definitions} from '../public/symbols.mjs';
+import {builtin} from '../public/symbols.mjs';
 import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
+test('redrawn legacy symbols preserve terminal IDs and coordinates',()=>{
+  for(const name of ['coil','no','nc','change']){
+    const pins=builtin.find(d=>d.id===name).pins.map(({id,x,y})=>[id,x,y]);
+    const expected=[['1',-40,0],['2',40,0]];
+    if(name==='change')expected.push(['3',40,15]);
+    assert.deepEqual(pins,expected);
+  }
+});
 for(const [n,volts,amps] of [[0,12,.12],[1,24,.24]])test('DC topology '+n,()=>{
   const r=advance(demo(n).pages[0]);
   assert.deepEqual(r.errors,[]);assert.deepEqual(r.unsupported,[]);
