@@ -92,7 +92,7 @@ function projectMenu(p){
     if(a==='delete')confirmAction('Удалить проект «'+p.name+'»?',async()=>{try{await remove(p.id);projects=projects.filter(x=>x.id!==p.id);home();}catch(e){notice(e.message);}});
   });
 }
-const appVersion='0.2-dev.5';
+const appVersion='0.2-dev.6';
 let updateStatus='Проверка обновлений запускается';
 function showUpdateStatus(status){
   updateStatus=status;
@@ -147,7 +147,7 @@ function catalog(insert){
     by('.catalog',modal).innerHTML=matches.map(d=>{
       const checked=favorites.has(d.id);
       return '<article class="catalog-card">'+btn('sym:'+d.id,d.name,
-        '<svg viewBox="-65 -70 130 140" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span><small class="catalog-number">'+numbers.get(d.id)+'</small>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
+        '<svg viewBox="'+(d.catalogPreview??[-65,-70,130,140]).join(' ')+'" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span><small class="catalog-number">'+numbers.get(d.id)+'</small>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
         '<button type="button" class="favorite" aria-pressed="'+checked+'" aria-label="'+esc((checked?'Убрать из избранного: ':'В избранное: ')+d.name)+'" data-action="favorite:'+esc(d.id)+'">'+(checked?'★':'☆')+'</button>'+btn('info:'+d.id,'Сведения: '+d.name,'ⓘ','favorite')+'</article>';
     }).join('')||'<p>Компоненты не найдены.</p>';
     for(const button of modal.querySelectorAll('.catalog-tabs button')){

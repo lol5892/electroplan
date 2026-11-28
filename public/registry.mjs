@@ -6,6 +6,8 @@ const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Sta
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
 const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
 const audited={
+  'ext-transformer-midtap':['ГОСТ 2.723-68','Таблица 2, п. 18','https://helpeng.ru/public/normdoc/eskd/gost_2.723-68.pdf'],
+  'ext-transformer-three-windings':['ГОСТ 2.723-68','Таблица 2, п. 19','https://helpeng.ru/public/normdoc/eskd/gost_2.723-68.pdf'],
   ...Object.fromEntries(Object.entries({
     inductor:'1','inductor-tapped':'3','inductor-powder-core':'5','inductor-tunable-core':'6','inductor-tunable-copper':'7',
     'choke-ferromagnetic':'8','reactor-power':'2','transformer-air-fixed':'12а','transformer-air-variable':'12б',
@@ -46,7 +48,7 @@ export function componentRecord(def){
   const poles=/^breaker([1-4])$/.exec(id)?.[1];
   const [technicalName,shortName,synonyms]=names[id]??(poles?
     ['Автоматический выключатель, '+poles+(poles==='1'?' полюс':' полюса'),'Автоматический выключатель',['автомат','выключатель',name]]:
-    [name,name,[]]);
+    [name,name,def.representation==='functional'?[def.shapes[1].text]:[]]);
   const source=['no','nc','change'].includes(id)?contact:id==='coil'?winding:
     ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:audited[id]??(
       /^logic-/.test(id)||id==='and'?['ГОСТ 2.743-91','Таблица 2, п. 41 и таблица 8, п. 4','https://www.gostrf.com/normadata/1/4294849/4294849507.pdf']:
@@ -54,14 +56,14 @@ export function componentRecord(def){
   return {
     id,technicalName,shortName,synonyms,
     category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),
-    prefix,terminals:pins.map(({id,label,x,y})=>({id,label,x,y})),
+    prefix,representation:def.representation??null,terminals:pins.map(({id,label,x,y})=>({id,label,x,y})),
     source:source?{edition:source[0],reference:source[1],url:source[2]}:def.catalogReference?
       {edition:'Документация производителя',...def.catalogReference}:null,
     normativeStatus:source?'partial':'unreviewed',
     terminalStatus:'unreviewed',
     electricalModel:modelFor(id)??null,
     reviewDate:source?'2026-11-28':null,
-    limitations:source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':def.catalogReference?
+    limitations:source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':(def.catalogReference||def.representation==='functional')?
       'Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена.':
       'Нормативная сверка не завершена.'
   };

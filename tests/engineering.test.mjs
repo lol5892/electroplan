@@ -13,7 +13,7 @@ import {importProject} from '../public/io.mjs';
 const demo=n=>makeDemo([...demoDescriptions.keys()][n]);
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} versus ${expected}`);
 test('cabinet blocks preserve released catalog order and expose distinct terminal roles',()=>{
-  const additions=builtin.slice(208);
+  const additions=builtin.slice(208,250);
   assert.equal(additions.length,42);
   assert.equal(new Set(additions.map(d=>JSON.stringify(d.shapes))).size,42);
   for(const def of additions){
@@ -176,4 +176,32 @@ test('all production files in the offline manifest have matching SRI',async()=>{
   const manifest=JSON.parse(sw.match(/const integrity=(\{.*\});/)[1]);
   for(const [path,sri] of Object.entries(manifest))assert.equal(sri,'sha256-'+createHash('sha256').update(await readFile(new URL(path,root))).digest('base64'));
   for(const file of ['dc.mjs','automation.mjs','examples.mjs','dc-worker.mjs','app.mjs','index.html'])assert.ok(manifest['./'+file]&&sw.includes("'./"+file+"'"));
+});
+
+test('expanded library keeps the released numbering and draws each unique port',()=>{
+  assert.equal(builtin[249].id,'cabinet-main-contact-3');
+  assert.ok(builtin.length>=500);
+  assert.equal(new Set(builtin.map(d=>d.id)).size,builtin.length);
+  const additions=builtin.slice(250);
+  assert.equal(new Set(additions.map(d=>d.name)).size,additions.length);
+  assert.equal(new Set(additions.map(d=>JSON.stringify(d.shapes))).size,additions.length);
+  for(const d of additions){
+    assert.ok(d.pins.length>0,d.id);
+    assert.equal(new Set(d.pins.map(p=>p.id)).size,d.pins.length,d.id);
+    assert.equal(new Set(d.pins.map(p=>p.label)).size,d.pins.length,d.id);
+    assert.equal(new Set(d.pins.map(p=>p.x+','+p.y)).size,d.pins.length,d.id);
+    for(const p of d.pins){
+      assert.ok(d.shapes.some(s=>s.points?.some(q=>q.x===p.x&&q.y===p.y)),d.id);
+      if(d.catalogPreview){
+        const [x,y,w,h]=d.catalogPreview;
+        assert.ok(p.x>x&&p.x<x+w&&p.y>y&&p.y<y+h,d.id);
+      }
+    }
+    if(d.representation==='functional'){
+      const record=componentRecord(d);
+      assert.equal(record.normativeStatus,'unreviewed',d.id);
+      assert.equal(record.terminalStatus,'unreviewed',d.id);
+      assert.ok(record.limitations.includes('Функциональный блок'),d.id);
+    }
+  }
 });

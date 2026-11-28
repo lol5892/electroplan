@@ -232,7 +232,7 @@ export function magneticSymbols({line,rect,pins,symbol}){
     transformer('transformer-air-variable','Трансформатор без магнитопровода с переменной связью',adjustment),
     transformer('transformer-powder-core','Трансформатор с магнитодиэлектрическим магнитопроводом',core(4,true)),
     transformer('transformer-screened','Однофазный трансформатор с межобмоточным экраном',[
-      line(-28,0,38,0)
+      ...[-24,-16,-8,0,8,16,24].map(x=>line(x-2,0,x+2,0)),line(26,0,38,0)
     ],[[38,0,'Экран']]),
     ...[false,true].map(opposed=>symbol(opposed?'relay-coil-opposed':'relay-coil-dual',
       opposed?'Катушка реле с двумя встречными обмотками':'Катушка реле с двумя независимыми обмотками',
@@ -317,5 +317,426 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
   for(const count of [1,2,3]){
     add('main-contact-'+count,'Группа главных замыкающих контактов, '+count+'P','KM',automation,'Главные контакты','MAIN '+count+'P',poles(count),poles(count,true),'TeSys Deca · главные контакты',tesys);
   }
+  return records;
+}
+export function extendedSymbols({line,rect,text,pins,symbol}){
+  const records=[];
+  // The labels describe electrical interfaces. They are not physical terminal numbers unless stated.
+  const block=(id,name,prefix,category,subcategory,mark,inputs,outputs,reference)=>{
+    const left=inputs.trim().split(/\s+/).filter(Boolean);
+    const right=outputs.trim().split(/\s+/).filter(Boolean);
+    const halfHeight=Math.max(20,Math.max(left.length,right.length)*6+9);
+    const halfWidth=Math.max(42,mark.length*2.8,(Math.max(0,...left.map(s=>s.length))+Math.max(0,...right.map(s=>s.length)))*3+12);
+    const shapes=[rect(-halfWidth,-halfHeight,2*halfWidth,2*halfHeight),{...text(0,-halfHeight+9,mark),anchor:'middle',size:8}];
+    const terminals=[];
+    for(const [side,labels] of [[-1,left],[1,right]]){
+      labels.forEach((label,index)=>{
+        const x=side*halfWidth;
+        const y=(index-(labels.length-1)/2)*12+4;
+        shapes.push(line(x,y,x+16*side,y),{...text(x-3*side,y+3,label),anchor:side<0?'start':'end',size:8});
+        terminals.push([x+16*side,y,label]);
+      });
+    }
+    const def=symbol('ext-'+id,name,prefix,category,shapes,pins(...terminals));
+    records.push({...def,subcategory,representation:'functional',catalogPreview:[-halfWidth-20,-halfHeight-4,halfWidth*2+40,halfHeight*2+8],...
+      (reference?{catalogReference:reference}:{})});
+  };
+  const group=(category,subcategory,prefix,rows)=>{
+    for(const row of rows.trim().split('\n')){
+      const [id,name,mark,left,right]=row.trim().split('|');
+      block(id,name,prefix,category,subcategory,mark,left,right);
+    }
+  };
+  const numbered=(prefix,count)=>Array.from({length:count},(_,i)=>prefix+(i+1)).join(' ');
+  const automation='Промышленная автоматика';
+  const power='Электроснабжение';
+  const machines='Электрические машины';
+  const wiring='Измерения и соединения';
+  const switching='Коммутационные аппараты';
+  const protection='Защитные аппараты';
+  const home='Бытовая электрика';
+  const radio='Радиоэлектроника';
+  const electronics='Силовая электроника';
+  const digital='Цифровая электроника';
+  const plcSource={reference:'Siemens · S7-1200, сигнальные модули',url:'https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs'};
+  for(const [id,name,mark,counts,kind,reference] of [
+    ['di-dc','Модуль дискретного ввода 24 В DC','DI DC',[8,16],'in',plcSource],
+    ['di-ac','Модуль дискретного ввода 120/230 В AC','DI AC',[8],'in',plcSource],
+    ['dq-source','Модуль дискретного вывода с подачей тока','DQ SRC',[8,16],'out',plcSource],
+    ['dq-sink','Модуль дискретного вывода с отводом тока','DQ SNK',[8,16],'out'],
+    ['dq-relay','Модуль релейных выходов','DQ RLY',[8,16],'relay',plcSource],
+    ['ai-ui','Модуль аналогового ввода напряжения или тока','AI U/I',[4,8],'pair',plcSource],
+    ['ai-tc','Модуль ввода термопар','AI TC',[4,8],'pair',plcSource],
+    ['ai-rtd','Модуль ввода термометров сопротивления','AI RTD',[4,8],'rtd',plcSource],
+    ['aq-ui','Модуль аналогового вывода напряжения или тока','AQ U/I',[2,4],'analog-out',plcSource]
+  ]){
+    for(const count of counts){
+      const channel=numbered(kind==='in'?'I':'Q',count);
+      const pairs=Array.from({length:count},(_,i)=>'CH'+(i+1)+'+ CH'+(i+1)+'−').join(' ');
+      const rtd=Array.from({length:count},(_,i)=>'CH'+(i+1)+'+ CH'+(i+1)+'− CH'+(i+1)+'S').join(' ');
+      const banks=numbered('COM',Math.ceil(count/4));
+      const ports={
+        in:[channel,banks],out:['L+ M '+banks,channel],relay:[banks,channel],
+        pair:[pairs,'L+ M'],rtd:[rtd,'L+ M'],'analog-out':['L+ M',pairs]
+      };
+      block('plc-'+id+'-'+count,name+', '+count+' каналов','A',automation,'Модули ПЛК',mark,...ports[kind],reference);
+    }
+  }
+  group(automation,'Контроллеры и сеть','A',`
+    io-link-master|Мастер IO-Link с четырьмя портами класса A|IO-LINK|L+ M ETH|C/Q1 C/Q2 C/Q3 C/Q4
+    as-i-master|Мастер шины AS-Interface|AS-i|L+ M ETH|ASi+ ASi−
+    pn-remote|Интерфейс удалённого ввода-вывода PROFINET|PN I/O|L+ M|PN1 PN2
+    pb-remote|Интерфейс удалённого ввода-вывода PROFIBUS DP|DP I/O|L+ M|A B SH
+    can-remote|Интерфейс удалённого ввода-вывода CANopen|CANopen|L+ M|CAN-H CAN-L GND
+    modbus-gw|Шлюз Modbus TCP — Modbus RTU|MODBUS|L+ M ETH|D+ D− COM
+    pn-switch|Управляемый промышленный коммутатор PROFINET, 4 порта|PN SW|L+ M|P1 P2 P3 P4
+    fiber-media|Преобразователь среды Ethernet, медь — оптоволокно|ETH/FO|L+ M RJ45|TX RX
+    hmi-eth|Операторская панель с интерфейсом Ethernet|HMI|L+ M|ETH
+    plc-pto|Модуль импульсного управления движением, два канала|PTO|L+ M|PUL1 DIR1 PUL2 DIR2
+    plc-hsc|Модуль высокоскоростного счёта с входами A/B/Z|HSC|A B Z GATE|L+ M
+    plc-strain|Весовой модуль ПЛК для шестипроводного моста|WEIGH|EX+ EX− SEN+ SEN−|SIG+ SIG−
+    plc-ssi|Модуль ПЛК для абсолютного энкодера SSI|SSI|L+ M DATA+ DATA−|CLK+ CLK−
+    plc-safety-in|Модуль безопасного дискретного ввода, два двухканальных контура|F-DI|I1A I1B I2A I2B|VS1 VS2 M
+    plc-safety-out|Модуль безопасного дискретного вывода с переключением двух полюсов|F-DQ|L+ M|Q1P Q1M Q2P Q2M
+    plc-splitter|Распределитель последовательной сети RS-485 с изоляцией ветвей|RS-485|L+ M A B|A1 B1 A2 B2
+  `);
+  group(automation,'Датчики и обратная связь','B',`
+    inductive-two|Индуктивный выключатель двухпроводный AC|IND 2~|L|LOAD
+    inductive-namur|Индуктивный датчик с интерфейсом NAMUR|NAMUR|+|−
+    inductive-complement|Индуктивный датчик с комплементарными выходами PNP|IND PNP|L+ M|NO NC
+    cap-level|Ёмкостный сигнализатор уровня с релейным выходом|CAP LEVEL|L+ M|C NO NC
+    cap-analog|Ёмкостный датчик перемещения с выходом напряжения|CAP U|L+ M|Uout
+    optical-through-tx|Излучатель барьерного фотоэлектрического датчика|OPT TX|L+ M|TEST
+    optical-through-rx|Приёмник барьерного фотоэлектрического датчика|OPT RX|L+ M|Q
+    optical-retro|Рефлекторный фотоэлектрический датчик с дискретным выходом|RETRO|L+ M|Q
+    optical-diffuse|Диффузный фотоэлектрический датчик с подавлением фона|BGS|L+ M TEACH|Q
+    optical-fork|Щелевой фотоэлектрический датчик|FORK|L+ M|Q
+    optical-color|Датчик цвета с отдельным входом обучения|RGB|L+ M TEACH|Q1 Q2 Q3
+    optical-curtain|Приёмник световой завесы с двумя выходами OSSD|OSSD|L+ M RESET EDM|OSSD1 OSSD2
+    ultra-distance|Ультразвуковой датчик расстояния с аналоговым выходом|US DIST|L+ M SYNC|Iout
+    laser-distance|Лазерный датчик расстояния с аналоговым и дискретным выходами|LASER|L+ M LASER-OFF|Uout Q
+    pressure-switch|Реле давления с переключающим контактом|PRESS SW|C|NO NC
+    differential-pressure|Преобразователь перепада давления, 4–20 мА|Δp|+|−
+    vacuum-switch|Вакуумный выключатель с выходом PNP|VAC|L+ M|Q
+    flow-pulse|Датчик расхода с импульсным выходом|FLOW|L+ M|PULSE
+    flow-four-wire|Расходомер с токовым и импульсным выходами|FLOW I/P|L+ M|I+ I− PULSE COM
+    radar-level|Радарный уровнемер с двухпроводным токовым выходом|RADAR|+|−
+    tuning-fork|Вибрационный сигнализатор уровня с переключающим контактом|LEVEL|L+ M|C NO NC
+    conductivity-level|Реле контроля уровня электропроводной жидкости по трём электродам|COND|L N E0 E1 E2|C NO NC
+    humidity|Преобразователь относительной влажности с выходом 0–10 В|RH|L+ M|Uout
+    temp-hum|Комбинированный преобразователь температуры и влажности|T/RH|L+ M|T RH
+    vibration|Преобразователь виброскорости с токовым выходом|VIB|+|−
+    hall-current|Датчик тока Холла с двухполярным питанием|I HALL|+V 0V −V|OUT
+    rpm-probe|Индуктивный датчик частоты вращения с пассивным выходом|RPM|S+|S−
+    thermistor-motor|Цепочка термисторов PTC для контроля нагрева двигателя|PTC M|T1|T2
+    rtd4|Термометр сопротивления, четырёхпроводное подключение|RTD 4|I+ S+|I− S−
+    load-cell6|Тензометрический датчик силы, шестипроводное подключение|BRIDGE|EX+ EX− SEN+ SEN−|SIG+ SIG−
+    encoder-line|Инкрементальный энкодер с дифференциальными выходами A/B/Z|ABZ|L+ M|A+ A− B+ B− Z+ Z−
+    encoder-ssi|Абсолютный энкодер SSI|SSI|L+ M CLK+ CLK−|DATA+ DATA−
+    encoder-resolver-interface|Преобразователь сигналов резольвера в квадратурные импульсы|RDC|EX+ EX− SIN+ SIN− COS+ COS−|A B Z
+    limit-positive|Концевой выключатель с принудительным размыканием|LIMIT|11|12
+    limit-dual|Концевой выключатель с независимыми НЗ и НО контактами|LIMIT|11 23|12 24
+    rope-reset|Тросовый аварийный выключатель с ручным возвратом|ROPE|11 21 33|12 22 34
+    guard-rfid|Бесконтактный датчик защитной двери с кодированием RFID|GUARD|L+ M|OSSD1 OSSD2
+    guard-lock|Выключатель защитного ограждения с электромагнитной блокировкой|LOCK|A1 A2 11 21|12 22
+  `);
+  group(automation,'Реле времени','KT',`
+    delay-power-co|Реле времени с задержкой включения от питания и переключающим контактом|TON|A1 A2 C|NO NC
+    delay-trigger-co|Реле времени с задержкой включения по управляющему входу|TON|A1 A2 S C|NO NC
+    delay-trigger-off|Реле времени с задержкой отключения по управляющему входу|TOFF|A1 A2 S C|NO NC
+    delay-power-off|Реле времени с задержкой отключения после снятия питания|TRUE OFF|A1 A2 C|NO NC
+    interval-power|Реле времени с интервальным включением от питания|INTERVAL|A1 A2 C|NO NC
+    interval-trigger|Реле времени с интервальным включением по управляющему входу|INTERVAL|A1 A2 S C|NO NC
+    cyc-on|Циклическое реле времени с началом с импульса|FLASH ON|A1 A2 C|NO NC
+    cyc-off|Циклическое реле времени с началом с паузы|FLASH OFF|A1 A2 C|NO NC
+    pulse-edge|Реле формирования одиночного импульса по фронту|ONE SHOT|A1 A2 S C|NO NC
+    delay-star-delta|Реле времени пуска звезда — треугольник|Y/Δ|A1 A2 C|Y Δ
+    delay-reset|Реле времени с входом сброса и двумя выходными группами|T/RESET|A1 A2 S RESET C1 C2|NO1 NC1 NO2 NC2
+    calendar-week|Недельное программируемое реле времени|7d|L N C|NO NC
+    calendar-astro|Астрономическое реле времени|ASTRO|L N C|NO NC
+  `);
+  group(automation,'Контроль и безопасность','K',`
+    safety-estop|Реле аварийного останова с контролируемым ручным пуском|E-STOP|A1 A2 S11 S12 S21 S22 RESET EDM|13 14 23 24
+    safety-twohand|Реле двуручного управления|2 HAND|A1 A2 CH1 CH2 EDM|13 14 23 24
+    safety-speed|Реле безопасного контроля нулевой скорости|ZERO SPEED|A1 A2 S1 S2 RESET|13 14 23 24
+    safety-extension|Модуль расширения безопасных контактов|SAFE OUT|A1 A2 EDM1 EDM2|13 14 23 24 33 34
+    relay-current-ac|Реле контроля переменного тока измерительным входом|I AC|A1 A2 Iin Icom C|NO NC
+    relay-current-dc|Реле контроля постоянного тока с внешним шунтом|I DC|A1 A2 SH+ SH− C|NO NC
+    relay-leakage|Реле дифференциального тока с внешним тороидом|IΔ|A1 A2 S1 S2 C|NO NC
+    relay-neutral|Реле контроля обрыва нейтрали и асимметрии фаз|3~ N|L1 L2 L3 N C|NO NC
+    relay-insulation-it|Устройство контроля изоляции сети IT|IMD|A1 A2 L1 L2 PE C|NO NC
+    relay-thermistor|Реле защиты двигателя по термисторам PTC|PTC|A1 A2 T1 T2 RESET C|NO NC
+    relay-power|Реле контроля активной мощности двигателя|P|L1 L2 L3 S1 S2 C|NO NC
+    relay-power-factor|Реле контроля коэффициента мощности|cos φ|L1 L2 L3 S1 S2 C|NO NC
+    relay-pump-alternate|Реле чередования двух насосов|PUMP|L N START BOOST FAULT|Q1 Q2
+    relay-latch-two-coil|Бистабильное реле с обмотками установки и сброса|SET/RESET|SET+ SET− RESET+ RESET− C|NO NC
+    relay-latch-polar|Бистабильное поляризованное реле с одной обмоткой|LATCH|A1 A2 C|NO NC
+    relay-reed|Герконовое реле с замыкающим контактом|REED|A1 A2 13|14
+    relay-diode|Промежуточное DC-реле с защитным диодом обмотки|DC + D|A1+ A2− C|NO NC
+    relay-force|Реле с принудительно направляемыми контактами|FORCE|A1 A2 13 23 31|14 24 32
+  `);
+  group(power,'Ввод и распределение','A',`
+    ats-open-2|Переключатель ввода резерва с разрывом перед замыканием, двухполюсный|ATS 2P|L1 N1 L2 N2|L N
+    ats-open-4|Переключатель ввода резерва с разрывом перед замыканием, четырёхполюсный|ATS 4P|A1 B1 C1 N1 A2 B2 C2 N2|L1 L2 L3 N
+    ats-controller|Контроллер автоматического ввода резерва с пуском генератора|ATS CTRL|A1 A2 S1 S2 FB1 FB2|K1 K2 GEN
+    bus-section|Контроллер секционного выключателя|BUS TIE|A1 A2 UA UB POS|OPEN CLOSE
+    pfc-controller|Регулятор реактивной мощности, шесть ступеней|PFC 6|L1 L2 S1 S2 COM|K1 K2 K3 K4 K5 K6
+    generator-sync|Устройство автоматической синхронизации генератора|SYNC|UG1 UG2 UB1 UB2 INH|RAISE LOWER CLOSE
+    shore-transfer|Переключатель берегового и бортового питания с коммутируемой нейтралью|SHORE|LS NS LG NG|L N
+    ups-bypass|Внешний сервисный байпас ИБП, однофазный|BYPASS|LIN NIN LUPS NUPS|L N
+    psu-dual|Двухполярный источник питания|±DC|L N PE|+V 0V −V
+    psu-redundancy|Модуль резервирования двух источников постоянного тока|ORING|IN1+ IN1− IN2+ IN2−|OUT+ OUT−
+    psu-buffer|Буферный модуль питания постоянного тока|BUFFER|IN+ IN−|OUT+ OUT− READY
+    dc-ups-battery|Модуль бесперебойного питания DC с внешней батареей|DC UPS|IN+ IN− BAT+ BAT−|OUT+ OUT−
+    current-share|Контроллер параллельных источников с выравниванием тока|SHARE|S1 S2|BAL1 BAL2
+    battery-balance|Балансир двух последовательно включённых аккумуляторов|BAL|B+ MID|B−
+    battery-bms|Система управления четырьмя ячейками с раздельными портами заряда и нагрузки|BMS 4S|B0 B1 B2 B3 B4|P− C−
+    pv-string|Фотоэлектрическая цепочка модулей|PV|+|−
+    pv-combiner|Щит объединения двух фотоэлектрических цепочек|PV BOX|PV1+ PV1− PV2+ PV2−|OUT+ OUT− PE
+    pv-mppt|Контроллер заряда с отслеживанием точки максимальной мощности|MPPT|PV+ PV− BAT+ BAT−|LOAD+ LOAD−
+    evse-controller|Контроллер зарядной станции с линиями CP и PP|EVSE|L+ M CP PP|K LOCK
+    insulation-locator|Локатор повреждения изоляции с двумя входами трансформаторов|IFL|L+ M|CT1+ CT1− CT2+ CT2−
+  `);
+  group(protection,'Защита цепей и двигателей','Q',`
+    fuse-striker|Плавкий предохранитель с отдельным контактом сигнализации бойка|FUSE AUX|L C|T NO NC
+    fuse-pv|Двухполюсный держатель фотоэлектрических предохранителей|gPV|PV+ PV−|OUT+ OUT−
+    breaker-motor|Автоматический выключатель защиты двигателя с контактом срабатывания|MPCB|L1 L2 L3 C|T1 T2 T3 NO NC
+    breaker-dc-bipolar|Двухполюсный автоматический выключатель DC для двух проводников|2P DC|+ −|OUT+ OUT−
+    breaker-electronic|Электронный автоматический выключатель DC с дистанционным сбросом|ECB|L+ M RESET|Q STATUS
+    breaker-undervoltage-release|Дистанционный расцепитель минимального напряжения с задержкой|UVR T|U1|U2
+    breaker-remote|Моторный привод автоматического выключателя с контролем положения|MOTOR OP|L+ M OPEN CLOSE|OF-C OF-NC OF-NO
+    arc-fault|Устройство защиты от дугового пробоя с защитой от сверхтока|AFDD/MCB|L N|Lout Nout
+    arc-sensor|Датчик дуговой вспышки с оптическим чувствительным элементом|ARC|OPT|SIG+ SIG−
+    arc-trip|Устройство дуговой защиты с блокировкой по току|ARC TRIP|L+ M OPT CT|TRIP ALARM
+    spd-data|Устройство защиты от импульсных перенапряжений симметричной сигнальной линии|SPD DATA|A B|Aout Bout PE
+    spd-coax|Коаксиальное устройство защиты от импульсных перенапряжений|SPD COAX|RF-IN|RF-OUT PE
+    spd-pv|Устройство защиты от импульсных перенапряжений фотоэлектрической цепи DC|SPD PV|PV+ PV−|PE
+    spd-signal-loop|Устройство защиты от импульсных перенапряжений двухпроводной токовой петли|SPD LOOP|I+ I−|OUT+ OUT− PE
+    disconnect-battery|Двухполюсный выключатель-разъединитель аккумуляторной цепи|DC ISO|B+ B−|LOAD+ LOAD−
+    grounding-switch|Трёхполюсный заземлитель|ES|L1 L2 L3|PE
+  `);
+  group(switching,'Силовая коммутация','Q',`
+    transfer-manual-2|Ручной переключатель двух источников I–0–II, двухполюсный|I-0-II 2P|A1 N1 A2 N2|L N
+    transfer-manual-4|Ручной переключатель двух источников I–0–II, четырёхполюсный|I-0-II 4P|A1 B1 C1 N1 A2 B2 C2 N2|L1 L2 L3 N
+    contactor-2nc|Контактор с двумя главными размыкающими контактами|KM 2NC|A1 A2 L1 L2|T1 T2
+    contactor-2no2nc|Модульный контактор с двумя НО и двумя НЗ главными контактами|2NO/2NC|A1 A2 L1 L2 L3 L4|T1 T2 T3 T4
+    contactor-cap|Контактор для конденсаторной батареи с предварительным включением резисторов|AC-6b|A1 A2 L1 L2 L3|T1 T2 T3
+    contactor-dc-polar|Однополюсный поляризованный контактор постоянного тока|KM DC|A1 A2 B+|LOAD+
+    contactor-vacuum|Трёхполюсный вакуумный контактор|VAC KM|A1 A2 L1 L2 L3|T1 T2 T3
+    starter-star-delta|Пускатель звезда — треугольник с шестью выводами двигателя|Y/Δ|L1 L2 L3 START STOP|U1 V1 W1 U2 V2 W2
+    starter-autotransformer|Автотрансформаторный пускатель трёхфазного двигателя|AT START|L1 L2 L3 START STOP|U V W
+    starter-two-speed|Пускатель двухскоростного двигателя с обмоткой Даландера|DAHLANDER|L1 L2 L3 LOW HIGH|1U 1V 1W 2U 2V 2W
+    starter-brake-dc|Пускатель с торможением подачей постоянного тока|DC BRAKE|L1 L2 L3 RUN BRAKE|U V W
+    manual-star-delta|Ручной кулачковый переключатель 0–звезда–треугольник|0-Y-Δ|L1 L2 L3|U1 V1 W1 U2 V2 W2
+    manual-reverse|Кулачковый реверсивный переключатель трёхфазного двигателя|F-0-R|L1 L2 L3|U V W
+    manual-voltage|Селектор вольтметра для измерения линейных и фазных напряжений|V SEL|L1 L2 L3 N|V1 V2
+    manual-ammeter|Селектор амперметра с замыканием вторичных цепей трансформаторов тока|A SEL|S1A S2A S1B S2B S1C S2C|A1 A2
+  `);
+  group(machines,'Электродвигатели','M',`
+    induction-wound|Асинхронный двигатель с фазным ротором|M 3~ WR|U V W|K L M
+    induction-dahlander|Двухскоростной двигатель с обмоткой Даландера|M 2SPD|1U 1V 1W|2U 2V 2W
+    induction-two-windings|Асинхронный двигатель с двумя независимыми трёхфазными обмотками|M 2W|1U 1V 1W|2U 2V 2W
+    motor-brake|Трёхфазный двигатель с отдельно питаемым электромагнитным тормозом|M BR|U V W|BR1 BR2
+    motor-thermo|Трёхфазный двигатель со встроенной цепочкой термисторов|M PTC|U V W|T1 T2
+    motor-split-phase|Однофазный двигатель с отдельной пусковой обмоткой|M SPLIT|U1 U2|Z1 Z2
+    motor-shaded|Однофазный двигатель с экранированными полюсами|M SHADED|L|N
+    motor-universal|Коллекторный двигатель универсального тока с раздельными выводами обмоток|M UNIV|A1 A2|F1 F2
+    motor-pm-feedback|Синхронный серводвигатель с цифровым абсолютным энкодером|M SERVO|U V W PE|ENC-P ENC-M DATA+ DATA−
+    step-unipolar|Шаговый двигатель с двумя обмотками со средними точками|M STEP 6|A1 A0 A2|B1 B0 B2
+    step-four-phase|Униполярный шаговый двигатель с общей точкой фаз|M STEP 5|COM A B|C D
+    motor-reluctance|Трёхфазный синхронный реактивный двигатель|M SynRM|U V W|PE
+    motor-srm|Трёхфазный вентильно-реактивный двигатель с независимыми фазами|M SRM|A+ B+ C+|A− B− C−
+    linear-motor|Трёхфазный линейный двигатель с датчиком температуры|M LINEAR|U V W|T1 T2
+  `);
+  group(machines,'Генераторы','G',`
+    gen-pm|Трёхфазный генератор с возбуждением от постоянных магнитов|G PM|PE|U V W
+    gen-sync-field|Синхронный генератор с доступной обмоткой возбуждения|G FIELD|F+ F−|U V W N
+    gen-induction|Асинхронный генератор с внешней батареей конденсаторов|G IND|C1 C2 C3|U V W
+    gen-dc-separate|Генератор постоянного тока независимого возбуждения|G DC|F1 F2|A1 A2
+    gen-dc-compound|Генератор постоянного тока смешанного возбуждения|G COMP|F1 F2 S1 S2|A1 A2
+    tach-dc|Тахогенератор постоянного тока|TG DC|+|−
+    tach-ac|Тахогенератор переменного тока с обмоткой возбуждения|TG AC|EX1 EX2|OUT1 OUT2
+  `);
+  group('Трансформаторы','Измерительные и специальные трансформаторы','T',`
+    ct-double-secondary|Трансформатор тока с двумя вторичными обмотками|CT 2S|P1 P2|1S1 1S2 2S1 2S2
+    ct-tap|Трансформатор тока с отводом вторичной обмотки|CT TAP|P1 P2|S1 S2 S3
+    ct-window|Трансформатор тока с проходным отверстием без первичных клемм|CT WINDOW||S1 S2
+    ct-zero-sequence|Трансформатор тока нулевой последовательности, проходной|CBCT||S1 S2
+    vt-dual-secondary|Трансформатор напряжения с двумя вторичными обмотками|VT 2S|A X|1a 1x 2a 2x
+    vt-three-open-delta|Трёхфазная группа трансформаторов напряжения с разомкнутым треугольником|VT 3U0|A B C N|a b c n da dn
+    vt-capacitive|Ёмкостный трансформатор напряжения|CVT|HV EARTH|a n
+    transformer-dual-primary|Однофазный трансформатор с двумя независимыми первичными обмотками|T 2PRI|P1 P2 P3 P4|S1 S2
+    transformer-dyn|Трёхфазный трансформатор треугольник — звезда с нейтралью|D/yn|U V W|u v w n
+    transformer-ynd|Трёхфазный трансформатор звезда с нейтралью — треугольник|YN/d|U V W N|u v w
+    transformer-yny|Трёхфазный трансформатор звезда — звезда с выведенными нейтралями|YN/yn|U V W N|u v w n
+    transformer-dd|Трёхфазный трансформатор треугольник — треугольник|D/d|U V W|u v w
+    transformer-zigzag|Заземляющий трансформатор с обмоткой зигзаг|ZN|U V W|N
+    transformer-rectifier|Трансформатор для двенадцатипульсного выпрямителя с двумя вторичными группами|12P T|U V W|u1 v1 w1 u2 v2 w2
+    transformer-pulse|Импульсный трансформатор управления с двумя вторичными обмотками|PULSE T|P1 P2|S1 S2 S3 S4
+  `);
+
+  // Winding arcs follow ГОСТ 2.723-68, table 2, items 18 and 19.
+  const windingRow=(y,openingUp)=>[-21,-7,7,21].map(x=>line(...Array.from({length:17},(_,i)=>{
+    const angle=i*Math.PI/16;
+    return [x-7*Math.cos(angle),y+(openingUp?-1:1)*7*Math.sin(angle)];
+  }).flat()));
+  for(const [id,name,levels,tap] of [
+    ['transformer-midtap','Однофазный трансформатор с отводом от средней точки вторичной обмотки',[-14,14],true],
+    ['transformer-three-windings','Однофазный трёхобмоточный трансформатор с ферромагнитным магнитопроводом',[-14,14,36],false]
+  ]){
+    const leads=levels.flatMap(y=>[line(-44,y,-28,y),line(28,y,44,y)]);
+    const terminals=levels.flatMap((y,i)=>[[-44,y,(i+1)+'A'],[44,y,(i+1)+'B']]);
+    const shapes=[...levels.flatMap((y,i)=>windingRow(y,i!==0)),...leads,line(-28,0,28,0)];
+    if(tap){
+      shapes.push(line(0,14,0,30));
+      terminals.push([0,30,'2M']);
+    }
+    const def=symbol('ext-'+id,name,'T','Трансформаторы',shapes,pins(...terminals));
+    records.push({...def,subcategory:'Однофазные трансформаторы'});
+  }
+  group(automation,'Электроприводы','U',`
+    vfd-sto|Частотный преобразователь с двухканальным отключением момента STO|VFD STO|L1 L2 L3 PE STO1 STO2 STO-C|U V W
+    vfd-brake|Частотный преобразователь с выводами тормозного резистора|VFD BR|L1 L2 L3 PE RUN|U V W R+ R−
+    vfd-dc-bus|Инвертор электропривода с входом общей шины DC|DC BUS|DC+ DC− PE RUN|U V W
+    vfd-regenerative|Рекуперативный частотный преобразователь с активным сетевым выпрямителем|VFD AFE|L1 L2 L3 PE ENABLE|U V W
+    vfd-multimotor|Выходной модуль переключения двух двигателей|2M SEL|U V W SEL FB|U1 V1 W1 U2 V2 W2
+    vfd-sine-filter|Трёхфазный синусный фильтр выхода преобразователя|SIN FILTER|U V W PE|Uout Vout Wout
+    vfd-dvdt|Трёхфазный фильтр ограничения скорости нарастания напряжения|dV/dt|U V W PE|Uout Vout Wout
+    vfd-line-reactor|Трёхфазный сетевой дроссель преобразователя|LINE L|L1 L2 L3|T1 T2 T3
+    servo-step-dir|Сервопривод с импульсным заданием и дифференциальной обратной связью|SERVO|L1 L2 L3 PUL+ PUL− DIR+ DIR−|U V W ENC
+    brake-chopper|Внешний тормозной прерыватель шины DC|BR CHOP|DC+ DC− ENABLE|R+ R−
+    drive-brake-supply|Выпрямитель электромагнитного тормоза с разрывом цепи постоянного тока|BR RECT|L N SW1 SW2|BR+ BR−
+  `);
+  group(wiring,'Измерительные приборы','P',`
+    meter-energy-1|Однофазный счётчик электроэнергии прямого включения|kWh 1~|LIN NIN|LOUT NOUT
+    meter-energy-3|Трёхфазный счётчик электроэнергии прямого включения|kWh 3~|L1 L2 L3 N|T1 T2 T3 Nout
+    meter-energy-ct|Трёхфазный счётчик электроэнергии трансформаторного включения|kWh CT|L1 L2 L3 N|I1+ I1− I2+ I2− I3+ I3−
+    meter-loop-display|Индикатор технологического параметра с питанием от токовой петли|4–20 mA|I+|I−
+    meter-rtd-display|Панельный измеритель температуры с трёхпроводным входом|RTD|L+ M|I+ S+ S−
+    meter-tc-display|Панельный измеритель температуры с входом термопары|TC|L+ M|TC+ TC−
+    meter-power-quality|Анализатор качества электроэнергии с четырьмя токовыми каналами|PQA|L1 L2 L3 N|I1 I2 I3 IN
+    meter-phase-sequence|Указатель чередования фаз|SEQ|L1 L2 L3|
+    meter-transducer-i|Измерительный преобразователь переменного тока в токовый сигнал|I/I|A1 A2 S1 S2|OUT+ OUT−
+    meter-transducer-u|Измерительный преобразователь переменного напряжения в токовый сигнал|U/I|A1 A2 L N|OUT+ OUT−
+    meter-signal-split|Разветвитель токового сигнала с двумя гальванически развязанными выходами|I SPLIT|A1 A2 IN+ IN−|O1+ O1− O2+ O2−
+    meter-rogowski|Интегратор катушки Роговского|ROGOWSKI|L+ M COIL+ COIL−|OUT+ OUT−
+  `);
+  group(home,'Установочные изделия','S',`
+    home-cross|Перекрёстный переключатель освещения|CROSS|1 2|3 4
+    home-2gang-spdt|Двухклавишный проходной выключатель|2 SPDT|C1 C2|1A 1B 2A 2B
+    home-2pole|Двухполюсный выключатель бытовой нагрузки|DPST|L N|Lout Nout
+    home-shutter|Выключатель привода жалюзи с механической блокировкой|UP/DOWN|L|UP DOWN
+    home-shutter-relay|Релейный модуль привода жалюзи с входами местного управления|SHUTTER|L N S-UP S-DOWN|UP DOWN
+    home-dimmer-neutral|Диммер освещения с подключением нейтрали и внешней кнопки|DIM|L N S|LOAD
+    home-light-stair|Автомат лестничного освещения с отдельным входом кнопок|STAIR|L N S|LOAD
+    home-fan-humidity|Контроллер вентилятора по влажности с входом принудительного пуска|RH/FAN|L N BOOST|LOAD
+    home-heating-floor|Терморегулятор пола с выносным датчиком|FLOOR|L N NTC1 NTC2|HEAT-L HEAT-N
+    home-water-shutoff|Контроллер защиты от протечек с двумя датчиками и выходом клапана|WATER|L+ M S1 S2|OPEN CLOSE
+    home-bell-transformer|Трансформатор дверного звонка с двумя отводами вторичной обмотки|BELL T|L N|0 8V 12V
+    home-load-priority|Реле приоритета бытовой нагрузки с отдельной измерительной цепью|PRIORITY|L N S1 S2|C NO NC
+  `);
+  const m12Source={reference:'Phoenix Contact · схемы контактов M12',url:'https://www.phoenixcontact.com/assets/cd775643-fe46-4e0f-a056-4a5f638ee9bb/epaper/1371434_EN_Produktliste_Railwa.pdf'};
+  for(const [code,counts,reference] of [['A',[3,4,5,8,12],m12Source],['B',[5]],['D',[4],m12Source],['X',[8]],['K',[5]],['L',[4,5]],['S',[4]],['T',[4]]]){
+    for(const count of counts){
+      const contacts=numbered('',count).replace(/\b5$/,['K','S'].includes(code)?'PE':'5');
+      const labels=code==='S'?'1 2 3 PE':code==='L'&&count===5?'1 2 3 4 FE':contacts;
+      block('m12-'+code.toLowerCase()+'-'+count,'Соединитель M12, кодировка '+code+', '+count+' контактов','X',wiring,'Круглые соединители','M12 '+code,labels,'',reference);
+    }
+  }
+  for(const [format,pinCounts] of [['D-Sub',[9,15,25,37,50]],['HD D-Sub',[15,26,44,62,78]]]){
+    for(const count of pinCounts){
+      // Split the contact field for legibility. This is a schematic, not a mating-face layout.
+      const terminals=numbered('',count).split(' ');
+      const firstBank=Math.ceil(count/2);
+      block(format.toLowerCase().replace(' ','-')+'-'+count,'Соединитель '+format+', '+count+' контактов','X',wiring,'Многоконтактные соединители',format,
+        terminals.slice(0,firstBank).join(' '),terminals.slice(firstBank).join(' '));
+    }
+  }
+  group(wiring,'Клеммы и разъёмы','X',`
+    term-pe|Клемма защитного проводника с соединением с монтажной рейкой|PE|PE-IN|PE-OUT RAIL
+    term-shield|Клемма экрана кабеля с подключением к монтажной рейке|SH|SH|RAIL
+    term-double|Двухъярусная проходная клемма с независимыми ярусами|2 LVL|1A 2A|1B 2B
+    term-triple|Трёхъярусная проходная клемма с независимыми ярусами|3 LVL|1A 2A 3A|1B 2B 3B
+    term-test|Размыкаемая измерительная клемма с двумя контрольными гнёздами|TEST|IN T1|OUT T2
+    term-ct|Испытательная клеммная сборка с шунтированием вторичной цепи трансформатора тока|CT TEST|S1 S2|I+ I−
+    term-neutral|Разъединительная клемма нейтрали с подключением к шине N|N ISO|N|N-BUS
+    term-diode|Клемма со встроенным развязывающим диодом|D TERM|A|K
+    term-iec-p1|Соединитель промышленный IEC 60309, 2P+PE|2P+PE|L N PE|
+    term-iec-p3|Соединитель промышленный IEC 60309, 3P+PE|3P+PE|L1 L2 L3 PE|
+    term-iec-p3n|Соединитель промышленный IEC 60309, 3P+N+PE|3P+N+PE|L1 L2 L3 N PE|
+    term-ethercat-p|Соединитель EtherCAT P с передачей питания по парам данных|ECP|P1 P2 P3 P4 SH|
+    term-usb-c-usb2|Соединитель USB Type-C, интерфейс USB 2.0 с линиями конфигурации|USB-C|VBUS GND D+ D− CC1 CC2 SH|
+    term-speakon-4|Четырёхконтактный соединитель акустической нагрузки|SPK 4|1+ 1− 2+ 2−|
+    term-triax|Триаксиальный соединитель с двумя экранами|TRIAX|SIG GUARD SH|
+  `);
+  group(electronics,'Преобразователи и полупроводниковые модули','U',`
+    bridge-controlled-1|Однофазный полностью управляемый тиристорный мост|SCR 1~|L N G1 G2 G3 G4|DC+ DC−
+    bridge-controlled-3|Трёхфазный полностью управляемый тиристорный мост|SCR 3~|L1 L2 L3 G1 G2 G3 G4 G5 G6|DC+ DC−
+    bridge-semicontrolled-1|Однофазный полууправляемый тиристорно-диодный мост|SCR/D 1~|L N G1 G2|DC+ DC−
+    bridge-igbt-half|Полумостовой модуль IGBT|IGBT HB|DC+ DC− GH GL|AC
+    bridge-mosfet-full|Н-мост MOSFET с раздельным управлением плечами|MOS H|DC+ DC− GHA GLA GHB GLB|A B
+    bridge-sic-3|Трёхфазный мост SiC MOSFET с раздельным управлением ключами|SiC 3~|DC+ DC− GUH GUL GVH GVL GWH GWL|U V W
+    gate-high-low|Драйвер затворов верхнего и нижнего ключей полумоста|HB DRV|VCC GND HIN LIN VB VS|HO LO
+    gate-isolated|Изолированный драйвер IGBT с защитой по насыщению|DESAT|VDD1 GND1 IN VDD2 GND2 DESAT|OUT FAULT
+    gate-gan|Драйвер GaN с раздельными выходами включения и выключения|GaN|VDD GND IN|OUT-H OUT-L
+    dc-sepic|Преобразователь DC–DC топологии SEPIC|SEPIC|IN+ IN− EN|OUT+ OUT−
+    dc-cuk|Инвертирующий преобразователь DC–DC топологии Чука|ĆUK|IN+ IN− EN|OUT− COM
+    dc-flyback|Изолированный обратноходовой преобразователь|FLYBACK|IN+ IN− EN|OUT+ OUT−
+    dc-forward|Изолированный прямоходовой преобразователь|FORWARD|IN+ IN− EN|OUT+ OUT−
+    dc-bidir|Двунаправленный преобразователь между двумя шинами DC|BIDIR|BUS1+ BUS1− DIR EN|BUS2+ BUS2−
+    electronic-fuse|Электронный предохранитель с измерением тока и сигналом отказа|eFuse|IN GND EN|OUT IMON FAULT
+    crowbar|Устройство шунтирующей защиты от перенапряжения на тиристоре|CROWBAR|SENSE|+ −
+  `);
+  group(radio,'Аналоговые микросхемы','DA',`
+    instrument-amp|Инструментальный усилитель с выводами задания усиления|INA|IN+ IN− V+ V− RG1 RG2 REF|OUT
+    transimpedance|Трансимпедансный усилитель фотодиода|TIA|IPD REF V+ V−|OUT
+    current-sense-high|Усилитель измерения тока по высокопотенциальному шунту|CSA|SH+ SH− VDD GND REF|OUT
+    diff-line-receiver|Дифференциальный аналоговый линейный приёмник|DIFF RX|IN+ IN− V+ V−|OUT
+    comparator-open|Компаратор с выходом с открытым коллектором|CMP OC|IN+ IN− VCC GND|OUT
+    voltage-ref-series|Последовательный источник опорного напряжения|VREF|VIN GND|VOUT
+    voltage-ref-shunt|Регулируемый параллельный источник опорного напряжения|SH REF|A REF|K
+    sample-hold|Устройство выборки и хранения аналогового сигнала|S/H|IN HOLD V+ V−|OUT
+    analog-switch-spdt|Аналоговый переключатель с одним перекидным каналом|ASW|SEL VDD GND COM|NO NC
+    analog-switch-bilateral|Двунаправленный аналоговый ключ|ASW|EN VDD GND A|B
+    analog-mux-diff|Дифференциальный аналоговый мультиплексор 4:1|AMUX|A0 A1 EN I0+ I0− I1+ I1− I2+ I2− I3+ I3−|OUT+ OUT−
+    vco|Генератор, управляемый напряжением|VCO|CTRL VDD GND|CLK
+    pll|Схема фазовой автоподстройки частоты с внешним фильтром|PLL|REF FB VDD GND|CP VCO
+    voltage-freq|Преобразователь напряжения в частоту|V/F|VIN VDD GND|FOUT
+    freq-voltage|Преобразователь частоты в напряжение|F/V|FIN VDD GND|VOUT
+    optocoupler-logic|Высокоскоростной оптрон с логическим выходом|OPTO LOGIC|A K|VDD GND OUT
+    optotriac-zero|Оптосимистор с включением при переходе через ноль|OPTO ZC|A K|MT1 MT2
+    optotriac-random|Оптосимистор без контроля перехода через ноль|OPTO RANDOM|A K|MT1 MT2
+  `);
+  for(const bits of [2,3,4]){
+    const lines=2**bits;
+    const address=numbered('A',bits);
+    const output=numbered('Y',lines);
+    block('decoder-'+lines,'Дешифратор '+bits+' → '+lines+' с входом разрешения','DD',digital,'Дешифраторы','DEC',address+' EN',output);
+    block('encoder-'+lines,'Приоритетный шифратор '+lines+' → '+bits,'DD',digital,'Шифраторы','PRI ENC',numbered('I',lines),'VALID '+numbered('Q',bits));
+    block('demux-'+lines,'Цифровой демультиплексор 1:'+lines,'DD',digital,'Мультиплексоры','DEMUX',address+' D EN',output);
+    block('mux-'+lines,'Цифровой мультиплексор '+lines+':1 с входом разрешения','DD',digital,'Мультиплексоры','MUX',address+' EN '+numbered('D',lines),'Y');
+  }
+  for(const width of [4,8,16]){
+    const input=numbered('D',width);
+    const output=numbered('Q',width);
+    for(const [id,name,mark,left,right] of [
+      ['latch','Прозрачная защёлка с трёхстабильными выходами','LATCH','LE OE '+input,output],
+      ['register','Регистр с записью по фронту тактового сигнала','REG','CLK CLR '+input,output],
+      ['buffer','Буфер шины с трёхстабильными выходами','BUF','OE '+input,output],
+      ['transceiver','Двунаправленный шинный формирователь','BUS','DIR OE '+numbered('A',width),numbered('B',width)]
+    ]){
+      block(id+'-'+width,name+', '+width+' бит','DD',digital,'Шинная логика и регистры',mark,left,right);
+    }
+  }
+  group(digital,'Счётчики и преобразователи кода','DD',`
+    counter-decade|Десятичный счётчик с выходами BCD|BCD|CLK CLR|Q0 Q1 Q2 Q3
+    counter-up-down|Четырёхразрядный реверсивный счётчик с параллельной загрузкой|UP/DN|UP DOWN LOAD D0 D1 D2 D3|Q0 Q1 Q2 Q3 CARRY BORROW
+    counter-johnson|Десятичный счётчик Джонсона с дешифрированными выходами|JOHNSON|CLK EN CLR|Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9
+    latch-7seg|Дешифратор BCD в семисегментный код с защёлкой|BCD/7SEG|D0 D1 D2 D3 LE BL|a b c d e f g
+    gray-binary|Преобразователь четырёхразрядного кода Грея в двоичный код|GRAY/BIN|G0 G1 G2 G3|B0 B1 B2 B3
+    parity-8|Генератор чётности для восьмиразрядного слова|PARITY|D0 D1 D2 D3 D4 D5 D6 D7|ODD EVEN
+    register-sipo|Восьмиразрядный сдвиговый регистр с последовательным входом|SIPO|SER CLK CLR|Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7
+    register-piso|Восьмиразрядный сдвиговый регистр с параллельным входом|PISO|D0 D1 D2 D3 D4 D5 D6 D7 LOAD CLK|SER
+  `);
   return records;
 }

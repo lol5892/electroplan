@@ -1,4 +1,4 @@
-import {additionalSymbols,magneticSymbols,cabinetSymbols} from './catalog.mjs';
+import {additionalSymbols,magneticSymbols,cabinetSymbols,extendedSymbols} from './catalog.mjs';
 const line=(...xy)=>({kind:'path',points:Array.from({length:xy.length/2},(_,i)=>({x:xy[i*2],y:xy[i*2+1]}))});
 const rect=(x,y,w,h)=>({kind:'rect',x,y,w,h});
 const circle=(x,y,r)=>({kind:'ellipse',x,y,w:r,h:r});
@@ -67,7 +67,8 @@ export const builtin=[
     detail,line(lead,0,40,0)
   ],pins([-40,0,'А'],[40,0,'К']))),
   ...magneticSymbols({line,rect,pins,symbol}),
-  ...cabinetSymbols({line,rect,text,pins,symbol})
+  ...cabinetSymbols({line,rect,text,pins,symbol}),
+  ...extendedSymbols({line,rect,text,pins,symbol})
 ];
 export const definitions=p=>new Map([...builtin,...p.symbols].map(d=>[d.id,d]));
 

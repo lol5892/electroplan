@@ -29,6 +29,19 @@ try{
   const total=definitions(project()).size;
   await page.getByRole('heading',{name:'Библиотека компонентов · '+total}).waitFor();
   assert.equal(await page.locator('.catalog-number').count(),total);
+  assert.ok(total>=500);
+  const overflow=await page.locator('.catalog .symbol svg').evaluateAll(cards=>cards.slice(250).flatMap(svg=>{
+    const {x,y,width,height}=svg.viewBox.baseVal;
+    const b=svg.getBBox();
+    return b.x>=x&&b.y>=y&&b.x+b.width<=x+width&&b.y+b.height<=y+height
+      ?[]:[svg.parentElement.textContent];
+  }));
+  assert.deepEqual(overflow,[]);
+  await search.fill('HD D-Sub, 78');
+  const connector=button('Соединитель HD D-Sub, 78 контактов');
+  await connector.waitFor();
+  assert.equal(await page.locator('.catalog-count').textContent(),'Найдено: 1');
+  await search.fill('');
   const converter=button('Преобразователь частоты с трёхфазным входом');
   const originalNumber=await converter.locator('.catalog-number').textContent();
   await search.fill('трехфазный преобразователь');
