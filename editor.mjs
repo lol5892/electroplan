@@ -31,6 +31,10 @@ export function editor(svg,api){
     const start=local(point(0,0));grid.setAttribute('x',start.x);grid.setAttribute('y',start.y);
     grid.setAttribute('width',w/k);grid.setAttribute('height',h/k);
     let html='';
+    if(gesture?.kind==='segment'&&gesture.via){
+      const w=s.wires.find(w=>w.id===gesture.wireId);
+      if(w)html+='<g fill="none" stroke="#1269bc" stroke-width="3">'+poly(route({...w,via:gesture.via},endpoints(s),defs()))+'</g>';
+    }
     if(gesture?.kind==='drag'&&gesture.delta){
       const {delta,ids}=gesture,moved={...s,items:s.items.map(o=>ids.has(o.id)?translate(o,delta):o)};
       scene.style.opacity='.24';
@@ -59,6 +63,13 @@ export function editor(svg,api){
         html+='<g stroke="#1566db" stroke-width="2" stroke-dasharray="5 4" fill="none">'+poly(pts)+'</g>';
       }
       if(target)html+='<circle cx="'+tip.x+'" cy="'+tip.y+'" r="'+(8/k)+'" fill="#1566db33" stroke="#1566db" stroke-width="'+(2/k)+'"/>';
+      if(pointers.size===1){
+        const screenX=Math.min(Math.max(hover.x-42,2),Math.max(2,w-86));
+        const screenY=hover.y>=105?hover.y-101:Math.min(h-68,hover.y+34);
+        const lens=local(point(screenX,screenY)),width=84/k,height=64/k;
+        const vx=tip.x-width/4,vy=tip.y-height/4;
+        html+='<svg x="'+lens.x+'" y="'+lens.y+'" width="'+width+'" height="'+height+'" viewBox="'+[vx,vy,width/2,height/2].join(' ')+'"><rect x="'+vx+'" y="'+vy+'" width="100%" height="100%" fill="white" stroke="#2673b5"/><use href="#scene"/><circle cx="'+tip.x+'" cy="'+tip.y+'" r="'+3/k+'" fill="none" stroke="#2673b5" stroke-width="'+1/k+'"/></svg>';
+      }
     }
     if(draw?.points.length&&hover)html+='<g fill="none" stroke="#1566db" stroke-width="2">'+poly([...draw.points,snap(local(hover),s)])+'</g>';
     overlay.innerHTML=html;
@@ -172,7 +183,13 @@ export function editor(svg,api){
     const d=delta(gesture.p,p);
     if(gesture.kind==='pending'&&Math.hypot(d.x,d.y)>7){
       clearTimeout(timer);
-      if(mode==='box')gesture.kind='box';
+      if(mode==='wire')gesture.kind='precisionWire';
+      else if(mode==='box')gesture.kind='box';
+      else if(mode==='select'&&gesture.wireId&&selected.has(gesture.wireId)){
+        const wire=api.sheet().wires.find(w=>w.id===gesture.wireId);
+        const path=route(wire,endpoints(api.sheet()),defs()),hit=nearestOnPath(path,gesture.start);
+        if(hit){gesture.kind='segment';gesture.path=path;gesture.index=hit.i;}
+      }
       else if(mode==='select'&&gesture.o&&!gesture.o.locked){
         const ids=selected.has(gesture.itemId)?[...selected]:groupIds(gesture.o);
         select(ids);gesture.ids=new Set(ids.filter(i=>!api.sheet().items.find(o=>o.id===i)?.locked));gesture.kind='drag';
@@ -180,6 +197,12 @@ export function editor(svg,api){
       else gesture.kind='ignore';
     }
     if(gesture.kind==='pan')view={...gesture.origin,x:gesture.origin.x+d.x,y:gesture.origin.y+d.y};
+    if(gesture.kind==='segment'){
+      const i=gesture.index,pts=gesture.path,p=snap(local(hover),api.sheet()),a=pts[i-1],b=pts[i];
+      const horizontal=Math.abs(a.y-b.y)<1e-8;
+      const moved=[a,b].map(q=>horizontal?point(q.x,p.y):point(p.x,q.y));
+      gesture.via=[...pts.slice(1,i),...moved,...pts.slice(i,-1)];
+    }
     if(gesture.kind==='drag'){
       const s=api.sheet(),dd=point(d.x/view.k,d.y/view.k);
       gesture.delta=s.snap?snap(dd,s):dd;
@@ -194,6 +217,8 @@ export function editor(svg,api){
     gesture=null;
     if(g?.kind==='pan'||g?.kind==='pinch'||g?.kind==='ignore')api.view(view);
     if(cancel||!g){schedule();return;}
+    if(g.kind==='segment'&&g.via)api.edit(s=>{s.wires.find(w=>w.id===g.wireId).via=g.via;});
+    if(g.kind==='precisionWire'){wireTap(local(screen(e)));schedule();return;}
     if(g.kind==='turn'){api.edit(s=>{s.items.find(o=>o.id===g.o.id).angle=g.angle;});schedule();return;}
     const released=screen(e),p=local(released);
     if(g.kind==='drag'&&g.delta&&(g.delta.x||g.delta.y))api.edit(s=>{s.items=s.items.map(o=>g.ids.has(o.id)?translate(o,g.delta):o);});

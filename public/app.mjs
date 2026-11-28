@@ -1,7 +1,8 @@
+import {voltageBetween} from './dc.mjs';
 import {demoDescriptions,makeDemo} from './examples.mjs';
 import {modelFor,coilTypes,contactTypes} from './automation.mjs';
 import {all,save,remove,get,put} from './storage.mjs';
-import {id,page,project,history,component,point,renumber} from './model.mjs';
+import {id,page,project,history,component,point,renumber,transform} from './model.mjs';
 import {builtin,definitions} from './symbols.mjs';
 import {esc,shape,svgFile,bounds,artwork} from './render.mjs';
 import {editor} from './editor.mjs';
@@ -389,8 +390,9 @@ function simulation(){
   let values=Object.fromEntries(entries.map(o=>[o.id,initial(o)])),clock=0,tick;
   const adjustable=entries.filter(o=>['source','load'].includes(modelFor(o.symbol)));
   const params=adjustable.map(o=>'<label>'+esc(o.ref)+(modelFor(o.symbol)==='source'?' · напряжение, В':' · сопротивление, Ом')+'<input type="number" step="any" data-param="'+esc(o.id)+'" value="'+initial(o)+'"></label>').join('');
-  const body='<p>Текущий лист · постоянный ток. Коснитесь выключателя на схеме. Кнопки «Пуск» и «Стоп» действуют при удержании.</p><div class="sim-preview"></div>'+buttons([['run','Пуск времени'],['pause','Пауза'],['step','Шаг 100 мс'],['reset','Сброс'],['check','Проверить схему']])+'<output class="sim-time"></output><details><summary>Параметры источников и нагрузок</summary>'+params+'</details><section class="dc-result" aria-live="polite"></section>';
+  const body='<p>Текущий лист · постоянный ток. Коснитесь выключателя на схеме. Кнопки «Пуск» и «Стоп» действуют при удержании.</p><div class="sim-preview"></div>'+buttons([['run','Пуск времени'],['pause','Пауза'],['step','Шаг 100 мс'],['reset','Сброс'],['check','Проверить схему'],['probe','Вольтметр']])+'<output class="sim-time"></output><details><summary>Параметры источников и нагрузок</summary>'+params+'</details><section class="dc-result" aria-live="polite"></section>';
   dialog('Симуляция',body,a=>{
+    if(a==='probe'){probing=!probing;probes=[];preview.querySelector('.probe-pins').style.display=probing?'':'none';meter.textContent=probing?'Коснитесь двух выводов на схеме':'';return;}
     if(a==='run'&&!tick)tick=setInterval(()=>run(100),100);
     if(a==='pause'||a==='reset'){clearInterval(tick);tick=null;}
     if(a==='reset'){clock=0;values=Object.fromEntries(entries.map(o=>[o.id,initial(o)]));for(const el of modal.querySelectorAll('[data-param]'))el.value=values[el.dataset.param];}
@@ -400,7 +402,22 @@ function simulation(){
   const output=by('.dc-result',modal), preview=by('.sim-preview',modal);
   const box=bounds({...current,format:'∞'},defs);
   preview.innerHTML='<svg viewBox="'+box.join(' ')+'" aria-label="Интерактивная схема">'+artwork(current,defs,new Set(),true)+'</svg>';
-  let pending=false;
+  let pending=false,probing=false,probes=[],latest;
+  const meter=document.createElement('output');
+  preview.after(meter);
+  const svg=preview.querySelector('svg');
+  const marks=document.createElementNS(svg.namespaceURI,'g');marks.setAttribute('class','probe-pins');marks.style.display='none';
+  for(const o of entries)for(const pin of defs.get(o.symbol)?.pins??[]){
+    const pt=transform(o,pin),circle=document.createElementNS(svg.namespaceURI,'circle');
+    circle.setAttribute('cx',pt.x);circle.setAttribute('cy',pt.y);circle.setAttribute('r',9);circle.setAttribute('fill','#ffba46');
+    circle.dataset.probeItem=o.id;circle.dataset.probePin=pin.id;marks.append(circle);
+  }
+  svg.append(marks);
+  function showMeter(){
+    if(!probing||probes.length!==2||!latest)return;
+    const u=voltageBetween(latest,...probes);
+    meter.textContent=u===null?'Разность потенциалов не определена':Number(u.toPrecision(6)).toLocaleString('ru')+' В';
+  }
   function run(dt=0,reset=false){
     if(!modal.open||!output.isConnected){cleanup();return;}
     if(dt&&pending)return;
@@ -411,7 +428,7 @@ function simulation(){
   function cleanup(){clearInterval(tick);worker.terminate();}
   worker.onerror=()=>{cleanup();output.textContent='Не удалось выполнить расчёт';};
   worker.onmessage=({data:r})=>{
-    pending=false;
+    pending=false;latest=r;showMeter();
     const title=r.errors.length?'Обнаружены ошибки':!r.readings.length?'Недостаточно данных для проверки':r.warnings.length||r.unsupported.length?'Проверка выполнена частично':'Расчёт выполнен';
     const unit=x=>Number(x.toPrecision(5)).toLocaleString('ru',{maximumSignificantDigits:5});
     const results=new Map(r.readings.map(t=>[t.id,t]));
@@ -426,6 +443,7 @@ function simulation(){
   };
   let held;
   preview.onpointerdown=e=>{
+    if(probing){const pin=e.target.closest('[data-probe-pin]');if(!pin)return;if(probes.length===2)probes=[];probes.push({item:pin.dataset.probeItem,pin:pin.dataset.probePin});meter.textContent='Выберите второй вывод';showMeter();return;}
     const o=entries.find(o=>o.id===e.target.closest('[data-item]')?.dataset.item);
     if(!o||!['switch','closed'].includes(modelFor(o.symbol)))return;
     if(o.symbol==='start'||o.symbol==='stop'){held=o;preview.setPointerCapture(e.pointerId);}

@@ -65,7 +65,7 @@ export function calculate(sheet, values={}) {
     branches.push({id:item.id,ref:item.ref,model,v,a,b});
   }
   if(errors.length)return {errors,warnings,unsupported,readings:[]};
-  const groups=new Map(),readings=[];
+  const groups=new Map(),readings=[],potentials={},netVoltages=new Map();
   for(const t of branches){t.a=nets.root(t.a);t.b=nets.root(t.b);islands.join(t.a,t.b);}
   for(const t of branches){const k=islands.root(t.a);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t);}
   for(const group of groups.values()){
@@ -90,6 +90,7 @@ export function calculate(sheet, values={}) {
     }
     try{
       const x=eliminate(rows);
+      for(const t of group)for(const node of [t.a,t.b])netVoltages.set(node,{island:sources[0].id,u:x[index.get(node)]??0});
       for(const t of group){
         const u=(x[index.get(t.a)]??0)-(x[index.get(t.b)]??0);
         const i=t.model==='source'?x[t.current]:u/t.v;
@@ -97,5 +98,14 @@ export function calculate(sheet, values={}) {
       }
     }catch(e){errors.push(e.message);}
   }
-  return {readings,errors,warnings,unsupported};
+  for(const item of sheet.items){
+    if(!dcModels[item.symbol])continue;
+    potentials[item.id]=[1,2].map(n=>netVoltages.get(nets.root(pin(item.id,n)))??null);
+  }
+  return {readings,errors,warnings,unsupported,potentials};
+}
+
+export function voltageBetween(result,a,b){
+  const from=result.potentials?.[a.item]?.[Number(a.pin)-1],to=result.potentials?.[b.item]?.[Number(b.pin)-1];
+  return from&&to&&from.island===to.island?from.u-to.u:null;
 }
