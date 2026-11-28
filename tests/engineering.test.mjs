@@ -229,3 +229,20 @@ test('switching symbols distinguish a breaker from a disconnector without moving
   assert.equal(get('rcbo').representation,'functional');
   assert.equal(get('rcbo').normativeStatus,'unreviewed');
 });
+
+test('all library terminals have unique ids, labels and visible lead anchors',()=>{
+  for(const d of builtin){
+    assert.ok(d.name.trim(),d.id);
+    assert.equal(new Set(d.pins.map(p=>p.id)).size,d.pins.length,d.id);
+    assert.equal(new Set(d.pins.map(p=>p.label)).size,d.pins.length,d.id);
+    for(const pin of d.pins){
+      assert.ok(d.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)),d.id+' terminal '+pin.id);
+    }
+    const record=componentRecord(d);
+    if(record.replacedBy){
+      const target=builtin.find(d=>d.id===record.replacedBy);
+      assert.ok(target&&target.id!==d.id,d.id);
+      assert.equal(target.pins.length,d.pins.length,d.id);
+    }
+  }
+});

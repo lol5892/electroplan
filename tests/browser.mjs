@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {project,component,point} from '../public/model.mjs';
+import {replacementFor} from '../public/registry.mjs';
 import {definitions} from '../public/symbols.mjs';
 const require=createRequire(import.meta.url);
 const playwright=require(process.env.EPLAN_PLAYWRIGHT??'playwright');
@@ -26,11 +27,11 @@ try{
   }
     await button('Компонент').tap();
   const search=page.getByRole('searchbox',{name:'Поиск обозначений'});
-  const total=definitions(project()).size;
+  const total=[...definitions(project()).keys()].filter(id=>!replacementFor(id)).length;
   await page.getByRole('heading',{name:'Библиотека компонентов · '+total}).waitFor();
   assert.equal(await page.locator('.catalog-number').count(),total);
   assert.ok(total>=500);
-  const overflow=await page.locator('.catalog .symbol svg').evaluateAll(cards=>cards.slice(250).flatMap(svg=>{
+  const overflow=await page.locator('.catalog .symbol svg').evaluateAll(cards=>cards.filter(svg=>Number(svg.parentElement.querySelector('.catalog-number')?.textContent.slice(1))>250).flatMap(svg=>{
     const {x,y,width,height}=svg.viewBox.baseVal;
     const b=svg.getBBox();
     return b.x>=x&&b.y>=y&&b.x+b.width<=x+width&&b.y+b.height<=y+height

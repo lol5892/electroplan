@@ -20,7 +20,10 @@ const switchPole=(y,automatic)=>[
   ]:[line(21,y-5,21,y+5)])
 ];
 const winding=[line(-40,0,-24,0),rect(-24,-12,48,24),line(24,0,40,0)];
-const lamp=[...leads,circle(0,0,18),line(-12,-12,12,12),line(-12,12,12,-12)];
+const lampRadius=18;
+const lampCross=lampRadius*Math.SQRT1_2;
+const lamp=[...leads,circle(0,0,lampRadius),line(-lampCross,-lampCross,lampCross,lampCross),
+  line(-lampCross,lampCross,lampCross,-lampCross)];
 const box=(label)=>[...leads,rect(-18,-13,36,26),text(-12,4,label)];
 const symbol=(id,name,prefix,category,shapes,contacts=pair)=>({id,name,prefix,category,shapes,pins:contacts});
 const power='Электроснабжение',control='Автоматика',machine='Электрические машины',home='Бытовая электрика',radio='Радиоэлектроника',io='Соединения и измерения';
@@ -56,13 +59,13 @@ export const builtin=[
   symbol('resistor','Резистор','R',radio,[line(-40,0,-20,0),rect(-20,-8,40,16),line(20,0,40,0)]),
   symbol('variable','Переменный резистор','RP',radio,[...leads,rect(-18,-7,36,14),line(0,-27,0,-7,-4,-12,0,-7,4,-12)],pins([-40,0],[40,0],[0,-27])),
   symbol('cap','Конденсатор','C',radio,[line(-40,0,-3,0),line(3,0,40,0),line(-3,-16,-3,16),line(3,-16,3,16)]),
-  ...[['diode','Диод',[]],['led','Светодиод',[line(-6,-14,0,-23,-5,-22),line(4,-14,10,-23,5,-22)]],['zener','Стабилитрон',[line(5,-10,9,-13),line(5,10,1,13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra])),
+  ...[['diode','Диод',[]],['led','Светоизлучающий диод',[line(-6,-14,0,-23,-6,-21),line(0,-23,0,-17),line(4,-14,10,-23,4,-21),line(10,-23,10,-17)]],['zener','Стабилитрон',[line(5,-10,9,-13),line(5,10,1,13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra],pins([-40,0,'А'],[40,0,'К']))),
   symbol('inductor','Катушка индуктивности без магнитопровода','L',radio,[line(-40,0,-18,0),line(18,0,40,0),...[-13.5,-4.5,4.5,13.5].map(x=>({kind:'arc',x,y:0,w:4.5,h:4.5}))]),
   ...[['ic','Микросхема','DA','IC'],['and','Логический элемент И','DD','&'],['opamp','Операционный усилитель','DA','A']].map(([i,n,p,t])=>symbol(i,n,p,radio,[rect(-18,-16,36,32),text(-9,4,t),line(-40,-10,-18,-10),line(-40,10,-18,10),line(18,0,40,0)],pins([-40,-10],[-40,10],[40,0]))),
   symbol('terminal','Клемма','XT',io,[...leads,line(-18,0,-6,0),circle(0,0,6),line(6,0,18,0)]),
   symbol('ground','Заземление','PE',io,[line(0,-25,0,0),line(-14,0,14,0),line(-9,5,9,5),line(-4,10,4,10)],pins([0,-25,'PE'])),
   ...['PE','N','L1','L2','L3'].map(n=>symbol('net'+n,'Метка '+n,n,io,[line(-40,0,-13,0),rect(-13,-10,27,20),text(-10,4,n)],pins([-40,0,n]))),
-  ...[['voltage','Вольтметр','V'],['current','Амперметр','A'],['watt','Ваттметр','W']].map(([i,n,t])=>symbol(i,n,'P'+t,io,[...leads,circle(0,0,18),text(-5,4,t)])),
+  ...[['voltage','Вольтметр','V'],['current','Амперметр','A'],['watt','Ваттметр','W']].map(([i,n,t])=>symbol(i,n,'P'+t,io,[...leads,circle(0,0,18),{...text(0,5,t),anchor:'middle'}])),
   ...[
     ['ohmmeter','Омметр','Ω'],['megohmmeter','Мегаомметр','MΩ'],
     ['frequencyMeter','Частотомер','Hz'],['phaseAngleMeter','Фазометр','φ'],

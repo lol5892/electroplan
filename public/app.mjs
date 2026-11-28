@@ -1,5 +1,5 @@
 import {simulationLines,simulationPdf,simulationStatus} from './simulation-report.mjs';
-import {componentRecord} from './registry.mjs';
+import {componentRecord,replacementFor} from './registry.mjs';
 import {readMeter} from './dc.mjs';
 import {demoDescriptions,makeDemo} from './examples.mjs';
 import {modelFor,coilTypes,contactTypes} from './automation.mjs';
@@ -116,8 +116,9 @@ function settings(){
   });
 }
 function catalog(insert){
-  const defs=libraryEntries(insert?active.value.symbols:[]);
-  const numbers=new Map(defs.map((d,i)=>[d.id,'№'+String(i+1).padStart(3,'0')]));
+  const entries=libraryEntries(insert?active.value.symbols:[]);
+  const numbers=new Map(entries.map((d,i)=>[d.id,'№'+String(i+1).padStart(3,'0')]));
+  const defs=entries.filter(d=>!replacementFor(d.id)||favorites.has(d.id)||recent.includes(d.id));
   const byId=new Map(defs.map(d=>[d.id,d]));
   const records=new Map(defs.map(d=>[d.id,componentRecord(d)]));
   const category=d=>records.get(d.id).category;
@@ -190,6 +191,7 @@ function catalog(insert){
 function symbolDetail(def,insert=false){
   const r=componentRecord(def);
   const source=r.source?'<p>'+esc(r.source.edition+' · '+r.source.reference)+'</p>':'';
+  const replacement=r.replacedBy?'<p>Устаревшее обозначение сохранено для совместимости. Используйте '+esc(componentRecord(builtin.find(d=>d.id===r.replacedBy)).technicalName)+'.</p>':'';
   const representation={
     'gost-reference':'Графика частично сверена по ГОСТ',
     functional:'Функциональный блок с условными метками',
@@ -197,7 +199,7 @@ function symbolDetail(def,insert=false){
     user:'Пользовательское обозначение'
   }[r.representation];
   const terminals=r.terminals.map(t=>esc(t.label)+' (#'+esc(t.id)+')').join(', ');
-  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+' · выводы: '+(terminals||'нет')+'</p><p>'+esc(representation)+'</p>'+source+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
+  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+' · выводы: '+(terminals||'нет')+'</p><p>'+esc(representation)+'</p>'+source+replacement+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
     if(a==='return')catalog(insert);
     if(a==='variant')custom(insert,def);
   });

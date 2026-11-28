@@ -5,6 +5,10 @@ const winding=['ГОСТ 2.756-76','Таблица 1, пп. 1–2, таблиц�
 const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Standart/2.728-74.pdf'];
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
 const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
+const officialGraphicsSources={
+  'ГОСТ 2.729-68':'https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747',
+  'ГОСТ 2.730-73':'https://protect.gost.ru/gost/details/8e7d0ff4-ab0d-44b5-8efd-b0fcdb13950b'
+};
 const switchingUrl='https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0';
 const switching=(reference)=>['ГОСТ 2.755-87',reference,contact[2]];
 const audited={
@@ -19,11 +23,15 @@ const audited={
   }).map(([id,n])=>[id,['ГОСТ 2.723-68','Таблица 2, п. '+n,'https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf']])),
   'relay-coil-dual':['ГОСТ 2.756-76','Таблица 1, п. 3','https://files.stroyinf.ru/Data/26/2696.pdf'],
   'relay-coil-opposed':['ГОСТ 2.756-76','Таблица 1, п. 5','https://files.stroyinf.ru/Data/26/2696.pdf'],
+  npn:['ГОСТ 2.730-73','Таблица 1, п. 4 и таблица 7','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  pnp:['ГОСТ 2.730-73','Таблица 1, п. 3 и таблица 7, п. 1а','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  lamp:['ГОСТ 2.732-68','Таблица 2, п. 1 и п. 4','https://meganorm.ru/Data2/1/4294848/4294848036.htm'],
+  indicator:['ГОСТ 2.732-68','Таблица 2, п. 1 и п. 4','https://meganorm.ru/Data2/1/4294848/4294848036.htm'],
   fuse:['ГОСТ 2.727-68','Таблица 3, п. 2','https://meganorm.ru/Data/431/43188.pdf'],
   diode:semiconductor('1'),zener:semiconductor('4а'),
   tunnelDiode:semiconductor('2'),varactorDiode:semiconductor('6'),schottkyDiode:semiconductor('9')
 };
-const instruments=new Set(['ohmmeter','megohmmeter','frequencyMeter','phaseAngleMeter','milliammeter','millivoltmeter']);
+const instruments=new Set(['voltage','current','watt','ohmmeter','megohmmeter','frequencyMeter','phaseAngleMeter','milliammeter','millivoltmeter']);
 const names={
   no:['Замыкающий контакт','Контакт НО',['нормально открытый контакт','NO','НО']],
   nc:['Размыкающий контакт','Контакт НЗ',['нормально закрытый контакт','NC','НЗ']],
@@ -49,6 +57,10 @@ const names={
   rcd:['Выключатель дифференциального тока без встроенной защиты от сверхтоков','УЗО (ВДТ)',['УЗО','ВДТ','RCD','RCCB']],
   rcbo:['Автоматический выключатель дифференциального тока, L+N','АВДТ',['дифференциальный автомат','дифавтомат','RCBO']]
 };
+// Retired entries still resolve in projects and keep their numbering slots.
+const replacements={nand:'logic-nand-2',nor:'logic-nor-2',or:'logic-or-2',
+  xor:'logic-xor-2',not:'logic-not-1',freq:'frequencyMeter',ohm:'ohmmeter'};
+export const replacementFor=id=>replacements[id]??null;
 export function componentRecord(def){
   const {id,name,category,prefix,pins}=def;
   const poles=/^breaker([1-4])$/.exec(id)?.[1];
@@ -67,10 +79,10 @@ export function componentRecord(def){
     /^rcbo$|^cabinet-rcbo-/.test(id)?
       {edition:'ГОСТ IEC 61009-1-2020',officialUrl:'https://protect.gost.ru/gost/details/33d44f6b-03e9-4c77-9f80-855d7ddd74eb'}:null;
   return {
-    id,technicalName,shortName,synonyms,
+    id,technicalName,shortName,synonyms,replacedBy:replacementFor(id),
     category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),
     prefix,subcategory:def.subcategory??null,representation,terminals:pins.map(({id,label,x,y})=>({id,label,x,y})),
-    source:source?{edition:source[0],reference:source[1],url:source[2],...(source[0]==='ГОСТ 2.755-87'?{officialUrl:switchingUrl}:{})}:def.catalogReference?
+    source:source?{edition:source[0],reference:source[1],url:source[2],officialUrl:source[0]==='ГОСТ 2.755-87'?switchingUrl:officialGraphicsSources[source[0]]??null}:def.catalogReference?
       {edition:'Документация производителя',...def.catalogReference}:null,
     normativeStatus:source?'partial':'unreviewed',
     terminalStatus:'unreviewed',

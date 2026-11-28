@@ -39,12 +39,12 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     ],
     'Электроснабжение':[
       ['ats','Автоматический ввод резерва','QS','ATS','L1 N1 L2 N2','L N'],
-      ['ups','Источник бесперебойного питания','U','UPS','L N PE BAT+ BAT−','L N PE'],
-      ['rectifier','Однофазный диодный мост','VD','BR','~ ~','+ −'],
+      ['ups','Источник бесперебойного питания','U','UPS','L-IN N-IN PE-IN BAT+ BAT−','L-OUT N-OUT PE-OUT'],
+      ['rectifier','Однофазный диодный мост','VD','BR','AC1 AC2','+ −'],
       ['rectifier3','Трёхфазный выпрямитель','VD','BR','L1 L2 L3','+ −'],
       ['inverter','Инвертор постоянного напряжения','U','INV','DC+ DC−','L N'],
-      ['buck','Понижающий преобразователь','U','BUCK','VIN GND','VOUT GND'],
-      ['boost','Повышающий преобразователь','U','BOOST','VIN GND','VOUT GND'],
+      ['buck','Понижающий преобразователь','U','BUCK','VIN GND-IN','VOUT GND-OUT'],
+      ['boost','Повышающий преобразователь','U','BOOST','VIN GND-IN','VOUT GND-OUT'],
       ['dcIso','Изолированный преобразователь DC/DC','U','DC/DC','IN+ IN−','OUT+ OUT−'],
       ['psu1','Блок питания 230 В → 24 В','G','PSU','L N PE','+24 0V'],
       ['psu3','Трёхфазный блок питания','G','PSU','L1 L2 L3 PE','+24 0V'],
@@ -106,7 +106,7 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       ['scope','Осциллограф, два канала','PA','OSC','CH1 GND1 CH2 GND2',''],
       ['freq','Частотомер','PF','Hz','IN GND',''],
       ['ohm','Омметр','PR','Ω','+','−'],
-      ['insulation','Мегаомметр','PR','MΩ','LINE EARTH','GUARD'],
+      ['insulation','Мегаомметр с охранным выводом','PR','MΩ','LINE EARTH','GUARD'],
       ['wattInput','Ваттметр с раздельными цепями тока и напряжения','PW','W','I+ U+','I− U−'],
       ['shunt','Шунт с измерительными выводами','RS','SH','I+ S+','I− S−'],
       ['loopMeter','Измеритель тока петли','PA','mA','+LOOP','−LOOP'],
@@ -120,6 +120,20 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   };
   for(const [group,entries] of Object.entries(groups))for(const [id,name,prefix,label,left,right] of entries){
     block(id,name,prefix,group,label,left.split(' ').filter(Boolean),right.split(' ').filter(Boolean));
+    catalog.at(-1).representation='functional';
+  }
+  // Preserve the original B, C and E electrical anchors.
+  for(const [id,outgoing] of [['npn',true],['pnp',false]]){
+    const d=catalog.find(entry=>entry.id===id);
+    const [{x:bx,y:by},{x:cx,y:cy},{x:ex,y:ey}]=d.pins;
+    const arrow=outgoing?line(1,10,10,13*19/22,6,3):line(4,3,-5,13*4/22,1,10);
+    d.shapes=[
+      line(bx,by,-9,0),line(-9,-12,-9,12),
+      line(-9,0,13,-13,24,-13,24,cy,cx,cy),
+      line(-9,0,13,13,24,13,24,ey,ex,ey),
+      arrow
+    ];
+    delete d.representation;
   }
   const actuators=[
     ['emergency','Аварийная кнопка с грибовидным приводом',nc,[line(-16,-25,16,-25),line(-16,-25,-11,-31,11,-31,16,-25)]],
