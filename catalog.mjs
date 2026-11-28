@@ -51,7 +51,7 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       ['spd','Устройство защиты от импульсных перенапряжений','FV','SPD','L N','PE'],
       ['rcbo','Автоматический выключатель дифференциального тока, L+N','QF','IΔ / I>','L N','L′ N′'],
       ['phaseMeter','Трёхфазный счётчик прямого включения','PI','kWh','L1 L2 L3 N','L1′ L2′ L3′ N′'],
-      ['ct','Трансформатор тока','TA','CT','P1 P2','S1 S2'],
+      ['ct','Трансформатор тока с одной вторичной обмоткой','TA','CT','Л1 Л2','И1 И2'],
       ['vt','Трансформатор напряжения','TV','VT','A X','a x'],
       ['autot','Автотрансформатор с отводом','T','AT','A X','a'],
       ['splitT','Трансформатор со средней точкой','T','TR','P1 P2','S1 CT S2']
@@ -113,7 +113,7 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       ['usb','Разъём USB 2.0','XS','USB','VBUS D− D+ GND','SH'],
       ['ethernet','Разъём Ethernet RJ45','XS','RJ45','1 2 3 4 5 6 7 8','SH'],
       ['coax','Коаксиальный разъём','XS','COAX','SIG','SH'],
-      ['xlr','Микрофонный разъём XLR','XS','XLR','GND HOT COLD',''],
+      ['xlr','Трёхконтактная розетка XLR для симметричного аудиосигнала','XS','XLR','1(SH) 2(+) 3(−)',''],
       ['jack','Стереоразъём TRS','XS','TRS','TIP RING SLEEVE',''],
       ['fibre','Оптический приёмопередатчик','U','FIB','TXD RXD VCC GND','TX RX']
     ]
@@ -122,6 +122,22 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     block(id,name,prefix,group,label,left.split(' ').filter(Boolean),right.split(' ').filter(Boolean));
     catalog.at(-1).representation='functional';
   }
+  const bell=catalog.find(d=>d.id==='doorbell');
+  bell.name='Звонок электрический';
+  // Use the separate circle-and-coil variant to avoid shorting the two visible leads.
+  bell.shapes=[circle(0,-12,12),rect(-13,0,26,13),line(-56,0,-13,0),line(13,0,56,0)];
+  delete bell.representation;
+  const wattmeter=catalog.find(d=>d.id==='wattInput');
+  // ГОСТ 2.729-68: distinct orthogonal winding axes, with no junction at their intersection.
+  wattmeter.shapes=[
+    circle(0,0,19),
+    line(-56,-7,-27,-7,-27,0,27,0,27,-7,56,-7),
+    line(-56,7,-36,7,-36,-27,0,-27,0,27,36,27,36,7,56,7),
+    ...[[-23,0],[23,0],[0,-23],[0,23]].map(([x,y])=>circle(x,y,1)),
+    ...[[-53,-11,'I+'],[42,-11,'I−'],[-53,19,'U+'],[42,19,'U−']].map(([x,y,label])=>({...text(x,y,label),size:8}))
+  ];
+  delete wattmeter.representation;
+  wattmeter.catalogPreview=[-62,-34,124,68];
   // Preserve the original B, C and E electrical anchors.
   for(const [id,outgoing] of [['npn',true],['pnp',false]]){
     const d=catalog.find(entry=>entry.id===id);
@@ -135,6 +151,19 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     ];
     delete d.representation;
   }
+  for(const [id,pChannel] of [['nmos',false],['pmos',true]]){
+    const d=catalog.find(entry=>entry.id===id);
+    const tip=pChannel?-3:5,tail=pChannel?3:-1;
+    d.name='Полевой транзистор с изолированным затвором, обогащённый, '+(pChannel?'P':'N')+'-канал';
+    d.shapes=[
+      line(-56,0,-25,0,-25,11,-13,11,-13,-14),
+      line(5,-15,5,-8),line(5,-3,5,3),line(5,8,5,15),
+      line(5,-12,23,-12,23,-7,56,-7),
+      line(5,12,23,12,23,7,56,7),
+      line(23,12,23,0,tip,0),line(tail,-3,tip,0,tail,3)
+    ];
+    delete d.representation;
+  }
   const actuators=[
     ['emergency','Аварийная кнопка с грибовидным приводом',nc,[line(-16,-25,16,-25),line(-16,-25,-11,-31,11,-31,16,-25)]],
     ['roller','Концевой выключатель с роликом',no,[line(0,-12,-10,-24,9,-24),circle(13,-24,4)]],
@@ -144,9 +173,9 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     ['pull','Тросовый аварийный выключатель',nc,[line(0,-12,0,-25,15,-25),circle(18,-25,3)]],
     ['float','Поплавковый выключатель',no,[line(0,-12,0,-21,13,-25),circle(19,-25,6)]],
     ['reed','Герконовый выключатель',no,[rect(-22,-18,44,28)]],
-    ['selector','Переключатель с поворотной рукояткой',no,[line(0,-12,0,-21),circle(0,-26,5),line(0,-26,7,-32)]]
+    ['selector','Выключатель с поворотной рукояткой, замыкающий контакт',no,[line(0,-12,0,-21),circle(0,-26,5),line(0,-26,7,-32)]]
   ];
-  actuators.forEach(([id,name,contacts,actuator])=>add(id,name,'SQ','Кнопки и выключатели',[...contacts,...actuator]));
+  actuators.forEach(([id,name,contacts,actuator])=>add(id,name,({emergency:'SB',selector:'SA',keySwitch:'SA',pedal:'SA',float:'SL'})[id]??'SQ','Кнопки и выключатели',[...contacts,...actuator]));
   for(const poles of [2,3,4]){
     const rows=Array.from({length:poles},(_,i)=>i*14-(poles-1)*7);
     add('contactor'+poles,'Контактор силовой · '+poles+' пол.','KM','Промышленная автоматика',[
@@ -158,10 +187,13 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       line(-40,rows.at(-1)+21,-12,rows.at(-1)+21),line(12,rows.at(-1)+21,40,rows.at(-1)+21)
     ],pins(...rows.flatMap((y,i)=>[[-40,y,'L'+(i+1)],[40,y,'T'+(i+1)]]),[-40,rows.at(-1)+21,'A1'],[40,rows.at(-1)+21,'A2']));
   }
-  add('capPolar','Конденсатор полярный','C','Радиоэлектроника',[line(-40,0,-5,0),line(5,0,40,0),line(-5,-13,-5,13),line(7,-13,5,-7,5,7,7,13),line(-18,-14,-8,-14),line(-13,-19,-13,-9)],pins([-40,0,'+'],[40,0,'−']));
+  add('capPolar','Конденсатор электролитический поляризованный','C','Радиоэлектроника',[
+    line(-40,0,-4,0),line(4,0,40,0),line(-4,-12,-4,12),line(4,-12,4,12),
+    line(-18,-14,-8,-14),line(-13,-19,-13,-9)
+  ],pins([-40,0,'+'],[40,0,'−']));
   add('crystal','Кварцевый резонатор','ZQ','Радиоэлектроника',[line(-40,0,-12,0),line(12,0,40,0),line(-12,-12,-12,12),line(12,-12,12,12),rect(-6,-9,12,18)]);
-  add('ptc','Позистор','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'+t')]);
-  add('ntc','Термистор NTC','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'−t')]);
+  add('ptc','Позистор','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'+t°')]);
+  add('ntc','Термистор NTC','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'−t°')]);
   add('varistor','Варистор','RU','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'U')]);
   const logicFunctions=[
     ['and','И','&',false,[3,4,8]],
@@ -361,7 +393,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
   const group=(category,subcategory,prefix,rows)=>{
     for(const row of rows.trim().split('\n')){
       const [id,name,mark,left,right]=row.trim().split('|');
-      block(id,name,prefix,category,subcategory,mark,left,right);
+      block(id,name,id.startsWith('ct-')?'TA':id.startsWith('vt-')?'TV':prefix,category,subcategory,mark,left,right);
     }
   };
   const numbered=(prefix,count)=>Array.from({length:count},(_,i)=>prefix+(i+1)).join(' ');
@@ -560,7 +592,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
     motor-universal|Коллекторный двигатель универсального тока с раздельными выводами обмоток|M UNIV|A1 A2|F1 F2
     motor-pm-feedback|Синхронный серводвигатель с цифровым абсолютным энкодером|M SERVO|U V W PE|ENC-P ENC-M DATA+ DATA−
     step-unipolar|Шаговый двигатель с двумя обмотками со средними точками|M STEP 6|A1 A0 A2|B1 B0 B2
-    step-four-phase|Униполярный шаговый двигатель с общей точкой фаз|M STEP 5|COM A B|C D
+    step-four-phase|Двухфазный униполярный шаговый двигатель с общей средней точкой обмоток, 5 выводов|M STEP 5|COM A B|C D
     motor-reluctance|Трёхфазный синхронный реактивный двигатель|M SynRM|U V W|PE
     motor-srm|Трёхфазный вентильно-реактивный двигатель с независимыми фазами|M SRM|A+ B+ C+|A− B− C−
     linear-motor|Трёхфазный линейный двигатель с датчиком температуры|M LINEAR|U V W|T1 T2
@@ -639,7 +671,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
     meter-rogowski|Интегратор катушки Роговского|ROGOWSKI|L+ M COIL+ COIL−|OUT+ OUT−
   `);
   group(home,'Установочные изделия','S',`
-    home-cross|Перекрёстный переключатель освещения|CROSS|1 2|3 4
+    home-cross|Выключатель промежуточный на два направления|CROSS|1 2|3 4
     home-2gang-spdt|Двухклавишный проходной выключатель|2 SPDT|C1 C2|1A 1B 2A 2B
     home-2pole|Двухполюсный выключатель бытовой нагрузки|DPST|L N|Lout Nout
     home-shutter|Выключатель привода жалюзи с механической блокировкой|UP/DOWN|L|UP DOWN
@@ -656,7 +688,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
   for(const [code,counts,reference] of [['A',[3,4,5,8,12],m12Source],['B',[5]],['D',[4],m12Source],['X',[8]],['K',[5]],['L',[4,5]],['S',[4]],['T',[4]]]){
     for(const count of counts){
       const contacts=numbered('',count).replace(/\b5$/,['K','S'].includes(code)?'PE':'5');
-      const labels=code==='S'?'1 2 3 PE':code==='L'&&count===5?'1 2 3 4 FE':contacts;
+      const labels=code==='A'&&count===3?'1 4 3':code==='S'?'1 2 3 PE':code==='L'&&count===5?'1 2 3 4 FE':contacts;
       block('m12-'+code.toLowerCase()+'-'+count,'Соединитель M12, кодировка '+code+', '+count+' контактов','X',wiring,'Круглые соединители','M12 '+code,labels,'',reference);
     }
   }

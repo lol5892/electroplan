@@ -200,7 +200,7 @@ test('expanded library keeps the released numbering and draws each unique port',
     if(d.representation==='functional'){
       const record=componentRecord(d);
       assert.equal(record.normativeStatus,'unreviewed',d.id);
-      assert.equal(record.terminalStatus,'unreviewed',d.id);
+      assert.equal(record.terminalStatus,['ext-m12-a-3','ext-instrument-amp','ext-voltage-ref-shunt'].includes(d.id)?'manufacturer-confirmed':'unreviewed',d.id);
       assert.ok(record.limitations.includes('Функциональный блок'),d.id);
     }
   }
@@ -242,7 +242,19 @@ test('all library terminals have unique ids, labels and visible lead anchors',()
     if(record.replacedBy){
       const target=builtin.find(d=>d.id===record.replacedBy);
       assert.ok(target&&target.id!==d.id,d.id);
-      assert.equal(target.pins.length,d.pins.length,d.id);
+      if(d.id!=='watt')assert.equal(target.pins.length,d.pins.length,d.id);
     }
   }
+});
+
+test('legacy branch wattmeter stays two-pin and the drawing wattmeter has independent terminal pairs',()=>{
+  const old=builtin.find(d=>d.id==='watt');
+  const current=builtin.find(d=>d.id==='wattInput');
+  assert.equal(componentRecord(old).replacedBy,current.id);
+  assert.deepEqual(old.pins.map(({id,x,y})=>[id,x,y]),[['1',-40,0],['2',40,0]]);
+  assert.deepEqual(current.pins.map(({id,x,y,label})=>[id,x,y,label]),[
+    ['1',-56,-7,'I+'],['2',-56,7,'U+'],['3',56,-7,'I−'],['4',56,7,'U−']
+  ]);
+  assert.ok(current.shapes.some(s=>s.kind==='ellipse'&&s.w===19));
+  assert.equal(componentRecord(current).normativeStatus,'partial');
 });

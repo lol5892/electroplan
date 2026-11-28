@@ -6,12 +6,28 @@ const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Sta
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
 const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
 const officialGraphicsSources={
+  'ГОСТ 2.768-90':'https://protect.gost.ru/gost/details/93ee5148-f7c2-455c-b37d-6de6be1dbe76',
+  'ГОСТ 2.721-74':'https://protect.gost.ru/gost/details/c153a749-14f2-49e8-8544-acc32ab35406',
+  'ГОСТ 2.722-68':'https://protect.gost.ru/gost/details/fdf6499a-77eb-4015-be73-f08ae4499aae',
+  'ГОСТ 2.728-74':'https://protect.gost.ru/gost/details/ba115ccd-e5aa-4ba1-a672-b17170f1a7f2',
+  'ГОСТ 2.743-91':'https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f',
   'ГОСТ 2.729-68':'https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747',
   'ГОСТ 2.730-73':'https://protect.gost.ru/gost/details/8e7d0ff4-ab0d-44b5-8efd-b0fcdb13950b'
 };
 const switchingUrl='https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0';
 const switching=(reference)=>['ГОСТ 2.755-87',reference,contact[2]];
+const machine=['ГОСТ 2.722-68','Таблица 1, п. 13 и пп. 3, 6','https://files.stroyinf.ru/Data/182/18223.pdf'];
 const audited={
+  doorbell:['ГОСТ 2.741-68','Таблица 4, п. 1','https://files.stroyinf.ru/Data2/1/4294848/4294848019.pdf'],
+  battery:['ГОСТ 2.768-90','Таблица 1, п. 2','https://meganorm.ru/Data/25/2566.pdf'],
+  ground:['ГОСТ 2.721-74','Таблица 6б, п. 3','https://kovrov.informcad.ru/templates/doc/gost-2-721-74-data-vvedeniya-1975-07-01-1.pdf'],
+  nmos:['ГОСТ 2.730-73','Таблица 8, п. 3а','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  pmos:['ГОСТ 2.730-73','Таблица 8, п. 3б','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  motor1:machine,motor3:machine,motordc:machine,generator:machine,
+  wattInput:['ГОСТ 2.729-68','Таблица обозначений обмоток, п. 2, однофазный ваттметр','https://ohranatruda.ru/upload/iblock/d04/4294848013.pdf'],
+  capPolar:['ГОСТ 2.728-74','Таблица 4, п. 2а, таблица 6, п. 10','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  ptc:['ГОСТ 2.728-74','Таблица 1, п. 13а','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  ntc:['ГОСТ 2.728-74','Таблица 1, п. 13а','https://files.stroyinf.ru/Data/412/41280.pdf'],
   isolator:switching('Таблица 1, п. 3 и таблица 2, п. 11'),
   ...Object.fromEntries([2,3,4].map(n=>['contactor'+n,switching('Таблица 1, п. 1 и таблица 2, п. 9.1')])),
   'ext-transformer-midtap':['ГОСТ 2.723-68','Таблица 2, п. 18','https://helpeng.ru/public/normdoc/eskd/gost_2.723-68.pdf'],
@@ -52,15 +68,16 @@ const names={
   battery:['Батарея гальванических элементов','Батарея',['батарейка','источник постоянного напряжения']],
   resistor:['Постоянный резистор','Резистор',['резистор','сопротивление']],
   cap:['Конденсатор постоянной ёмкости','Конденсатор',['неполярный конденсатор']],
+  'ext-home-cross':['Выключатель промежуточный на два направления','Перекрёстный выключатель',['перекрёстный переключатель','перекрёстный выключатель','схема 7']],
   lamp:['Осветительная лампа накаливания','Лампа освещения',['лампочка','EL']],
   indicator:['Сигнальная лампа накаливания','Сигнальная лампа',['контрольная лампа','индикатор','HL']],
   rcd:['Выключатель дифференциального тока без встроенной защиты от сверхтоков','УЗО (ВДТ)',['УЗО','ВДТ','RCD','RCCB']],
   rcbo:['Автоматический выключатель дифференциального тока, L+N','АВДТ',['дифференциальный автомат','дифавтомат','RCBO']]
 };
 // Retired entries still resolve in projects and keep their numbering slots.
-const replacements={nand:'logic-nand-2',nor:'logic-nor-2',or:'logic-or-2',
+const replacements={'ext-comparator-open':'comp',watt:'wattInput',nand:'logic-nand-2',nor:'logic-nor-2',or:'logic-or-2',
   xor:'logic-xor-2',not:'logic-not-1',freq:'frequencyMeter',ohm:'ohmmeter'};
-export const replacementFor=id=>replacements[id]??null;
+export const replacementFor=id=>Object.hasOwn(replacements,id)?replacements[id]:null;
 export function componentRecord(def){
   const {id,name,category,prefix,pins}=def;
   const poles=/^breaker([1-4])$/.exec(id)?.[1];
@@ -69,11 +86,25 @@ export function componentRecord(def){
     [name,name,def.representation==='functional'?[def.shapes[1].text]:[]]);
   const source=poles?switching('Таблица 1, пп. 2 и 5, таблица 2, пп. 9.5 и 10'):['no','nc','change'].includes(id)?contact:id==='coil'?winding:
     ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:audited[id]??(
-      /^logic-/.test(id)||id==='and'?['ГОСТ 2.743-91','Таблица 2, п. 41 и таблица 8, п. 4','https://www.gostrf.com/normadata/1/4294849/4294849507.pdf']:
+      /^logic-/.test(id)||id==='and'?['ГОСТ 2.743-91','П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6','https://www.gostrf.com/normadata/1/4294849/4294849507.pdf']:
       id.startsWith('diode-array-')?semiconductor(id.includes('-anode-')?'8':'8а'):null);
   const functional=def.representation==='functional'||Boolean(def.catalogReference)||['rcd','rcbo','plc','vfd1','vfd3'].includes(id);
   const representation=functional?'functional':source?'gost-reference':def.category?'unconfirmed':'user';
   const electricalModel=modelFor(id)??null;
+  const terminalEvidence=id==='xlr'?{
+    reference:'Neutrik · XLR FAQ, нумерация трёх контактов',url:'https://www.neutrik.com/en/neutrik/faq/xlr'
+  }:id==='ext-m12-a-3'?{
+    reference:'Phoenix Contact · артикул 1409529, схема контактов',url:'https://www.phoenixcontact.com/us/products/1409529'
+  }:id==='ext-voltage-ref-shunt'?{
+    reference:'Texas Instruments TL431, назначение анода, катода и входа REF',
+    url:'https://www.ti.com/lit/ds/symlink/tl431.pdf'
+  }:id==='ext-instrument-amp'?{
+    reference:'Texas Instruments INA128, таблица 5-1, корпуса D и P',
+    url:'https://www.ti.com/lit/ds/symlink/ina128.pdf'
+  }:/^cabinet-isw-[1-4]$/.test(id)?{
+    reference:'Schneider Electric · Acti9 iSW, A9S66'+id.at(-1)+'40, схемы 1–4P',
+    url:'https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021'
+  }:null;
   const differentialStandard=id==='rcd'||id==='cabinet-rccb-4'?
     {edition:'ГОСТ IEC 61008-1-2020',officialUrl:'https://protect.gost.ru/gost/details/9406174a-660c-49d4-9136-2fc0d989bbee'}:
     /^rcbo$|^cabinet-rcbo-/.test(id)?
@@ -85,19 +116,21 @@ export function componentRecord(def){
     source:source?{edition:source[0],reference:source[1],url:source[2],officialUrl:source[0]==='ГОСТ 2.755-87'?switchingUrl:officialGraphicsSources[source[0]]??null}:def.catalogReference?
       {edition:'Документация производителя',...def.catalogReference}:null,
     normativeStatus:source?'partial':'unreviewed',
-    terminalStatus:'unreviewed',
+    terminalStatus:terminalEvidence?'manufacturer-confirmed':'unreviewed',terminalEvidence,
     electricalModel,
     terminologySource:differentialStandard,
     audit:{
+      terminalRoles:id==='ct'?'gost-confirmed':'unreviewed',
       technicalName:differentialStandard?'partial':'unreviewed',
       graphics:source?'partial':'unreviewed',
       geometry:'unreviewed',positionDesignation:'unreviewed',
-      terminals:'unreviewed',purpose:'unreviewed',
+      terminals:terminalEvidence?'manufacturer-confirmed':'unreviewed',purpose:'unreviewed',
       electricalModel:electricalModel?'unreviewed':'not-applicable',
       visual:'unreviewed'
     },
     reviewDate:source?'2026-11-28':null,
-    limitations:source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':functional?
+    limitations:id==='watt'?'Двухвыводное условное обозначение сохранено для старых схем. Для новых схем используйте ваттметр с раздельными цепями тока и напряжения.':
+      id==='wattInput'?'I обозначает токовую цепь, U — цепь напряжения. Знаки полярности условные. Маркировку клемм сверяйте по паспорту выбранного прибора.':source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':functional?
       'Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена.':
       'Нормативная сверка не завершена.'
   };

@@ -118,7 +118,7 @@ function settings(){
 function catalog(insert){
   const entries=libraryEntries(insert?active.value.symbols:[]);
   const numbers=new Map(entries.map((d,i)=>[d.id,'№'+String(i+1).padStart(3,'0')]));
-  const defs=entries.filter(d=>!replacementFor(d.id)||favorites.has(d.id)||recent.includes(d.id));
+  const defs=entries.filter(d=>!replacementFor(d.id));
   const byId=new Map(defs.map(d=>[d.id,d]));
   const records=new Map(defs.map(d=>[d.id,componentRecord(d)]));
   const category=d=>records.get(d.id).category;
@@ -138,7 +138,7 @@ function catalog(insert){
   function refresh(){
     const terms=normalize(by('input',modal).value).trim().split(/\s+/);
     by('.catalog',modal).classList.toggle('list-view',list);
-    const source=tab==='recent'?recent.map(id=>byId.get(id)).filter(Boolean):defs;
+    const source=tab==='recent'?recent.map(id=>byId.get(id)).filter(Boolean):tab==='favorites'?entries:defs;
     const matches=source.filter(d=>
       (tab!=='favorites'||favorites.has(d.id))&&
       (!group||category(d)===group)&&(!sub||subcategory(d)===sub)&&
