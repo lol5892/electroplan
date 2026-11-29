@@ -585,7 +585,7 @@
     ],
     "source": {
       "edition": "ГОСТ 2.756-76",
-      "reference": "Таблица 1, пп. 1–2, таблица 2, п. 2",
+      "reference": "Таблица 1, пп. 1–2, таблица 2, п. 1",
       "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7"
     },
@@ -901,9 +901,9 @@
     "synonyms": [],
     "replacedBy": null,
     "category": "Промышленная автоматика",
-    "prefix": "KA",
+    "prefix": "K",
     "subcategory": null,
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -918,26 +918,31 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.756-76",
+      "reference": "Таблица 1, пп. 1–2, таблица 2, п. 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": "coil",
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Корпус одной обмотки 12:6 с двумя осевыми выводами. Позиционный код K. Метки 1 и 2 условны.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "unreviewed",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Корпус одной обмотки 12:6 с двумя осевыми выводами. Позиционный код K. Метки 1 и 2 условны."
   },
   {
     "id": "timer",
@@ -1535,14 +1540,14 @@
   },
   {
     "id": "meter",
-    "technicalName": "Счётчик электроэнергии",
-    "shortName": "Счётчик электроэнергии",
+    "technicalName": "Счётчик активной электроэнергии",
+    "shortName": "Счётчик активной электроэнергии",
     "synonyms": [],
     "replacedBy": null,
     "category": "Бытовая электрика",
     "prefix": "PI",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -1557,26 +1562,31 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "П. 1в, примечание 2, пример т, размеры по ГОСТ 2.747-68, п. 10",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Два якоря условны. Для рабочего подключения используйте исполнение с явными цепями.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Два якоря условны. Для рабочего подключения используйте исполнение с явными цепями."
   },
   {
     "id": "resistor",
@@ -2063,47 +2073,52 @@
     "category": "Радиоэлектроника",
     "prefix": "DA",
     "subcategory": null,
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
-        "label": "1",
+        "label": "−IN",
         "x": -40,
         "y": -10
       },
       {
         "id": "2",
-        "label": "2",
+        "label": "+IN",
         "x": -40,
         "y": 10
       },
       {
         "id": "3",
-        "label": "3",
+        "label": "OUT",
         "x": 40,
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.759-82",
+      "reference": "Пп. 1.2–1.4, 1.8–1.9, таблица 4, п. 1.1",
+      "url": "https://meganorm.ru/Data/36/3606.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/92d70b32-430f-4a8a-9aeb-dca9134a5046"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Прямоугольное основное поле со знаком усиления и ∞. Кружок обозначает инвертирующий вход. Код DA относится к интегральному исполнению. Вспомогательные выводы и выводы питания определяет микросхема.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Прямоугольное основное поле со знаком усиления и ∞. Кружок обозначает инвертирующий вход. Код DA относится к интегральному исполнению. Вспомогательные выводы и выводы питания определяет микросхема."
   },
   {
     "id": "terminal",
@@ -2696,14 +2711,14 @@
   },
   {
     "id": "phaseAngleMeter",
-    "technicalName": "Фазометр",
-    "shortName": "Фазометр",
+    "technicalName": "Фазометр сдвига фаз",
+    "shortName": "Фазометр сдвига фаз",
     "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
     "prefix": "P",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -2720,29 +2735,29 @@
     ],
     "source": {
       "edition": "ГОСТ 2.729-68",
-      "reference": "Таблица обозначений приборов",
-      "url": "https://www.gostrf.com/normadata/1/4294848/4294848013.pdf",
+      "reference": "П. 1а, примечание 2, пример р",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
     },
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Круг показывающего прибора со знаком φ. Два якоря представляют общий знак. Для рабочего подключения сверяют измерительные цепи прибора.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Круг показывающего прибора со знаком φ. Два якоря представляют общий знак. Для рабочего подключения сверяют измерительные цепи прибора."
   },
   {
     "id": "milliammeter",
@@ -3025,10 +3040,17 @@
         "y": 14
       }
     ],
-    "source": null,
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Finder · 80.11, реле задержки включения",
+      "url": "https://cdn.findernet.com/app/uploads/IB8011_21_41EN.pdf"
+    },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Finder · 80.11, реле задержки включения",
+      "url": "https://cdn.findernet.com/app/uploads/IB8011_21_41EN.pdf"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": null,
@@ -3038,13 +3060,13 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "limitations": "Функциональный блок. Для Finder 80.11 отсчёт начинается при подаче питания на A1/A2. Контакты 15/16/18 — общий, размыкающий и замыкающий."
   },
   {
     "id": "timerOff",
@@ -3096,10 +3118,17 @@
         "y": 14
       }
     ],
-    "source": null,
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Finder · 80.41, реле задержки отключения",
+      "url": "https://cdn.findernet.com/app/uploads/IB8011_21_41EN.pdf"
+    },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Finder · 80.41, реле задержки отключения",
+      "url": "https://cdn.findernet.com/app/uploads/IB8011_21_41EN.pdf"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": null,
@@ -3109,13 +3138,13 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "limitations": "Функциональный блок. Для Finder 80.41 сигнал B1 управляет задержкой отключения при сохранённом питании A1/A2. Контакты 15/16/18 — общий, размыкающий и замыкающий."
   },
   {
     "id": "latch",
@@ -3512,7 +3541,11 @@
         "y": 14
       }
     ],
-    "source": null,
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Schneider Electric · Altivar 320, однофазное питание",
+      "url": "https://www.se.com/uk/en/faqs/FA301597/"
+    },
     "normativeStatus": "unreviewed",
     "terminalStatus": "unreviewed",
     "terminalEvidence": null,
@@ -3531,7 +3564,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "limitations": "Функциональный блок. L и N в карточке показывают назначение проводников. На однофазных Altivar 320 входные клеммы маркированы L1 и L2."
   },
   {
     "id": "vfd3",
@@ -3603,7 +3636,11 @@
         "y": 28
       }
     ],
-    "source": null,
+    "source": {
+      "edition": "Документация производителя",
+      "reference": "Schneider Electric · Altivar 320, монтажное руководство NVE41289",
+      "url": "https://www.se.com/nl/en/download/document/NVE41289/"
+    },
     "normativeStatus": "unreviewed",
     "terminalStatus": "unreviewed",
     "terminalEvidence": null,
@@ -3622,7 +3659,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "limitations": "Функциональный блок. Клеммы питания, двигателя и тормозного резистора зависят от исполнения. В Altivar 320 используются R/L1–T/L3, U/T1–W/T3, PA/+ и PB либо PBe."
   },
   {
     "id": "soft",
@@ -4381,14 +4418,12 @@
     "id": "rtd3",
     "technicalName": "Термосопротивление трёхпроводное",
     "shortName": "Термосопротивление трёхпроводное",
-    "synonyms": [
-      "RTD"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Промышленная автоматика",
-    "prefix": "B",
+    "prefix": "BK",
     "subcategory": null,
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -4409,26 +4444,31 @@
         "y": 7
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.728-74",
+      "reference": "Таблица 1, п. 13а, таблица 6, п. 1. Соединения по ГОСТ 6651-2009, рисунок 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294847/4294847788.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/ba115ccd-e5aa-4ba1-a672-b17170f1a7f2"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Чувствительный элемент с положительным температурным коэффициентом, корпус 10:4, код BK. B и B′ подведены к одному концу чувствительного элемента. Применимо к датчику с одним чувствительным элементом. Клеммы и цвета проводников определяют по паспорту.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Чувствительный элемент с положительным температурным коэффициентом, корпус 10:4, код BK. B и B′ подведены к одному концу чувствительного элемента. Применимо к датчику с одним чувствительным элементом. Клеммы и цвета проводников определяют по паспорту."
   },
   {
     "id": "thermocouple",
@@ -5422,14 +5462,12 @@
     "id": "phaseMeter",
     "technicalName": "Трёхфазный счётчик прямого включения",
     "shortName": "Трёхфазный счётчик прямого включения",
-    "synonyms": [
-      "kWh"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Электроснабжение",
     "prefix": "PI",
     "subcategory": null,
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -5480,26 +5518,31 @@
         "y": 21
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "П. 1в, примечание 2, пример т, размеры по ГОСТ 2.747-68, п. 10",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения."
   },
   {
     "id": "ct",
@@ -6487,7 +6530,7 @@
     "category": "Бытовая электрика",
     "prefix": "HA",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -6504,29 +6547,29 @@
     ],
     "source": {
       "edition": "ГОСТ 2.741-68",
-      "reference": "Таблица 4, п. 1",
+      "reference": "Таблица 4, п. 1, размеры по ГОСТ 2.747-68, п. 50",
       "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848019.pdf",
-      "officialUrl": null
+      "officialUrl": "https://protect.gost.ru/gost/details/6862e222-92c7-4859-b076-461e3f2e8d3e"
     },
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Купол R4 и два вывода. Позиционный код HA. Общее УГО без указания рода тока. Обозначения клемм и параметры питания зависят от звонка.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Купол R4 и два вывода. Позиционный код HA. Общее УГО без указания рода тока. Обозначения клемм и параметры питания зависят от звонка."
   },
   {
     "id": "doorChime",
@@ -8446,14 +8489,12 @@
     "id": "loopMeter",
     "technicalName": "Измеритель тока петли",
     "shortName": "Измеритель тока петли",
-    "synonyms": [
-      "mA"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
     "prefix": "PA",
     "subcategory": null,
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -8468,26 +8509,31 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "П. 1а, примечание 2, пример к",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Круг показывающего прибора со знаком mA. Знаки +LOOP и −LOOP указывают полярность функциональных выводов. Питание и шкала зависят от прибора.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Круг показывающего прибора со знаком mA. Знаки +LOOP и −LOOP указывают полярность функциональных выводов. Питание и шкала зависят от прибора."
   },
   {
     "id": "usb",
@@ -8694,14 +8740,12 @@
     "id": "xlr",
     "technicalName": "Трёхконтактная розетка XLR для симметричного аудиосигнала",
     "shortName": "Трёхконтактная розетка XLR для симметричного аудиосигнала",
-    "synonyms": [
-      "XLR"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
     "prefix": "XS",
     "subcategory": null,
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -8722,8 +8766,13 @@
         "y": 14
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.755-87",
+      "reference": "Таблица 5, п. 1.1, таблица 6, п. 4 (общая форма гнездовых контактов)",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
+    },
+    "normativeStatus": "verified",
     "terminalStatus": "manufacturer-confirmed",
     "terminalEvidence": {
       "reference": "Neutrik · XLR FAQ, нумерация трёх контактов",
@@ -8731,20 +8780,20 @@
     },
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Гнездовые контакты трёхполюсной XLR показаны раздельно дугами. Код XS. Корпусной контакт и геометрия разъёма в плане не показаны.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
       "terminals": "manufacturer-confirmed",
-      "purpose": "unreviewed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Гнездовые контакты трёхполюсной XLR показаны раздельно дугами. Код XS. Корпусной контакт и геометрия разъёма в плане не показаны."
   },
   {
     "id": "jack",
@@ -9596,7 +9645,7 @@
     "category": "Радиоэлектроника",
     "prefix": "ZQ",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-reference",
     "terminals": [
       {
         "id": "1",
@@ -9611,17 +9660,22 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.736-68",
+      "reference": "Таблица 1, п. 1а и справочное приложение, рисунок 1",
+      "url": "https://www.gostrf.com/normadata/1/4294848/4294848021.pdf",
+      "officialUrl": null
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Сопоставлены два осевых вывода к электродам и прямоугольник пьезоэлемента между ними. Пропорции по модульной сетке требуют сверки.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
-      "graphics": "unreviewed",
+      "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
       "terminals": "unreviewed",
@@ -9629,8 +9683,8 @@
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Сопоставлены два осевых вывода к электродам и прямоугольник пьезоэлемента между ними. Пропорции по модульной сетке требуют сверки. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "ptc",
@@ -10021,7 +10075,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10048,25 +10102,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-nand-3",
@@ -10077,7 +10131,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10110,25 +10164,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-nand-4",
@@ -10139,7 +10193,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10178,25 +10232,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-nand-8",
@@ -10207,7 +10261,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10270,25 +10324,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-or-2",
@@ -10577,7 +10631,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10604,25 +10658,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-nor-3",
@@ -10633,7 +10687,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10666,25 +10720,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-nor-4",
@@ -10695,7 +10749,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10734,25 +10788,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-nor-8",
@@ -10763,7 +10817,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10826,25 +10880,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-xor-2",
@@ -10911,7 +10965,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10938,25 +10992,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-not-1",
@@ -10967,7 +11021,7 @@
     "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": "Логические элементы",
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -10988,25 +11042,25 @@
       "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "graphicalFinding": "Сопоставлены функциональный знак и указатель инверсии при наличии.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлены функциональный знак и указатель инверсии при наличии. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6."
   },
   {
     "id": "logic-buffer-1",
@@ -11786,7 +11840,7 @@
     "category": "Электроснабжение",
     "prefix": "L",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -11807,25 +11861,25 @@
       "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сопоставлена графическая структура обозначения, без проверки размеров.",
+    "graphicalFinding": "Круговая дуга, два осевых вывода и отдельный внутренний отрезок. УГО применимо на схемах электроснабжения.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлена графическая структура обозначения, без проверки размеров. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Круговая дуга, два осевых вывода и отдельный внутренний отрезок. УГО применимо на схемах электроснабжения. Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту."
   },
   {
     "id": "transformer-air-fixed",
@@ -12121,7 +12175,7 @@
       "edition": "ГОСТ 2.756-76",
       "reference": "Таблица 1, п. 3",
       "url": "https://files.stroyinf.ru/Data/26/2696.pdf",
-      "officialUrl": null
+      "officialUrl": "https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7"
     },
     "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
@@ -12183,7 +12237,7 @@
       "edition": "ГОСТ 2.756-76",
       "reference": "Таблица 1, п. 5",
       "url": "https://files.stroyinf.ru/Data/26/2696.pdf",
-      "officialUrl": null
+      "officialUrl": "https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7"
     },
     "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
@@ -20100,14 +20154,12 @@
     "id": "ext-rtd4",
     "technicalName": "Термометр сопротивления, четырёхпроводное подключение",
     "shortName": "Термометр сопротивления, четырёхпроводное подключение",
-    "synonyms": [
-      "RTD 4"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Промышленная автоматика",
-    "prefix": "B",
+    "prefix": "BK",
     "subcategory": "Датчики и обратная связь",
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -20134,26 +20186,31 @@
         "y": 10
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.728-74",
+      "reference": "Таблица 1, п. 13а, таблица 6, п. 1. Соединения по ГОСТ 6651-2009, рисунок 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294847/4294847788.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/ba115ccd-e5aa-4ba1-a672-b17170f1a7f2"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Чувствительный элемент с положительным температурным коэффициентом, корпус 10:4, код BK. Токовый и измерительный выводы каждой стороны подведены к одному концу чувствительного элемента. Применимо к датчику с одним чувствительным элементом. Клеммы и цвета проводников определяют по паспорту.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Чувствительный элемент с положительным температурным коэффициентом, корпус 10:4, код BK. Токовый и измерительный выводы каждой стороны подведены к одному концу чувствительного элемента. Применимо к датчику с одним чувствительным элементом. Клеммы и цвета проводников определяют по паспорту."
   },
   {
     "id": "ext-load-cell6",
@@ -30315,14 +30372,12 @@
     "id": "ext-meter-energy-1",
     "technicalName": "Однофазный счётчик электроэнергии прямого включения",
     "shortName": "Однофазный счётчик электроэнергии прямого включения",
-    "synonyms": [
-      "kWh 1~"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
-    "prefix": "P",
+    "prefix": "PI",
     "subcategory": "Измерительные приборы",
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -30349,39 +30404,42 @@
         "y": 10
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "П. 1в, примечание 2, пример т, размеры по ГОСТ 2.747-68, п. 10",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения."
   },
   {
     "id": "ext-meter-energy-3",
     "technicalName": "Трёхфазный счётчик электроэнергии прямого включения",
     "shortName": "Трёхфазный счётчик электроэнергии прямого включения",
-    "synonyms": [
-      "kWh 3~"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
-    "prefix": "P",
+    "prefix": "PI",
     "subcategory": "Измерительные приборы",
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -30432,39 +30490,42 @@
         "y": 22
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "П. 1в, примечание 2, пример т, размеры по ГОСТ 2.747-68, п. 10",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения."
   },
   {
     "id": "ext-meter-energy-ct",
     "technicalName": "Трёхфазный счётчик электроэнергии трансформаторного включения",
     "shortName": "Трёхфазный счётчик электроэнергии трансформаторного включения",
-    "synonyms": [
-      "kWh CT"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
-    "prefix": "P",
+    "prefix": "PI",
     "subcategory": "Измерительные приборы",
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -30527,26 +30588,31 @@
         "y": 34
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.729-68",
+      "reference": "П. 1в, примечание 2, пример т, размеры по ГОСТ 2.747-68, п. 10",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/492dde91-9a09-45d5-b0a3-47579d548747"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Прямоугольник интегрирующего прибора 10:14 с полосой 4:14, знак Wh или kWh и код PI. Якоря указывают функциональные цепи. Расположение клемм и схема подключения зависят от исполнения."
   },
   {
     "id": "ext-meter-loop-display",
@@ -35495,14 +35561,12 @@
     "id": "ext-term-double",
     "technicalName": "Двухъярусная проходная клемма с независимыми ярусами",
     "shortName": "Двухъярусная проходная клемма с независимыми ярусами",
-    "synonyms": [
-      "2 LVL"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
-    "prefix": "X",
+    "prefix": "XT",
     "subcategory": "Клеммы и разъёмы",
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -35529,39 +35593,42 @@
         "y": 10
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.755-87",
+      "reference": "Таблица 5, п. 1.2",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Независимые токопроводящие перемычки с двумя разборными контактами на каждом ярусе. Применимо к изолированным ярусам без внешнего мостика.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Независимые токопроводящие перемычки с двумя разборными контактами на каждом ярусе. Применимо к изолированным ярусам без внешнего мостика."
   },
   {
     "id": "ext-term-triple",
     "technicalName": "Трёхъярусная проходная клемма с независимыми ярусами",
     "shortName": "Трёхъярусная проходная клемма с независимыми ярусами",
-    "synonyms": [
-      "3 LVL"
-    ],
+    "synonyms": [],
     "replacedBy": null,
     "category": "Соединения и измерения",
-    "prefix": "X",
+    "prefix": "XT",
     "subcategory": "Клеммы и разъёмы",
-    "representation": "functional",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -35600,26 +35667,31 @@
         "y": 16
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.755-87",
+      "reference": "Таблица 5, п. 1.2",
+      "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
+    },
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Независимые токопроводящие перемычки с двумя разборными контактами на каждом ярусе. Применимо к изолированным ярусам без внешнего мостика.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Независимые токопроводящие перемычки с двумя разборными контактами на каждом ярусе. Применимо к изолированным ярусам без внешнего мостика."
   },
   {
     "id": "ext-term-test",

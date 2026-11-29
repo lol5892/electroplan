@@ -1,4 +1,4 @@
-const cacheName='electroplan-2';
+const cacheName='electroplan-3';
 const assets=['./','./index.html','./style.css','./app.mjs','./dc.mjs','./automation.mjs','./registry.mjs','./simulation-report.mjs','./examples.mjs','./dc-worker.mjs','./editor.mjs','./model.mjs','./render.mjs','./symbols.mjs','./catalog.mjs','./storage.mjs','./io.mjs','./pdf.mjs','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const integrity={};
 const legacyCache='electroplan-1c171255dfd6';

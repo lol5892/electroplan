@@ -35,7 +35,7 @@ test('magnetic component additions keep legacy numbering and connect every termi
   assert.equal(lastLegacy,195);
   assert.equal(added.length,12);
   assert.equal(new Set(added.map(d=>JSON.stringify(d.shapes))).size,12);
-  const confirmed=new Set(['inductor-tapped','inductor-powder-core','choke-ferromagnetic','transformer-air-fixed','transformer-air-variable','transformer-powder-core']);
+  const confirmed=new Set(['inductor-tapped','inductor-powder-core','choke-ferromagnetic','reactor-power','transformer-air-fixed','transformer-air-variable','transformer-powder-core']);
   for(const d of added){
     assert.equal(componentRecord(d).normativeStatus,confirmed.has(d.id)?'verified':'partial');
     for(const pin of d.pins)assert.ok(d.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)),d.id);
@@ -50,15 +50,19 @@ test('logic and diode families use different functions or terminal topologies',(
     assert.equal(def.pins.length,1+Number(def.id.split('-').at(-1)));
     assert.equal(new Set(def.pins.map(p=>p.label)).size,def.pins.length);
     for(const p of def.pins)assert.ok(def.shapes.some(shape=>shape.points?.some(q=>q.x===p.x&&q.y===p.y)));
-    const confirmed=!/^logic-(?:nand|nor|xnor|not)-/.test(def.id);
-    assert.equal(componentRecord(def).normativeStatus,confirmed?'verified':'partial',def.id);
+    assert.equal(componentRecord(def).normativeStatus,'verified',def.id);
     if(def.id.startsWith('logic-')){
       const inputs=def.pins.slice(0,-1);
       for(let i=1;i<inputs.length;i++)assert.ok(inputs[i].y-inputs[i-1].y>=12,def.id);
+      const markers=def.shapes.filter(s=>s.kind==='ellipse');
+      assert.equal(markers.length,/^logic-(?:nand|nor|xnor|not)-/.test(def.id)?1:0,def.id);
+      for(const marker of markers){
+        const body=def.shapes.find(s=>s.kind==='rect');
+        assert.equal(marker.w,3,def.id);
+        assert.equal(marker.x-marker.w,body.x+body.w,def.id);
+      }
     }
   }
-  assert.equal(builtin.find(d=>d.id==='logic-nand-4').shapes.filter(s=>s.kind==='ellipse').length,1);
-  assert.equal(builtin.find(d=>d.id==='logic-and-4').shapes.filter(s=>s.kind==='ellipse').length,0);
   for(const def of entries.filter(d=>d.id.startsWith('diode-array-'))){
     const enclosure=def.shapes.find(s=>s.kind==='rect');
     assert.ok(enclosure,def.id);
@@ -294,6 +298,16 @@ test('verified generic symbols retain the normative proportions and original con
   for(const id of ['lamp','indicator'])assert.equal(get(id).shapes.find(s=>s.kind==='ellipse').w,14);
   assert.deepEqual(get('capPolar').pins.map(p=>p.label),['+','−']);
   assert.equal(componentRecord(get('coil')).normativeStatus,'verified');
+  assert.deepEqual(get('relay').shapes,get('coil').shapes);
+  assert.equal(componentRecord(get('relay')).prefix,'K');
+  for(const id of ['meter','phaseMeter','ext-meter-energy-1','ext-meter-energy-3','ext-meter-energy-ct']){
+    const meter=get(id);
+    const body=meter.shapes.find(s=>s.kind==='rect');
+    assert.ok(body,id);
+    assert.equal(body.w/body.h,10/14,id);
+    assert.equal(componentRecord(meter).prefix,'PI',id);
+    assert.equal(componentRecord(meter).normativeStatus,'verified',id);
+  }
   for(const id of ['no','nc','change'])assert.equal(componentRecord(get(id)).normativeStatus,'partial');
   for(const [id,prefix] of [['current','PA'],['voltage','PV'],['milliammeter','PA'],['millivoltmeter','PV'],
     ['ohmmeter','PR'],['megohmmeter','PR'],['frequencyMeter','PF'],['terminal','XT'],['shunt','RS']]){

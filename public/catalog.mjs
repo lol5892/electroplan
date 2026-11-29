@@ -232,8 +232,10 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   delete triac.representation;
   const bell=catalog.find(d=>d.id==='doorbell');
   bell.name='Звонок электрический';
-  // Use the separate circle-and-coil variant to avoid shorting the two visible leads.
-  bell.shapes=[circle(0,-12,12),rect(-13,0,26,13),line(-56,0,-13,0),line(13,0,56,0)];
+  // ГОСТ 2.741-68, таблица 4, п. 1; ГОСТ 2.747-68, п. 50, R4.
+  const bellRadius=16;
+  bell.shapes=[{kind:'arc',x:0,y:-12,w:bellRadius,h:bellRadius},
+    line(-56,0,-bellRadius,0,-bellRadius,-12),line(56,0,bellRadius,0,bellRadius,-12)];
   delete bell.representation;
   const thermocouple=catalog.find(d=>d.id==='thermocouple');
   thermocouple.prefix='BK';
@@ -383,7 +385,7 @@ export function logicGateShapes({line,rect,circle,text},contacts,operation,inver
   const extent=Math.max(...contacts.map(({y})=>Math.abs(y)));
   const halfHeight=Math.max(3,Math.ceil(extent/module)+2)*module;
   const halfWidth=Math.max(3,operation.length)*module;
-  const markerRadius=4;
+  const markerRadius=module/2;
   return [
     rect(-halfWidth,-halfHeight,2*halfWidth,2*halfHeight),
     {...text(0,-halfHeight+3*module,operation),anchor:'middle'},
