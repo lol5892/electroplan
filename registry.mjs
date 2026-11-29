@@ -4,7 +4,7 @@ const contact=['ГОСТ 2.755-87','П. 1.3, таблица 10, п. 1','https://
 const winding=['ГОСТ 2.756-76','Таблица 1, пп. 1–2, таблица 2, п. 2','https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf'];
 const passive=(item)=>['ГОСТ 2.728-74','Таблица 6, п. '+item,'https://files.stroyinf.ru/Data2/1/4294847/4294847788.pdf'];
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
-const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
+const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row+', справочное приложение 2, п. 1 (базовый знак)','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
 const officialGraphicsSources={
   'ГОСТ 2.727-68':'https://protect.gost.ru/gost/details/60ad0e53-944d-4bd4-bcc2-af8d934abc49',
   'ГОСТ 2.768-90':'https://protect.gost.ru/gost/details/93ee5148-f7c2-455c-b37d-6de6be1dbe76',
@@ -18,8 +18,25 @@ const officialGraphicsSources={
 };
 const switchingUrl='https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0';
 const switching=(reference)=>['ГОСТ 2.755-87',reference,contact[2]];
+const measuring=(reference)=>['ГОСТ 2.729-68',reference,'https://files.stroyinf.ru/Data2/1/4294848/4294848013.pdf'];
+const magnetic=(item,form)=>['ГОСТ 2.723-68','Таблица 2, п. '+item+', форма '+form,'https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf'];
+const reviewedMeters={current:'а',voltage:'б',milliammeter:'к',millivoltmeter:'л',ohmmeter:'м',megohmmeter:'н',frequencyMeter:'о'};
 const machine=['ГОСТ 2.722-68','Таблица 1, п. 13 и пп. 3, 6','https://files.stroyinf.ru/Data/182/18223.pdf'];
 const graphicalReferences={
+  start:switching('П. 1.1, таблица 10, п. 1.1, привод по ГОСТ 2.721-74, таблица 6, п. 13е'),
+  stop:switching('П. 1.1, таблица 10, п. 1.2, привод по ГОСТ 2.721-74, таблица 6, п. 13е'),
+  thermocouple:['ГОСТ 2.768-90','Таблица 2, п. 1, справочное приложение, п. 2','https://files.stroyinf.ru/Data2/1/4294833/4294833301.pdf'],
+  shunt:['ГОСТ 2.728-74','Таблица 1, п. 3, таблица 6, п. 1 (корпус)','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  rectifier:['ГОСТ 2.730-73','Таблица 12, п. 1а','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  rectifier3:['ГОСТ 2.730-73','Таблица 12, п. 2','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  optocoupler:['ГОСТ 2.730-73','Таблица 10, п. 5б и примечание 2','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
+  switch:switching('Таблица 1, п. 2, таблица 2, п. 10, таблица 3, п. 1.1'),
+  ...Object.fromEntries(['ladn13','ladn22','ladn40','ladn04','ladn31','zbe203','zbe204','zbe205'].map(id=>
+    ['cabinet-'+id,switching('Пп. 1.1–1.4, таблица 10, пп. 1.1–1.2')])),
+  ...Object.fromEntries([1,2,3].map(n=>['cabinet-main-contact-'+n,switching('Таблица 1, п. 1, таблица 2, п. 9.1')])),
+  ...Object.fromEntries(Object.entries(reviewedMeters).map(([id,example])=>[id,measuring('П. 1а, примечание 2, пример '+example)])),
+  terminal:switching('Таблица 5, п. 1.2'),
+  ct:magnetic('30','I'),vt:magnetic('36','II'),autot:magnetic('25','II'),
   scr:['ГОСТ 2.730-73','Таблица 6, п. 5, катодное управление','https://meganorm.ru/Data2/1/4294848/4294848038.pdf'],
   triac:['ГОСТ 2.730-73','Таблица 6, п. 8','https://meganorm.ru/Data2/1/4294848/4294848038.pdf'],
   doorbell:['ГОСТ 2.741-68','Таблица 4, п. 1','https://files.stroyinf.ru/Data2/1/4294848/4294848019.pdf'],
@@ -28,10 +45,12 @@ const graphicalReferences={
   nmos:['ГОСТ 2.730-73','Таблица 8, пп. 3б и 4 (для сравнения исполнения)','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
   pmos:['ГОСТ 2.730-73','Таблица 8, п. 3а (для сравнения исполнения)','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
   motor1:machine,motor3:machine,motordc:machine,generator:machine,
-  wattInput:['ГОСТ 2.729-68','Таблица обозначений обмоток, п. 2, однофазный ваттметр','https://ohranatruda.ru/upload/iblock/d04/4294848013.pdf'],
+  wattInput:measuring('Примечания к пп. 1–28, пп. 2 и 4, пример однофазного ваттметра'),
   capPolar:['ГОСТ 2.728-74','Таблица 4, п. 2а, таблица 6, п. 10','https://files.stroyinf.ru/Data/412/41280.pdf'],
-  ptc:['ГОСТ 2.728-74','Таблица 1, п. 13а','https://files.stroyinf.ru/Data/412/41280.pdf'],
-  ntc:['ГОСТ 2.728-74','Таблица 1, п. 13а','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  variable:['ГОСТ 2.728-74','Таблица 1, п. 4, таблица 6, п. 1 (корпус)','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  ptc:['ГОСТ 2.728-74','Таблица 1, п. 13а, таблица 6, п. 1 (корпус)','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  ntc:['ГОСТ 2.728-74','Таблица 1, п. 13б, таблица 6, п. 1 (корпус)','https://files.stroyinf.ru/Data/412/41280.pdf'],
+  varistor:['ГОСТ 2.728-74','Таблица 1, п. 14, таблица 6, п. 1 (корпус)','https://files.stroyinf.ru/Data/412/41280.pdf'],
   isolator:switching('Таблица 1, п. 3 и таблица 2, п. 11'),
   ...Object.fromEntries([2,3,4].map(n=>['contactor'+n,switching('Таблица 1, п. 1 и таблица 2, п. 9.1')])),
   'ext-transformer-midtap':['ГОСТ 2.723-68','Таблица 2, п. 18','https://helpeng.ru/public/normdoc/eskd/gost_2.723-68.pdf'],
@@ -73,6 +92,9 @@ const names={
   vfd3:['Преобразователь частоты с трёхфазным входом','ПЧ, трёхфазный вход',['трёхфазный преобразователь','частотник','VFD']],
   battery:['Батарея гальванических элементов','Батарея',['батарейка','источник постоянного напряжения']],
   resistor:['Постоянный резистор','Резистор',['резистор','сопротивление']],
+  variable:['Потенциометр с одним подвижным контактом','Потенциометр',['переменный резистор','RP']],
+  ptc:['Терморезистор с положительным температурным коэффициентом сопротивления','Позистор (PTC)',['PTC','позистор','терморезистор']],
+  ntc:['Терморезистор с отрицательным температурным коэффициентом сопротивления','Терморезистор (NTC)',['NTC','термистор','терморезистор']],
   cap:['Конденсатор постоянной ёмкости','Конденсатор',['неполярный конденсатор']],
   'ext-home-cross':['Выключатель промежуточный на два направления','Перекрёстный выключатель',['перекрёстный переключатель','перекрёстный выключатель','схема 7']],
   lamp:['Осветительная лампа накаливания','Лампа освещения',['лампочка','EL']],
@@ -87,6 +109,28 @@ export const replacementFor=id=>Object.hasOwn(replacements,id)?replacements[id]:
 // These are generic, unmodified symbols at their default aspect ratio.
 // A source can be applicable even if no property has been reviewed.
 const graphicalFindings=new Map([
+  ...Object.keys(reviewedMeters).map(id=>[id,'Круг показывающего прибора, два осевых вывода и обозначение измеряемой величины или единицы.']),
+  ['terminal','Разборное контактное соединение показано незакрашенной окружностью на линии. Буквенный код XT.'],
+  ['ct','Шина первичной цепи проходит через контур магнитопровода. Цепь вторичной обмотки раздельная. Буквенный код TA.'],
+  ['vt','Раздельные первичная и вторичная обмотки вокруг магнитопровода. Буквенный код TV.'],
+  ['autot','Одна обмотка с промежуточным отводом и ферромагнитным магнитопроводом. Буквенный код T.'],
+  ['thermocouple','Сверены два проводника, измерительный спай и обозначение положительной ветви. Модульный размерный профиль остаётся открытым.'],
+  ['start','Штриховая механическая связь соединяет привод кнопки с замыкающим контактом.'],
+  ['stop','Штриховая механическая связь соединяет привод кнопки с размыкающим контактом.'],
+  ['shunt','Силовые выводы лежат на оси шунта. Измерительные выводы продолжают короткие стороны прямоугольника 10:4.'],
+  ['rectifier','Четыре диода, сеть на серединах плеч, положительная шина общих катодов и отрицательная шина общих анодов.'],
+  ['rectifier3','Шесть диодов и три фазных вывода на серединах плеч. Шины выпрямленного напряжения имеют общие катоды и общие аноды.'],
+  ['optocoupler','Светодиод и фототранзистор в общем контуре, две стрелки оптической связи и четыре внешних вывода.'],
+  ['switch','Маркер функции выключателя нанесён на неподвижную контакт-деталь.'],
+  ...['ladn13','ladn22','ladn40','ladn04','ladn31','zbe203','zbe204','zbe205'].map(id=>
+    ['cabinet-'+id,'Показаны отдельные контакты в исходном положении и общая механическая связь. Размерный профиль контактных деталей остаётся открытым.']),
+  ...[1,2,3].map(n=>['cabinet-main-contact-'+n,'Показаны главные замыкающие контакты. Размерный профиль контактных деталей остаётся открытым.']),
+  ['battery','Сверены чередование электродов двух последовательных элементов и полярность крайних электродов. Размерный профиль остаётся открытым.'],
+  ['ground','Сверены окружность и три штриха защитного заземления. PE обозначает функцию проводника.'],
+  ['variable','Два осевых вывода резистивной дорожки и отдельный подвижный контакт со стрелкой. Корпус 10:4, код RP.'],
+  ['ptc','Два осевых вывода, знак t°+, корпус 10:4 и буквенный код RK.'],
+  ['ntc','Два осевых вывода, знак t°−, корпус 10:4 и буквенный код RK.'],
+  ['varistor','Два осевых вывода, знак U, корпус 10:4 и буквенный код RU.'],
   ['breaker1','Сверены признаки выключателя и автоматического срабатывания.'],
   ['breaker2','Сверены признаки выключателя и автоматического срабатывания.'],
   ['breaker3','Сверены признаки выключателя и автоматического срабатывания.'],
@@ -98,19 +142,22 @@ const graphicalFindings=new Map([
   ['no','Сверено открытое исходное положение контактов.'],
   ['nc','Сверено закрытое исходное положение контактов.'],
   ['change','Сверена коммутация общего вывода в исходном положении.'],
-  ['wattInput','Сопоставлены две раздельные обмотки тока и напряжения.'],
+  ['wattInput','Сверены окружность прибора и две перпендикулярные цепи тока и напряжения без электрического соединения в месте пересечения.'],
   ['motordc','Сверен знак постоянного тока по ГОСТ 2.721-74, таблица 6г, п. 1. Тип возбуждения и конфигурация клемм остаются открытыми.'],
   ['and','Сверены знак И, расположение входов слева и выхода справа.'],
-  ['led','Сверены направление диода, выводы анода и катода и стрелки излучения.'],
+  ['led','Сверены базовый знак диода с углом 60°, анод и катод и две стрелки излучения.'],
   ['npn','Сверены разнесённые точки подключения к базе и направление стрелки.'],
   ['pnp','Сверены разнесённые точки подключения к базе и направление стрелки.'],
   ['scr','Сверены анод, катод и управляющий отвод у катода.'],
   ['triac','Сверены двунаправленный знак и расположение управляющего отвода.'],
+  ['transformer-air-fixed','Две независимые обмотки без магнитопровода и без регулировки связи.'],
+  ['transformer-air-variable','Две независимые обмотки без магнитопровода, со стрелкой регулировки связи.'],
+  ['transformer-powder-core','Две независимые обмотки и отделённая от них штриховая линия магнитодиэлектрического магнитопровода.'],
   ['transformer-screened','Сопоставлены экран и ферромагнитный магнитопровод.'],
   ['ext-transformer-three-windings','Сверено взаимное расположение трёх обмоток в форме II.'],
-  ...['diode','zener','tunnelDiode','varactorDiode','schottkyDiode'].map(id=>[id,'Сопоставлен отличительный признак катодной части по рисунку.']),
+  ...['diode','zener','tunnelDiode','varactorDiode','schottkyDiode'].map(id=>[id,'Сверены анод, катод, базовый знак диода с углом 60° и отличительный признак катодной части.']),
   ...['inductor-tapped','inductor-powder-core','inductor-tunable-core','inductor-tunable-copper','choke-ferromagnetic',
-      'reactor-power','transformer-air-fixed','transformer-air-variable','transformer-powder-core','relay-coil-dual','relay-coil-opposed']
+      'reactor-power','relay-coil-dual','relay-coil-opposed']
       .map(id=>[id,'Сопоставлена графическая структура обозначения, без проверки размеров.']),
   ...[['and',3,4,8],['or',2,3,4,8],['nand',2,3,4,8],['nor',2,3,4,8],['xor',2],['xnor',2],['not',1],['buffer',1],['majority',3]]
       .flatMap(([kind,...counts])=>counts.map(n=>['logic-'+kind+'-'+n,'Сопоставлены функциональный знак и указатель инверсии при наличии.']))
@@ -121,7 +168,13 @@ const verifiedMagnetics=new Map([
   ['inductor-powder-core','Обмотка с магнитодиэлектрическим магнитопроводом, показанным штрихами.'],
   ['choke-ferromagnetic','Обмотка с ферромагнитным магнитопроводом, показанным сплошной линией.']
 ]);
-const verifiedGeneric=new Set(['fuse','lamp','indicator','resistor','cap','capPolar','coil',...verifiedMagnetics.keys()]);
+const verifiedResistors=['variable','ptc','ntc','varistor'];
+const genericLogic=['and','logic-and-3','logic-and-4','logic-and-8','logic-or-2','logic-or-3',
+  'logic-or-4','logic-or-8','logic-buffer-1','logic-majority-3','logic-xor-2'];
+const recentVerified=new Set([...Object.keys(reviewedMeters),'terminal','wattInput','shunt','ct','vt','autot','transformer-air-fixed','transformer-air-variable','transformer-powder-core','rectifier','rectifier3','optocoupler',...genericLogic,
+  'diode','zener','tunnelDiode','varactorDiode','schottkyDiode','led',
+  ...['anode','cathode'].flatMap(side=>[2,3].map(n=>'diode-array-'+side+'-'+n))]);
+const verifiedGeneric=new Set(['fuse','lamp','indicator','resistor','cap','capPolar','coil',...verifiedMagnetics.keys(),...verifiedResistors,...recentVerified]);
 const contactLimitations={
   no:'Замыкающий контакт в исходном состоянии разомкнут. Пара 13/14 подтверждена на TeSys D. Размерный профиль приложения ещё не подтверждён.',
   nc:'Размыкающий контакт в исходном состоянии замкнут. Пара 21/22 подтверждена на TeSys D. Размерный профиль приложения ещё не подтверждён.',
@@ -134,21 +187,22 @@ export function componentRecord(def){
     ['Автоматический выключатель, '+poles+(poles==='1'?' полюс':' полюса'),'Автоматический выключатель',['автомат','выключатель',name]]:
     [name,name,def.representation==='functional'?[def.shapes[1].text]:[]]);
   const source=poles?switching('Таблица 1, пп. 2 и 5, таблица 2, пп. 9.5 и 10, таблица 3, п. 2'):['no','nc','change'].includes(id)?contact:id==='coil'?winding:
-    id==='resistor'?passive(1):id==='cap'?passive(9):instruments.has(id)?instrument:graphicalReferences[id]??(
+    id==='resistor'?passive(1):id==='cap'?passive(9):graphicalReferences[id]??(instruments.has(id)?instrument:
       /^logic-/.test(id)||id==='and'?['ГОСТ 2.743-91','Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19','https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf']:
       id.startsWith('diode-array-')?semiconductor(id.includes('-anode-')?'8':'8а'):null);
   const graphicsFinding=verifiedMagnetics.get(id)??graphicalFindings.get(id)??null;
   const netLabel=/^net(?:PE|N|L[123])$/.test(id);
-  const functional=['sensor','vfd','plc','ic','opamp','relay','timer'].includes(id)||def.representation==='functional'||Boolean(def.catalogReference)||['rcd','rcbo','plc','vfd1','vfd3'].includes(id);
+  const functional=['sensor','vfd','plc','ic','opamp','relay','timer'].includes(id)||def.representation==='functional'||Boolean(def.catalogReference&&!graphicsFinding)||['rcd','rcbo','plc','vfd1','vfd3'].includes(id);
   const verified=verifiedGeneric.has(id);
   const representation=netLabel?'net-label':verified?'gost-confirmed':functional?'functional':graphicsFinding?'gost-reference':def.category?'unconfirmed':'user';
   const electricalModel=modelFor(id)??null;
-  const terminalEvidence=id==='cabinet-zbe203'||id==='cabinet-zbe204'?{
+  const terminalEvidence=['pnpSensor','npnSensor','cabinet-phase-order','cabinet-phase-window','cabinet-overvoltage','cabinet-undervoltage'].includes(id)?def.catalogReference:
+    id==='cabinet-zbe203'||id==='cabinet-zbe204'?{
     reference:'Schneider Electric · Terminals description ISO n°1',
     url:id==='cabinet-zbe203'?'https://iportal.se.com/Contents/docs/SQD-ZBE203.PDF':'https://media.distrelec.com/Web/Downloads/_t/ds/ZBE204_eng_tds.pdf'
   }:/^cabinet-ladn(?:13|22|40|04|31)$/.test(id)?{
     reference:'Schneider Electric · TeSys, схема маркировки вспомогательных контактов',
-    url:id==='cabinet-ladn22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=NHA98378'
+    url:id==='cabinet-ladn22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=044493501A64'
   }:['coil','no','nc'].includes(id)?{
     reference:'Schneider Electric TeSys D · A1/A2, 13/14, 21/22',url:'https://www.se.com/uk/en/faqs/FA110040/'
   }:id==='change'?{
@@ -193,10 +247,13 @@ export function componentRecord(def){
       electricalModel:electricalModel?'unreviewed':'not-applicable',
       visual:verified||Object.hasOwn(contactLimitations,id)?'compared':'unreviewed'
     },
-    reviewDate:verifiedMagnetics.has(id)||id==='coil'?'2026-11-29':verified?'2026-11-28':graphicsFinding?'2026-11-29':null,
-    limitations:id==='coil'?'Общее УГО катушки контактора по ГОСТ 2.756-76, таблица 1, пп. 1–2, таблица 2, п. 2. Код KM по ГОСТ 2.710-81, таблица 1. Назначение A1/A2 подтверждено для TeSys D. Полярность сверяют по исполнению.':verifiedMagnetics.has(id)?graphicsFinding+' Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту.':id==='cabinet-zbe205'?'По паспорту подтверждены клеммы 11/12 размыкающего контакта. Метки NO1/NO2 указывают назначение, заводские номера этой пары не подтверждены.':netLabel?'Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам.':id==='fuse'?'Общее УГО по ГОСТ 2.727-68, таблица 3, п. 2. Пропорции 10:4 по ГОСТ 2.747-68, позиция 12. Маркировка конкретного держателя зависит от изделия.':verified?'Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия.':
+    reviewDate:verifiedMagnetics.has(id)||verifiedResistors.includes(id)||recentVerified.has(id)||id==='coil'?'2026-11-29':verified?'2026-11-28':graphicsFinding?'2026-11-29':null,
+    limitations:genericLogic.includes(id)?'Общее УГО в исходной ориентации и положительной логике. Выводы относятся к логической функции. Питание и номера ножек определяет выбранная микросхема. При изменении направления сигналов применяют ГОСТ 2.743-91, п. 2.1.6.':
+      ['pnpSensor','npnSensor'].includes(id)?'Функциональный блок трёхпроводного датчика. Указаны три используемых контакта. Контакт 2 разъёма в этой схеме не задействован.':
+      id==='wattInput'?'Токовые и напряженческие входы обозначены I и U. Метки ± задают соответствие выводов на схеме. Маркировку прибора определяет паспорт.':
+      verifiedResistors.includes(id)?graphicsFinding+' Метки в карточке относятся к выводам УГО. Номера контактов изделия определяет его документация.':id==='coil'?'Общее УГО катушки контактора по ГОСТ 2.756-76, таблица 1, пп. 1–2, таблица 2, п. 2. Код KM по ГОСТ 2.710-81, таблица 1. Назначение A1/A2 подтверждено для TeSys D. Полярность сверяют по исполнению.':verifiedMagnetics.has(id)?graphicsFinding+' Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту.':id==='cabinet-zbe205'?'По паспорту подтверждены клеммы 11/12 размыкающего контакта. Метки NO1/NO2 указывают назначение, заводские номера этой пары не подтверждены.':netLabel?'Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам.':id==='fuse'?'Общее УГО по ГОСТ 2.727-68, таблица 3, п. 2. Пропорции 10:4 по ГОСТ 2.747-68, позиция 12. Маркировка конкретного держателя зависит от изделия.':verified?'Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия.':
       contactLimitations[id]??(id==='watt'?'Двухвыводное условное обозначение сохранено для старых схем. Для новых схем используйте ваттметр с раздельными цепями тока и напряжения.':
-      id==='wattInput'?'I обозначает токовую цепь, U — цепь напряжения. Знаки полярности условные. Маркировку клемм сверяйте по паспорту выбранного прибора.':graphicsFinding?graphicsFinding+' Размеры и распиновку изделия проверяют отдельно.':functional?
+      graphicsFinding?graphicsFinding+' Размеры и распиновку изделия проверяют отдельно.':functional?
       'Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена.':
       'Нормативная сверка не завершена.')
   };

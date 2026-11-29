@@ -19,7 +19,9 @@ test('cabinet blocks preserve released catalog order and expose distinct termina
   for(const def of additions){
     const record=componentRecord(def);
     assert.ok(record.source?.url.startsWith('https://'));
-    assert.equal(record.normativeStatus,'unreviewed');
+    const reviewedContact=/^cabinet-(ladn(?:13|22|40|04|31)|zbe20[345]|main-contact-[123])$/.test(def.id);
+    assert.equal(record.normativeStatus,reviewedContact?'partial':'unreviewed',def.id);
+    if(reviewedContact)assert.equal(record.source.edition,'ГОСТ 2.755-87',def.id);
     for(const pin of def.pins)assert.ok(def.shapes.some(shape=>shape.points?.some(p=>p.x===pin.x&&p.y===pin.y)),def.id);
   }
   const get=id=>additions.find(d=>d.id==='cabinet-'+id);
@@ -33,7 +35,7 @@ test('magnetic component additions keep legacy numbering and connect every termi
   assert.equal(lastLegacy,195);
   assert.equal(added.length,12);
   assert.equal(new Set(added.map(d=>JSON.stringify(d.shapes))).size,12);
-  const confirmed=new Set(['inductor-tapped','inductor-powder-core','choke-ferromagnetic']);
+  const confirmed=new Set(['inductor-tapped','inductor-powder-core','choke-ferromagnetic','transformer-air-fixed','transformer-air-variable','transformer-powder-core']);
   for(const d of added){
     assert.equal(componentRecord(d).normativeStatus,confirmed.has(d.id)?'verified':'partial');
     for(const pin of d.pins)assert.ok(d.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)),d.id);
@@ -48,7 +50,12 @@ test('logic and diode families use different functions or terminal topologies',(
     assert.equal(def.pins.length,1+Number(def.id.split('-').at(-1)));
     assert.equal(new Set(def.pins.map(p=>p.label)).size,def.pins.length);
     for(const p of def.pins)assert.ok(def.shapes.some(shape=>shape.points?.some(q=>q.x===p.x&&q.y===p.y)));
-    assert.equal(componentRecord(def).normativeStatus,'partial');
+    const confirmed=!/^logic-(?:nand|nor|xnor|not)-/.test(def.id);
+    assert.equal(componentRecord(def).normativeStatus,confirmed?'verified':'partial',def.id);
+    if(def.id.startsWith('logic-')){
+      const inputs=def.pins.slice(0,-1);
+      for(let i=1;i<inputs.length;i++)assert.ok(inputs[i].y-inputs[i-1].y>=12,def.id);
+    }
   }
   assert.equal(builtin.find(d=>d.id==='logic-nand-4').shapes.filter(s=>s.kind==='ellipse').length,1);
   assert.equal(builtin.find(d=>d.id==='logic-and-4').shapes.filter(s=>s.kind==='ellipse').length,0);
@@ -85,7 +92,7 @@ test('new diode symbols have distinct graphics and connect at the polar terminal
     assert.deepEqual(def.pins.map(p=>p.label),['А','К']);
     for(const pin of def.pins)assert.ok(def.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)));
     const record=componentRecord(def);
-    assert.equal(record.normativeStatus,'partial');
+    assert.equal(record.normativeStatus,'verified');
     assert.equal(record.electricalModel,null);
   }
 });
@@ -263,7 +270,7 @@ test('legacy branch wattmeter stays two-pin and the drawing wattmeter has indepe
     ['1',-56,-7,'I+'],['2',-56,7,'U+'],['3',56,-7,'I−'],['4',56,7,'U−']
   ]);
   assert.ok(current.shapes.some(s=>s.kind==='ellipse'&&s.w===19));
-  assert.equal(componentRecord(current).normativeStatus,'partial');
+  assert.equal(componentRecord(current).normativeStatus,'verified');
 });
 
 test('verified generic symbols retain the normative proportions and original connection anchors',()=>{
@@ -288,6 +295,13 @@ test('verified generic symbols retain the normative proportions and original con
   assert.deepEqual(get('capPolar').pins.map(p=>p.label),['+','−']);
   assert.equal(componentRecord(get('coil')).normativeStatus,'verified');
   for(const id of ['no','nc','change'])assert.equal(componentRecord(get(id)).normativeStatus,'partial');
+  for(const [id,prefix] of [['current','PA'],['voltage','PV'],['milliammeter','PA'],['millivoltmeter','PV'],
+    ['ohmmeter','PR'],['megohmmeter','PR'],['frequencyMeter','PF'],['terminal','XT'],['shunt','RS']]){
+    const record=componentRecord(get(id));
+    assert.equal(record.normativeStatus,'verified',id);
+    assert.equal(record.prefix,prefix,id);
+    assert.ok(record.source.officialUrl,id);
+  }
 });
 
 test('all catalog definitions keep their pins inside the computed preview and rotated export',async()=>{

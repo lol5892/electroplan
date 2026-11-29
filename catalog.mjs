@@ -26,8 +26,8 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       ['plcIn','Модуль дискретных входов ПЛК','A','DI','I0 I1 I2 I3 COM','BUS'],
       ['plcOut','Модуль дискретных выходов ПЛК','A','DO','BUS L+ M','Q0 Q1 Q2 Q3'],
       ['plcAnalog','Модуль аналогового ввода ПЛК','A','AI','AI+ AI− SH','BUS'],
-      ['pnpSensor','Датчик приближения PNP','B','PNP','BN BU','BK'],
-      ['npnSensor','Датчик приближения NPN','B','NPN','BN BU','BK'],
+      ['pnpSensor','Индуктивный датчик приближения, трёхпроводный, PNP НО','B','PNP NO','1/BN 3/BU','4/BK'],
+      ['npnSensor','Индуктивный датчик приближения, трёхпроводный, NPN НО','B','NPN NO','1/BN 3/BU','4/BK'],
       ['encoder','Инкрементальный энкодер','B','ENC','V+ GND','A B Z'],
       ['pressure','Датчик давления 4–20 мА','B','P','+LOOP','−LOOP'],
       ['loadCell','Тензодатчик мостовой','B','LC','EX+ EX−','SIG+ SIG−'],
@@ -107,7 +107,7 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       ['freq','Частотомер','PF','Hz','IN GND',''],
       ['ohm','Омметр','PR','Ω','+','−'],
       ['insulation','Мегаомметр с охранным выводом','PR','MΩ','LINE EARTH','GUARD'],
-      ['wattInput','Ваттметр с раздельными цепями тока и напряжения','PW','W','I+ U+','I− U−'],
+      ['wattInput','Однофазный ваттметр с раздельными цепями тока и напряжения','PW','W','I+ U+','I− U−'],
       ['shunt','Шунт с измерительными выводами','RS','SH','I+ S+','I− S−'],
       ['loopMeter','Измеритель тока петли','PA','mA','+LOOP','−LOOP'],
       ['usb','Разъём USB 2.0','XS','USB','VBUS D− D+ GND','SH'],
@@ -122,20 +122,112 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     block(id,name,prefix,group,label,left.split(' ').filter(Boolean),right.split(' ').filter(Boolean));
     catalog.at(-1).representation='functional';
   }
+  // ГОСТ 2.723-68, table 2. The extended leads preserve the existing connection anchors.
+  const currentTransformer=catalog.find(d=>d.id==='ct');
+  const secondaryJoin=Math.sqrt(18**2-7**2);
+  currentTransformer.shapes=[
+    circle(0,0,18),line(-56,-7,-28,-7,-28,-24,0,-24,0,24,-28,24,-28,7,-56,7),
+    circle(0,-24,1.5),circle(0,24,1.5),line(secondaryJoin,-7,56,-7),line(secondaryJoin,7,56,7)
+  ];
+  delete currentTransformer.representation;
+  const voltageTransformer=catalog.find(d=>d.id==='vt');
+  voltageTransformer.name='Измерительный трансформатор напряжения';
+  voltageTransformer.shapes=[
+    ...[-18,-6,6,18].flatMap(x=>[[-13,1],[13,-1]].map(([y,side])=>
+      line(...Array.from({length:17},(_,i)=>{
+        const angle=i*Math.PI/16;
+        return [x-6*Math.cos(angle),y+side*6*Math.sin(angle)];
+      }).flat())
+    )),
+    line(-24,0,24,0),
+    line(-56,-7,-34,-7,-34,-23,-24,-23,-24,-13),line(-56,7,-42,7,-42,-30,24,-30,24,-13),
+    line(56,-7,42,-7,42,30,-24,30,-24,13),line(56,7,34,7,34,23,24,23,24,13)
+  ];
+  delete voltageTransformer.representation;
+  const autotransformer=catalog.find(d=>d.id==='autot');
+  autotransformer.name='Однофазный автотрансформатор с ферромагнитным магнитопроводом и отводом';
+  autotransformer.shapes=[
+    ...[-15,-5,5,15].map(y=>line(...Array.from({length:17},(_,i)=>{
+      const angle=i*Math.PI/16;
+      return [-8+5*Math.sin(angle),y-5*Math.cos(angle)];
+    }).flat())),
+    line(-18,-20,-18,20),
+    line(-56,-7,-35,-7,-35,-25,-8,-25,-8,-20),line(-56,7,-35,7,-35,25,-8,25,-8,20),
+    line(-8,0,56,0)
+  ];
+  delete autotransformer.representation;
+  for(const [id,model] of [['pnpSensor','E2E-X5MF1-M1'],['npnSensor','E2E-X5ME1-M1']]){
+    catalog.find(d=>d.id===id).catalogReference={
+      reference:'Omron · '+model+', схема подключения E2E, №10',
+      url:'https://assets.omron.com/m/24413d8c320a900c/original/E2E-Standard-Proximity-Sensor-Datasheet.pdf'
+    };
+  }
+  // ГОСТ 2.730-73, таблица 12: развёрнутые мосты с общими катодной и анодной шинами.
+  for(const id of ['rectifier','rectifier3']){
+    const bridge=catalog.find(d=>d.id===id);
+    const phases=bridge.pins.slice(0,-2),[positive,negative]=bridge.pins.slice(-2);
+    const halfSide=5,triangleHeight=halfSide*Math.sqrt(3);
+    const top=-34,bottom=34;
+    const legs=phases.map((pin,i)=>({pin,x:i*20-(phases.length-1)*10-3}));
+    const diode=(x,center,topY,bottomY)=>{
+      const cathode=center-triangleHeight/2,anode=center+triangleHeight/2;
+      return [line(x,topY,x,cathode),line(x-halfSide,cathode,x+halfSide,cathode),
+        line(x-halfSide,anode,x,cathode,x+halfSide,anode,x-halfSide,anode),line(x,anode,x,bottomY)];
+    };
+    const left=legs[0].x;
+    bridge.name=phases.length===2?'Однофазный выпрямительный диодный мост':'Трёхфазный выпрямительный диодный мост';
+    bridge.shapes=[
+      line(left,top,34,top,34,positive.y,positive.x,positive.y),
+      line(left,bottom,34,bottom,34,negative.y,negative.x,negative.y),
+      ...legs.flatMap(({pin,x},i)=>[
+        ...diode(x,-22,top,pin.y),...diode(x,22,pin.y,bottom),
+        line(pin.x,pin.y,x,pin.y),circle(x,pin.y,1),
+        ...(i?[circle(x,top,1),circle(x,bottom,1)]:[])
+      ])
+    ];
+    delete bridge.representation;
+  }
+  // ГОСТ 2.730-73, таблица 10, п. 5б: излучатель и фототранзистор без вывода базы.
+  const optocoupler=catalog.find(d=>d.id==='optocoupler');
+  const [anode,cathode,collector,emitter]=optocoupler.pins;
+  const halfTriangle=5*Math.sqrt(3)/2;
+  const housingEnd=(x,start)=>Array.from({length:13},(_,i)=>{
+    const angle=start+i*Math.PI/12;
+    return [x+21*Math.cos(angle),21*Math.sin(angle)];
+  }).flat();
+  optocoupler.name='Оптрон с фототранзистором без вывода базы';
+  optocoupler.shapes=[
+    line(...housingEnd(22,-Math.PI/2),...housingEnd(-22,Math.PI/2),22,-21),
+    line(anode.x,anode.y,-49,anode.y,-49,-14,-22,-14,-22,-halfTriangle),
+    line(-27,-halfTriangle,-22,halfTriangle,-17,-halfTriangle,-27,-halfTriangle),
+    line(-27,halfTriangle,-17,halfTriangle),
+    line(-22,halfTriangle,-22,14,-49,14,-49,cathode.y,cathode.x,cathode.y),
+    ...[-4,4].flatMap(y=>[line(-12,y,4,y),line(0,y-2,4,y,0,y+2)]),
+    line(12,-12,12,12),
+    line(12,-5,24,-12,49,-12,49,collector.y,collector.x,collector.y),
+    line(12,5,24,12,49,12,49,emitter.y,emitter.x,emitter.y),
+    line(17,11,22,5+10*7/12,17,6)
+  ];
+  delete optocoupler.representation;
   // Keep the original A/G/K and MT1/G/MT2 anchors.
   const scr=catalog.find(d=>d.id==='scr');
   scr.name='Триодный тиристор с управлением по катоду, запираемый в обратном направлении';
+  const scrCathode=8,scrHalfSide=10,scrAnode=scrCathode-scrHalfSide*Math.sqrt(3);
   scr.shapes=[
-    line(-56,-7,-26,-7,-26,0,-10,0),line(-10,-10,8,0,-10,10,-10,-10),
-    line(8,-10,8,10),line(8,0,56,0),line(-56,7,-32,7,-32,20,-2,20,8,10)
+    line(-56,-7,-26,-7,-26,0,scrAnode,0),
+    line(scrAnode,-scrHalfSide,scrCathode,0,scrAnode,scrHalfSide,scrAnode,-scrHalfSide),
+    line(scrCathode,-scrHalfSide,scrCathode,scrHalfSide),line(scrCathode,0,56,0),
+    line(-56,7,-32,7,-32,20,scrAnode,20,scrCathode,scrHalfSide)
   ];
   delete scr.representation;
   const triac=catalog.find(d=>d.id==='triac');
+  const triacHalfWidth=8,triacHalfSide=2*triacHalfWidth/Math.sqrt(3);
   triac.shapes=[
-    line(-56,-7,-22,-7,-22,10,-10,10),
-    line(-10,-10,-10,10),line(10,-10,10,10),line(10,0,56,0),
-    line(-10,-17,10,-10,-10,-3,-10,-17),line(10,3,-10,10,10,17,10,3),
-    line(-56,7,-32,7,-32,24,-19,24,-10,10)
+    line(-56,-7,-22,-7,-22,10,-triacHalfWidth,10),
+    line(-triacHalfWidth,-10,-triacHalfWidth,10),line(triacHalfWidth,-10,triacHalfWidth,10),line(triacHalfWidth,0,56,0),
+    line(-triacHalfWidth,-10-triacHalfSide,triacHalfWidth,-10,-triacHalfWidth,-10+triacHalfSide,-triacHalfWidth,-10-triacHalfSide),
+    line(triacHalfWidth,10-triacHalfSide,-triacHalfWidth,10,triacHalfWidth,10+triacHalfSide,triacHalfWidth,10-triacHalfSide),
+    line(-56,7,-40,7,-40,24,-triacHalfWidth-14*Math.sqrt(3),24,-triacHalfWidth,10)
   ];
   delete triac.representation;
   const bell=catalog.find(d=>d.id==='doorbell');
@@ -143,6 +235,13 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   // Use the separate circle-and-coil variant to avoid shorting the two visible leads.
   bell.shapes=[circle(0,-12,12),rect(-13,0,26,13),line(-56,0,-13,0),line(13,0,56,0)];
   delete bell.representation;
+  const thermocouple=catalog.find(d=>d.id==='thermocouple');
+  thermocouple.prefix='BK';
+  thermocouple.shapes=[
+    line(-56,0,-12,0,-12,10,0,22),line(56,0,12,0,12,10,0,22),
+    circle(0,22,1),line(-24,7,-16,7),line(-20,3,-20,11)
+  ];
+  delete thermocouple.representation;
   const wattmeter=catalog.find(d=>d.id==='wattInput');
   // ГОСТ 2.729-68: distinct orthogonal winding axes, with no junction at their intersection.
   wattmeter.shapes=[
@@ -154,16 +253,28 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   ];
   delete wattmeter.representation;
   wattmeter.catalogPreview=[-62,-34,124,68];
+  const shunt=catalog.find(d=>d.id==='shunt');
+  shunt.name='Шунт измерительный';
+  // Measurement leads continue the short sides of the resistor body.
+  shunt.shapes=[
+    rect(-20,-15,40,16),
+    line(-56,-7,-20,-7),line(20,-7,56,-7),
+    line(-20,1,-20,7,-56,7),line(20,1,20,7,56,7)
+  ];
+  delete shunt.representation;
   // Preserve the original B, C and E electrical anchors.
   for(const [id,outgoing] of [['npn',true],['pnp',false]]){
     const d=catalog.find(entry=>entry.id===id);
     const [{x:bx,y:by},{x:cx,y:cy},{x:ex,y:ey}]=d.pins;
-    const arrow=outgoing?line(1,10,10,6+7*19/22,6,3):line(4,3,-5,6+7*4/22,1,10);
+    const slope=Math.sqrt(3),base=-9,branchEnd=3;
+    const emitterHeight=x=>6+(x-base)/slope;
+    const tipX=outgoing?2:-6,tipY=emitterHeight(tipX),direction=outgoing?1:-1;
+    const arrowX=tipX-direction*3*slope,arrowY=tipY-direction*3;
     d.shapes=[
-      line(bx,by,-9,0),line(-9,-12,-9,12),
-      line(-9,-6,13,-13,24,-13,24,cy,cx,cy),
-      line(-9,6,13,13,24,13,24,ey,ex,ey),
-      arrow
+      line(bx,by,base,0),line(base,-12,base,12),
+      line(base,-6,branchEnd,-emitterHeight(branchEnd),24,-emitterHeight(branchEnd),24,cy,cx,cy),
+      line(base,6,branchEnd,emitterHeight(branchEnd),24,emitterHeight(branchEnd),24,ey,ex,ey),
+      line(arrowX-1.5,arrowY+1.5*slope,tipX,tipY,arrowX+1.5,arrowY-1.5*slope)
     ];
     delete d.representation;
   }
@@ -208,16 +319,19 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     line(-16,-11,-8,-11),line(-12,-15,-12,-7)
   ],pins([-40,0,'+'],[40,0,'−']));
   add('crystal','Кварцевый резонатор','ZQ','Радиоэлектроника',[line(-40,0,-12,0),line(12,0,40,0),line(-12,-12,-12,12),line(12,-12,12,12),rect(-6,-9,12,18)]);
-  add('ptc','Позистор','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'+t°')]);
-  add('ntc','Термистор NTC','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'−t°')]);
-  add('varistor','Варистор','RU','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'U')]);
+  const dependentResistor=[line(-40,0,-20,0),rect(-20,-8,40,16),line(20,0,40,0),line(-16,12,-8,12,16,-12)];
+  add('ptc','Терморезистор с положительным температурным коэффициентом сопротивления','RK','Радиоэлектроника',
+    [...dependentResistor,text(15,-11,'t°+')]);
+  add('ntc','Терморезистор с отрицательным температурным коэффициентом сопротивления','RK','Радиоэлектроника',
+    [...dependentResistor,text(15,-11,'t°−')]);
+  add('varistor','Варистор','RU','Радиоэлектроника',[...dependentResistor,text(15,-11,'U')]);
   const logicFunctions=[
     ['and','И','&',false,[3,4,8]],
     ['nand','И-НЕ','&',true,[2,3,4,8]],
     ['or','ИЛИ','≥1',false,[2,3,4,8]],
     ['nor','ИЛИ-НЕ','≥1',true,[2,3,4,8]],
-    ['xor','Исключающее ИЛИ','=1',false,[2]],
-    ['xnor','Исключающее ИЛИ-НЕ','=1',true,[2]],
+    ['xor','Исключающее ИЛИ','EXOR',false,[2]],
+    ['xnor','Исключающее ИЛИ-НЕ','EXOR',true,[2]],
     ['not','НЕ','1',true,[1]],
     ['buffer','Повторитель','1',false,[1]],
     ['majority','«не менее двух из трёх»','≥2',false,[3]]
@@ -225,15 +339,10 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   for(const [family,label,operation,inverted,inputCounts] of logicFunctions){
     for(const count of inputCounts){
       const rows=Array.from({length:count},(_,i)=>(i-(count-1)/2)*12);
-      const halfHeight=Math.max(16,rows.at(-1)+9);
       const name=family==='buffer'?'Логический повторитель':`Логический элемент ${label}, входов: ${count}`;
-      const def=symbol('logic-'+family+'-'+count,name,'DD','Цифровая электроника',[
-        rect(-20,-halfHeight,40,halfHeight*2),
-        {...text(0,-halfHeight+14,operation),anchor:'middle'},
-        ...rows.map(y=>line(-40,y,-20,y)),
-        ...(inverted?[circle(24,0,4)]:[]),
-        line(inverted?28:20,0,40,0)
-      ],pins(...rows.map((y,i)=>[-40,y,'X'+(i+1)]),[40,0,'Y']));
+      const contacts=pins(...rows.map((y,i)=>[-40,y,'X'+(i+1)]),[40,0,'Y']);
+      const def=symbol('logic-'+family+'-'+count,name,'DD','Цифровая электроника',
+        logicGateShapes({line,rect,circle,text},contacts,operation,inverted),contacts);
       def.subcategory='Логические элементы';
       catalog.push(def);
     }
@@ -245,15 +354,16 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       const busX=leftCommon?-26:26;
       const commonLeadX=leftCommon?-44:44;
       const separateLeadX=-commonLeadX;
+      const cathode=6,halfSide=7,anode=cathode-halfSide*Math.sqrt(3);
       const def=symbol(`diode-array-${common}-${count}`,`Диодная сборка с общим ${leftCommon?'анодом':'катодом'}, диодов: ${count}`,'VD','Силовая электроника',[
         rect(-34,rows[0]-11,68,rows.at(-1)-rows[0]+22),
         line(commonLeadX,0,busX,0),line(busX,rows[0],busX,rows.at(-1)),
         ...(count===2?[circle(busX,0,1.8)]:[]),
         ...rows.flatMap(y=>[
-          line(leftCommon?busX:separateLeadX,y,-9,y),
-          line(-9,y-7,6,y,-9,y+7,-9,y-7),
-          line(6,y-7,6,y+7),
-          line(6,y,leftCommon?separateLeadX:busX,y),
+          line(leftCommon?busX:separateLeadX,y,anode,y),
+          line(anode,y-halfSide,cathode,y,anode,y+halfSide,anode,y-halfSide),
+          line(cathode,y-halfSide,cathode,y+halfSide),
+          line(cathode,y,leftCommon?separateLeadX:busX,y),
           circle(busX,y,1.8)
         ])
       ],pins([commonLeadX,0,leftCommon?'А':'К'],...rows.map((y,i)=>[separateLeadX,y,(leftCommon?'К':'А')+(i+1)])));
@@ -262,6 +372,25 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     }
   }
   return catalog;
+}
+
+export function logicGateShapes({line,rect,circle,text},contacts,operation,inverted=false){
+  // ГОСТ 2.743-91, пп. 2.1.1–2.1.8 and table 19. Existing adjacent input leads
+  // are at least 2M apart. Keep their sheet anchors and place the contour on the grid.
+  const module=6;
+  const inputs=contacts.slice(0,-1);
+  const output=contacts.at(-1);
+  const extent=Math.max(...contacts.map(({y})=>Math.abs(y)));
+  const halfHeight=Math.max(3,Math.ceil(extent/module)+2)*module;
+  const halfWidth=Math.max(3,operation.length)*module;
+  const markerRadius=4;
+  return [
+    rect(-halfWidth,-halfHeight,2*halfWidth,2*halfHeight),
+    {...text(0,-halfHeight+3*module,operation),anchor:'middle'},
+    ...inputs.map(({x,y})=>line(x,y,-halfWidth,y)),
+    ...(inverted?[circle(halfWidth+markerRadius,output.y,markerRadius)]:[]),
+    line(halfWidth+(inverted?2*markerRadius:0),output.y,output.x,output.y)
+  ];
 }
 
 export function magneticSymbols({line,rect,pins,symbol}){
@@ -298,7 +427,7 @@ export function magneticSymbols({line,rect,pins,symbol}){
     ],pins([-44,0,'1'],[44,0,'2'])),
     transformer('transformer-air-fixed','Трансформатор без магнитопровода с постоянной связью'),
     transformer('transformer-air-variable','Трансформатор без магнитопровода с переменной связью',adjustment),
-    transformer('transformer-powder-core','Трансформатор с магнитодиэлектрическим магнитопроводом',core(4,true)),
+    transformer('transformer-powder-core','Трансформатор с магнитодиэлектрическим магнитопроводом',core(0,true)),
     transformer('transformer-screened','Однофазный трансформатор с ферромагнитным магнитопроводом и межобмоточным экраном',[
       line(-28,-3,28,-3),line(-28,0,38,0)
     ],[[38,0,'Экран']]),
@@ -312,7 +441,7 @@ export function magneticSymbols({line,rect,pins,symbol}){
   ];
 }
 
-export function cabinetSymbols({line,rect,text,pins,symbol}){
+export function cabinetSymbols({line,rect,circle,text,pins,symbol}){
   const switchgear='Коммутационные аппараты', protection='Защитные аппараты', automation='Промышленная автоматика';
   const records=[];
   const switches='https://download.se.com/files?p_Doc_Ref=ACTI9_3_01_2021';
@@ -336,6 +465,30 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
     def.subcategory=subcategory;
     def.catalogReference={reference,url};
     records.push(def);
+    return def;
+  };
+  const drawCabinetContacts=(def,types,mainContacts=false)=>{
+    const count=types.length;
+    const bladeStart=-7,bladeEnd=3;
+    const rise=(bladeEnd-bladeStart)/Math.sqrt(3);
+    const blades=def.pins.slice(0,count).map(({y})=>y);
+    def.shapes=blades.flatMap((y,i)=>{
+      const left=def.pins[i],right=def.pins[i+count];
+      const moving=line(left.x,y,bladeStart,y,bladeEnd,y-rise);
+      const fixed=types[i]==='C'
+        ?[line(bladeEnd,y-rise-2,bladeEnd,y,right.x,y)]
+        :mainContacts
+          ?[circle(bladeEnd+4,y,2),line(bladeEnd+6,y,right.x,y)]
+          :[line(bladeEnd+3,y-2,bladeEnd+3,y+2),line(bladeEnd+3,y,right.x,y)];
+      return [moving,...fixed,
+        {...text(left.x+3,y-2,left.label),size:8},
+        {...text(right.x-3,y-2,right.label),anchor:'end',size:8}
+      ];
+    });
+    // Indicate simultaneous actuation without electrically joining the poles.
+    for(const y of blades.slice(0,-1)){
+      def.shapes.push(line(bladeStart,y,bladeStart,y+3),line(bladeStart,y+5,bladeStart,y+7),line(bladeStart,y+9,bladeStart,y+11));
+    }
   };
   const poles=(count,out=false)=>Array.from({length:count},(_,i)=>(out?2:1)+i*2).join(' ');
   for(const count of [1,2,3,4]){
@@ -356,8 +509,9 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
   for(const [model,types] of [['LADN13','OCCC'],['LADN22','OOCC'],['LADN40','OOOO'],['LADN04','CCCC'],['LADN31','OOOC'],['ZBE203','OO'],['ZBE204','CC'],['ZBE205','OC']]){
     const isButton=model.startsWith('ZBE');
     const label=[...types].filter(t=>t==='O').length+' НО / '+[...types].filter(t=>t==='C').length+' НЗ';
-    add(model.toLowerCase(),(isButton?'Контактный блок кнопочного поста, ':'Блок вспомогательных контактов контактора, ')+label,
-      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,model==='ZBE205'?'NO1 11':ladnPairs[model]?.join(' ')??contactLabels([...types],false),model==='ZBE205'?'NO2 12':ladnPairs[model]?.map(n=>n+1).join(' ')??contactLabels([...types],true),model,isButton?contacts:model==='LADN22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=NHA98378');
+    const def=add(model.toLowerCase(),(isButton?'Контактный блок кнопочного поста, ':'Блок вспомогательных контактов контактора, ')+label,
+      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,model==='ZBE205'?'NO1 11':ladnPairs[model]?.join(' ')??contactLabels([...types],false),model==='ZBE205'?'NO2 12':ladnPairs[model]?.map(n=>n+1).join(' ')??contactLabels([...types],true),model,isButton?contacts:model==='LADN22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=044493501A64');
+    drawCabinetContacts(def,types);
   }
   for(const [id,name,mark,left,right] of [
     ['of','Контакт положения автоматического выключателя','OF','C','NC NO'],
@@ -366,13 +520,14 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
     ['mx','Независимый расцепитель','MX','U1','U2'],
     ['mn','Расцепитель минимального напряжения','MN','U1','U2']
   ])add(id,name,id==='mx'||id==='mn'?'Y':'QF',protection,'Аксессуары выключателей',mark,left,right,'Acti 9 · электрические аксессуары',accessories);
-  const monitoring='https://download.se.com/files?p_Doc_Ref=NRNT_NRNT7_E173076_Control';
-  for(const [id,name,mark,left,right] of [
-    ['phase-order','Реле контроля чередования и обрыва фаз','SEQ','L1 L2 L3','C NC NO'],
-    ['phase-window','Трёхфазное реле контроля напряжения','3~ U','L1 L2 L3','C1 NC1 NO1 C2 NC2 NO2'],
-    ['overvoltage','Реле максимального напряжения','U>','U1 U2','C NC NO'],
-    ['undervoltage','Реле минимального напряжения','U<','U1 U2','C NC NO']
-  ])add(id,name,'KV',automation,'Реле контроля',mark,left,right,'Harmony · семейства реле контроля',monitoring);
+  const phaseRelays='https://download.se.com/files?p_Doc_Ref=PKR6406600';
+  const voltageRelays='https://download.se.com/files?p_Doc_Ref=S1A19591';
+  for(const [id,name,mark,left,right,model,url] of [
+    ['phase-order','Реле контроля чередования и обрыва фаз','SEQ','L1 L2 L3','11 12 14','RM17TG00',phaseRelays],
+    ['phase-window','Трёхфазное реле контроля напряжения с двумя перекидными контактами','3~ U','L1 L2 L3','11 12 14 21 22 24','RM35TF30',phaseRelays],
+    ['overvoltage','Реле контроля напряжения, режим максимального напряжения','U>','A1 A2','11 12 14','RM17UAS14/15/16',voltageRelays],
+    ['undervoltage','Реле контроля напряжения, режим минимального напряжения','U<','A1 A2','11 12 14','RM17UAS14/15/16',voltageRelays]
+  ])add(id,name,'KV',automation,'Реле контроля',mark,left,right,'Schneider Electric · '+model+', схема подключения',url);
   const surge='https://www.dehn-international.com/en-INT/store/f/295255/dehnguard-modular-7f1140c5';
   for(const [id,topology,left,right] of [
     ['tt-single','1+1','L N','PE'],
@@ -387,7 +542,8 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
   add('selector-two','Кнопочный пост с двухпозиционным переключателем и отдельными контактами','SA',switchgear,'Переключатели','0–1','I1 I2','O1 O2','Harmony XB4/XB5 · варианты контактных блоков',contacts);
   add('selector-three','Трёхпозиционный переключатель с отдельными контактами положения','SA',switchgear,'Переключатели','I–0–II','I1 I2 I3','O1 O2 O3','Harmony XB4/XB5 · FA139903','https://www.se.com/ie/en/faqs/FA139903/');
   for(const count of [1,2,3]){
-    add('main-contact-'+count,'Группа главных замыкающих контактов, '+count+'P','KM',automation,'Главные контакты','MAIN '+count+'P',poles(count),poles(count,true),'TeSys Deca · главные контакты',tesys);
+    const def=add('main-contact-'+count,'Группа главных замыкающих контактов, '+count+'P','KM',automation,'Главные контакты','MAIN '+count+'P',poles(count),poles(count,true),'TeSys Deca · главные контакты',tesys);
+    drawCabinetContacts(def,'O'.repeat(count),true);
   }
   return records;
 }
@@ -430,10 +586,22 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
   const radio='Радиоэлектроника';
   const electronics='Силовая электроника';
   const digital='Цифровая электроника';
+  const siemensWiring={
+    url:'https://cache.industry.siemens.com/dl/files/302/109977302/att_1307432/v1/s71200_system_manual_en-US.pdf'
+  };
+  const plcWiringExamples={
+    'di-dc-8':'SM 1221, 6ES7221-1BF32-0XB0, табл. A-113',
+    'di-dc-16':'SM 1221, 6ES7221-1BH32-0XB0, табл. A-114',
+    'dq-source-8':'SM 1222, 6ES7222-1BF32-0XB0, табл. A-121',
+    'dq-relay-8':'SM 1222, 6ES7222-1HF32-0XB0, табл. A-120',
+    'ai-ui-4':'SM 1231, 6ES7231-4HD32-0XB0, табл. A-149',
+    'ai-ui-8':'SM 1231, 6ES7231-4HF32-0XB0, табл. A-150',
+    'ai-tc-4':'SM 1231, 6ES7231-5QD32-0XB0, табл. A-175'
+  };
   const plcSource={reference:'Siemens · S7-1200, сигнальные модули',url:'https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/signal-modules-sms-signal-boards-sbs-and-battery-boards-bbs'};
   for(const [id,name,mark,counts,kind,reference] of [
     ['di-dc','Модуль дискретного ввода 24 В DC','DI DC',[8,16],'in',plcSource],
-    ['di-ac','Модуль дискретного ввода 120/230 В AC','DI AC',[8],'in',plcSource],
+    ['di-ac','Модуль дискретного ввода 120/230 В AC','DI AC',[8],'in'],
     ['dq-source','Модуль дискретного вывода с подачей тока','DQ SRC',[8,16],'out',plcSource],
     ['dq-sink','Модуль дискретного вывода с отводом тока','DQ SNK',[8,16],'out'],
     ['dq-relay','Модуль релейных выходов','DQ RLY',[8,16],'relay',plcSource],
@@ -451,11 +619,15 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
         in:[channel,banks],out:['L+ M '+banks,channel],relay:[banks,channel],
         pair:[pairs,'L+ M'],rtd:[rtd,'L+ M'],'analog-out':['L+ M',pairs]
       };
-      block('plc-'+id+'-'+count,name+', '+count+' каналов','A',automation,'Модули ПЛК',mark,...ports[kind],reference);
+      const wiringExample=plcWiringExamples[id+'-'+count];
+      const wiringReference=wiringExample
+        ?{...siemensWiring,reference:'Siemens · пример исполнения '+wiringExample+' (V4.7, 12/2024)'}
+        :reference;
+      block('plc-'+id+'-'+count,name+', '+count+' каналов','A',automation,'Модули ПЛК',mark,...ports[kind],wiringReference);
     }
   }
   group(automation,'Контроллеры и сеть','A',`
-    io-link-master|Мастер IO-Link с четырьмя портами класса A|IO-LINK|L+ M ETH|C/Q1 C/Q2 C/Q3 C/Q4
+    io-link-master|Мастер IO-Link, функциональное представление четырёх портов класса A|IO-LINK|L+ M ETH|C/Q1 C/Q2 C/Q3 C/Q4
     as-i-master|Мастер шины AS-Interface|AS-i|L+ M ETH|ASi+ ASi−
     pn-remote|Интерфейс удалённого ввода-вывода PROFINET|PN I/O|L+ M|PN1 PN2
     pb-remote|Интерфейс удалённого ввода-вывода PROFIBUS DP|DP I/O|L+ M|A B SH
@@ -472,6 +644,10 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
     plc-safety-out|Модуль безопасного дискретного вывода с переключением двух полюсов|F-DQ|L+ M|Q1P Q1M Q2P Q2M
     plc-splitter|Распределитель последовательной сети RS-485 с изоляцией ветвей|RS-485|L+ M A B|A1 B1 A2 B2
   `);
+  records.find(d=>d.id==='ext-io-link-master').catalogReference={
+    reference:'ifm · пример AL1100, сигналы C/Q, схемы питания и физических разъёмов X01–X04',
+    url:'https://media.ifm.com/dam/8eabb332-e850-4c1a-9579-7397b7b521e54/Original/AL1100-01_EN-GB.pdf'
+  };
   group(automation,'Датчики и обратная связь','B',`
     inductive-two|Индуктивный выключатель двухпроводный AC|IND 2~|L|LOAD
     inductive-namur|Индуктивный датчик с интерфейсом NAMUR|NAMUR|+|−
@@ -662,7 +838,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
     const leads=levels.flatMap(y=>[line(-44,y,-28,y),line(28,y,44,y)]);
     const terminals=levels.flatMap((y,i)=>[[-44,y,(i+1)+'A'],[44,y,(i+1)+'B']]);
     const shapes=tap?[...levels.flatMap((y,i)=>windingRow(y,i!==0)),...leads,line(-28,0,28,0)]:[
-      ...windingRow(-14,false),...leads.slice(0,2),line(-28,0,28,0),
+      ...windingRow(-14,false),...leads.slice(0,2),line(-28,-2,28,-2),
       ...windingRow(14,true,-28,-5),...windingRow(14,true,5,28),
       line(-44,14,-28,14),line(44,14,34,14,34,3,-5,3,-5,14),
       line(-44,36,5,36,5,14),line(44,36,28,36,28,14)
@@ -723,13 +899,14 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
       block('m12-'+code.toLowerCase()+'-'+count,'Соединитель M12, кодировка '+code+', '+count+' контактов','X',wiring,'Круглые соединители','M12 '+code,labels,'',reference);
     }
   }
+  const dsubSource={reference:'Amphenol · D-Sub Product Presentation, с. 3, конфигурации контактов',url:'https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/customerpresentation/d_sub_productpresentation.pdf#page=3'};
   for(const [format,pinCounts] of [['D-Sub',[9,15,25,37,50]],['HD D-Sub',[15,26,44,62,78]]]){
     for(const count of pinCounts){
       // Split the contact field for legibility. This is a schematic, not a mating-face layout.
       const terminals=numbered('',count).split(' ');
       const firstBank=Math.ceil(count/2);
       block(format.toLowerCase().replace(' ','-')+'-'+count,'Соединитель '+format+', '+count+' контактов','X',wiring,'Многоконтактные соединители',format,
-        terminals.slice(0,firstBank).join(' '),terminals.slice(firstBank).join(' '));
+        terminals.slice(0,firstBank).join(' '),terminals.slice(firstBank).join(' '),dsubSource);
     }
   }
   group(wiring,'Клеммы и разъёмы','X',`
