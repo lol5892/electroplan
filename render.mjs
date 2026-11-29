@@ -1,4 +1,4 @@
-import {dimensions,endpoints,route} from './model.mjs';
+import {dimensions,endpoints,route,transform} from './model.mjs';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const coords=pts=>pts.map(p=>p.x+','+p.y).join(' ');
 export const poly=pts=>'<polyline points="'+coords(pts)+'"/>';
@@ -18,6 +18,42 @@ export function shape(o){
   }
   return poly(o.points??[]);
 }
+function shapeLimits(o){
+  if(o.kind==='text'){
+    const lines=String(o.text).split('\n'),size=o.size===8?8:14;
+    const w=Math.max(...lines.map(line=>[...line].length))*size;
+    const start=o.x-(o.anchor==='middle'?w/2:o.anchor==='end'?w:0);
+    return [start,o.y-size,start+w,o.y+16*(lines.length-1)+size*.35];
+  }
+  if(o.kind==='ellipse'||o.kind==='arc')return [o.x-o.w,o.y-o.h,o.x+o.w,o.y+o.h];
+  if(o.points?.length){
+    const xs=o.points.map(p=>p.x),ys=o.points.map(p=>p.y),pad=o.kind==='arrow'?12:0;
+    return [Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad];
+  }
+  return [o.x??0,o.y??0,(o.x??0)+(o.w??0),(o.y??0)+(o.h??0)];
+}
+const outlineCache=new WeakMap();
+function symbolLimits(d){
+  if(outlineCache.has(d))return outlineCache.get(d);
+  const limits=[...d.shapes.map(shapeLimits),...d.pins.map(p=>[p.x,p.y,p.x,p.y]),[0,0,0,0]];
+  const box=[Math.min(...limits.map(b=>b[0])),Math.min(...limits.map(b=>b[1])),
+    Math.max(...limits.map(b=>b[2])),Math.max(...limits.map(b=>b[3]))];
+  outlineCache.set(d,box);
+  return box;
+}
+function corners([x,y,r,b]){
+  return [{x,y},{x:r,y},{x:r,y:b},{x,y:b}];
+}
+export function symbolViewBox(d){
+  const [x,y,r,b]=symbolLimits(d),pad=6;
+  return [x-pad,y-pad,r-x+2*pad,b-y+2*pad];
+}
+function symbolLayout(o,d){
+  const points=corners(symbolLimits(d)).map(p=>transform(o,p));
+  const stroke=(o.width??2)*Math.abs(o.size)*Math.max(Math.abs(o.sx),Math.abs(o.sy))/2;
+  const label={kind:'text',x:Math.min(...points.map(p=>p.x)),y:Math.min(...points.map(p=>p.y))-stroke-6,text:o.ref};
+  return {points,label};
+}
 const style=o=>' color="'+esc(o.color??'#202c40')+'" stroke="currentColor" stroke-width="'+(o.width??2)+'" fill="'+esc(o.fill??'none')+'"'+(o.dash?' stroke-dasharray="8 5"':'');
 const selectedColor=(o,yes)=>yes?{...o,color:'#1566db'}:o;
 export function item(o,defs,selected=false,interactive=false){
@@ -25,11 +61,11 @@ export function item(o,defs,selected=false,interactive=false){
   const d=defs.get(o.symbol);
   if(!d)return '';
   const data=interactive?'data-item="'+esc(o.id)+'" ':'';
-  const radius=Math.max(22,...d.pins.map(p=>Math.abs(p.x)+5));
-  const height=Math.max(26,...d.pins.map(p=>Math.abs(p.y)+8));
+  const [x,y,w,h]=symbolViewBox(d);
+  const {label}=symbolLayout(o,d);
   return '<g '+data+style(selectedColor(o,selected))+' transform="translate('+o.x+' '+o.y+') rotate('+o.angle+') scale('+o.size*o.sx+' '+o.size*o.sy+')">'+
-    (interactive?'<rect x="'+(-radius)+'" y="'+(-height)+'" width="'+(radius*2)+'" height="'+(height*2)+'" fill="transparent" stroke="none"/>':'')+
-    d.shapes.map(shape).join('')+'</g><g '+data+style(selectedColor(o,selected))+' pointer-events="none">'+shape({kind:'text',x:o.x+8,y:o.y-23,text:o.ref})+'</g>';
+    (interactive?'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="transparent" stroke="none"/>':'')+
+    d.shapes.map(shape).join('')+'</g><g '+data+style(selectedColor(o,selected))+' pointer-events="none">'+shape(label)+'</g>';
 }
 export function artwork(s,defs,selection=new Set(),interactive=false,moving=[]){
   const resolve=endpoints(s);
@@ -49,8 +85,11 @@ export function bounds(s,defs){
   for(const o of s.items){
     if(o.kind==='symbol'){
       const d=defs?.get(o.symbol);
-      const r=Math.max(45,...(d?.pins??[]).map(p=>Math.hypot(p.x,p.y)+8))*o.size;
-      ps.push({x:o.x-r,y:o.y-r},{x:o.x+r+String(o.ref).length*7,y:o.y+r});
+      if(!d)continue;
+      const {points,label}=symbolLayout(o,d);
+      const pad=(o.width??2)*Math.abs(o.size)*Math.max(Math.abs(o.sx),Math.abs(o.sy))/2;
+      for(const p of points)ps.push({x:p.x-pad,y:p.y-pad},{x:p.x+pad,y:p.y+pad});
+      ps.push(...corners(shapeLimits(label)));
     }else if(o.points)ps.push(...o.points);
     else if(o.kind==='ellipse'||o.kind==='arc')ps.push({x:o.x-o.w,y:o.y-o.h},{x:o.x+o.w,y:o.y+o.h});
     else ps.push({x:o.x,y:o.y-16},{x:o.x+(o.w??String(o.text).length*8),y:o.y+(o.h??String(o.text).split('\n').length*16)});

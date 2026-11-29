@@ -105,7 +105,7 @@ test('catalog registry keeps all stable IDs and separates models from review sta
   for(const r of rows){
     assert.ok(r.technicalName&&r.shortName);
     assert.ok(r.terminals.every(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)));
-    assert.equal(r.normativeStatus==='partial',Boolean(r.source&&r.reviewDate));
+    assert.equal(['partial','verified'].includes(r.normativeStatus),Boolean(r.source&&r.reviewDate));
   }
   assert.equal(rows.find(r=>r.id==='ohmmeter').electricalModel,null);
   assert.ok(rows.find(r=>r.id==='no').synonyms.includes('NO'));
@@ -257,4 +257,49 @@ test('legacy branch wattmeter stays two-pin and the drawing wattmeter has indepe
   ]);
   assert.ok(current.shapes.some(s=>s.kind==='ellipse'&&s.w===19));
   assert.equal(componentRecord(current).normativeStatus,'partial');
+});
+
+test('verified generic symbols retain the normative proportions and original connection anchors',()=>{
+  const get=id=>builtin.find(d=>d.id===id);
+  const ids=['fuse','lamp','indicator','resistor','cap','capPolar'];
+  for(const id of ids){
+    const d=get(id);
+    assert.equal(componentRecord(d).normativeStatus,'verified');
+    assert.deepEqual(d.pins.map(({id,x,y})=>[id,x,y]),[['1',-40,0],['2',40,0]]);
+    assert.ok(componentRecord(d).source.officialUrl);
+  }
+  for(const id of ['fuse','resistor']){
+    const {w,h}=get(id).shapes.find(s=>s.kind==='rect');
+    assert.equal(w/h,10/4);
+  }
+  for(const [id,plateGap] of [['cap',6],['capPolar',6]]){
+    for(const x of [-plateGap/2,plateGap/2])
+      assert.ok(get(id).shapes.some(s=>s.points?.length===2&&s.points.every(p=>p.x===x)&&
+        s.points[0].y===(id==='cap'?-16:-12)&&s.points[1].y===(id==='cap'?16:12)));
+  }
+  for(const id of ['lamp','indicator'])assert.equal(get(id).shapes.find(s=>s.kind==='ellipse').w,14);
+  assert.deepEqual(get('capPolar').pins.map(p=>p.label),['+','−']);
+  for(const id of ['coil','no','nc','change'])assert.equal(componentRecord(get(id)).normativeStatus,'partial');
+});
+
+test('all catalog definitions keep their pins inside the computed preview and rotated export',async()=>{
+  const {symbolViewBox,bounds,item}=await import('../public/render.mjs');
+  const {project,component,point,transform}=await import('../public/model.mjs');
+  const p=project(),s=p.pages[0],defs=definitions(p);
+  s.format='infinite';
+  for(const d of builtin){
+    const [px,py,pw,ph]=symbolViewBox(d);
+    for(const pin of d.pins)assert.ok(pin.x>=px&&pin.x<=px+pw&&pin.y>=py&&pin.y<=py+ph,d.id);
+    const o=component(d,point(100,100),p.pages);
+    o.angle=37;
+    s.items=[o];
+    const [x,y,w,h]=bounds(s,defs);
+    for(const pin of d.pins){
+      const at=transform(o,pin);
+      assert.ok(at.x>=x&&at.x<=x+w&&at.y>=y&&at.y<=y+h,d.id);
+    }
+    const label=item(o,defs).match(/<text x="([^"]+)" y="([^"]+)"[^>]*>[^<]*<\/text><\/g>$/);
+    assert.ok(label,d.id);
+    assert.ok(Number(label[2])<Math.min(...d.pins.map(pin=>transform(o,pin).y)),d.id);
+  }
 });

@@ -6,7 +6,7 @@ import {modelFor,coilTypes,contactTypes} from './automation.mjs';
 import {all,save,remove,get,put,migrateProjects} from './storage.mjs';
 import {id,page,project,history,component,point,renumber,transform} from './model.mjs';
 import {builtin,definitions} from './symbols.mjs';
-import {esc,shape,svgFile,bounds,artwork} from './render.mjs';
+import {esc,shape,svgFile,bounds,artwork,symbolViewBox} from './render.mjs';
 import {editor} from './editor.mjs';
 import {pdf} from './pdf.mjs';
 import {importProject,exportFile,png,deliver} from './io.mjs';
@@ -148,7 +148,7 @@ function catalog(insert){
     by('.catalog',modal).innerHTML=matches.map(d=>{
       const checked=favorites.has(d.id);
       return '<article class="catalog-card">'+btn('sym:'+d.id,d.name,
-        '<svg viewBox="'+(d.catalogPreview??[-65,-70,130,140]).join(' ')+'" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span><small class="catalog-number">'+numbers.get(d.id)+'</small>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
+        '<svg viewBox="'+symbolViewBox(d).join(' ')+'" width="66" height="62" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+d.shapes.map(shape).join('')+'</svg><span><small class="catalog-number">'+numbers.get(d.id)+'</small>'+esc(records.get(d.id).technicalName)+'</span>','symbol')+
         '<button type="button" class="favorite" aria-pressed="'+checked+'" aria-label="'+esc((checked?'Убрать из избранного: ':'В избранное: ')+d.name)+'" data-action="favorite:'+esc(d.id)+'">'+(checked?'★':'☆')+'</button>'+btn('info:'+d.id,'Сведения: '+d.name,'ⓘ','favorite')+'</article>';
     }).join('')||'<p>Компоненты не найдены.</p>';
     for(const button of modal.querySelectorAll('.catalog-tabs button')){
@@ -193,13 +193,18 @@ function symbolDetail(def,insert=false){
   const source=r.source?'<p>'+esc(r.source.edition+' · '+r.source.reference)+'</p>':'';
   const replacement=r.replacedBy?'<p>Устаревшее обозначение сохранено для совместимости. Используйте '+esc(componentRecord(builtin.find(d=>d.id===r.replacedBy)).technicalName)+'.</p>':'';
   const representation={
+    'gost-confirmed':'Общее УГО проверено по ГОСТ',
+  'net-label':'Метка проводника',
     'gost-reference':'Графика частично сверена по ГОСТ',
     functional:'Функциональный блок с условными метками',
     unconfirmed:'Обозначение ожидает подтверждения',
     user:'Пользовательское обозначение'
   }[r.representation];
-  const terminals=r.terminals.map(t=>esc(t.label)+' (#'+esc(t.id)+')').join(', ');
-  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+' · выводы: '+(terminals||'нет')+'</p><p>'+esc(representation)+'</p>'+source+replacement+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
+  const terminals=r.terminals.map(t=>'<li>'+esc(t.label)+' (#'+esc(t.id)+')</li>').join('');
+  const box=symbolViewBox(def);
+  const width=Math.max(260,box[2]*2);
+  const graphic='<details><summary>Увеличенное обозначение</summary><div style="overflow:auto"><svg viewBox="'+box.join(' ')+'" width="'+width+'" height="'+width*box[3]/box[2]+'" fill="none" stroke="currentColor" stroke-width="2">'+def.shapes.map(shape).join('')+'</svg></div></details>';
+  dialog(r.technicalName,'<p>Обозначение: '+esc(r.prefix)+'</p>'+graphic+'<details><summary>Выводы ('+r.terminals.length+')</summary><ol>'+terminals+'</ol></details><p>'+esc(representation)+'</p>'+source+replacement+'<p>'+esc(r.limitations)+'</p><p>'+(r.electricalModel?'Поддерживается в пределах модели постоянного тока.':'Модель симуляции отсутствует.')+'</p>'+buttons([['return','К библиотеке'],['variant','Создать вариант']]),a=>{
     if(a==='return')catalog(insert);
     if(a==='variant')custom(insert,def);
   });

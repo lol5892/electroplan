@@ -4,8 +4,8 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   const block=(id,name,prefix,group,label,left,right)=>{
     const side=(names,x)=>names.map((name,i)=>[x,(i-(names.length-1)/2)*14,name]);
     const contacts=[...side(left,-56),...side(right,56)];
-    const height=Math.max(left.length,right.length,2)*14+10;
-    add(id,name,prefix,group,[rect(-41,-height/2,82,height),text(-12,-height/2+9,label),
+    const height=Math.max(left.length,right.length,2)*14+22;
+    add(id,name,prefix,group,[rect(-41,-height/2,82,height),{...text(0,-height/2+12,label),anchor:'middle',size:8},
       ...contacts.flatMap(([x,y,name])=>[line(x,y,Math.sign(x)*41,y),{...text(x<0?-39:39,y+3,name),anchor:x<0?'start':'end',size:8}])],pins(...contacts));
   };
   const groups={
@@ -142,11 +142,11 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   for(const [id,outgoing] of [['npn',true],['pnp',false]]){
     const d=catalog.find(entry=>entry.id===id);
     const [{x:bx,y:by},{x:cx,y:cy},{x:ex,y:ey}]=d.pins;
-    const arrow=outgoing?line(1,10,10,13*19/22,6,3):line(4,3,-5,13*4/22,1,10);
+    const arrow=outgoing?line(1,10,10,6+7*19/22,6,3):line(4,3,-5,6+7*4/22,1,10);
     d.shapes=[
       line(bx,by,-9,0),line(-9,-12,-9,12),
-      line(-9,0,13,-13,24,-13,24,cy,cx,cy),
-      line(-9,0,13,13,24,13,24,ey,ex,ey),
+      line(-9,-6,13,-13,24,-13,24,cy,cx,cy),
+      line(-9,6,13,13,24,13,24,ey,ex,ey),
       arrow
     ];
     delete d.representation;
@@ -188,8 +188,8 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     ],pins(...rows.flatMap((y,i)=>[[-40,y,'L'+(i+1)],[40,y,'T'+(i+1)]]),[-40,rows.at(-1)+21,'A1'],[40,rows.at(-1)+21,'A2']));
   }
   add('capPolar','Конденсатор электролитический поляризованный','C','Радиоэлектроника',[
-    line(-40,0,-4,0),line(4,0,40,0),line(-4,-12,-4,12),line(4,-12,4,12),
-    line(-18,-14,-8,-14),line(-13,-19,-13,-9)
+    line(-40,0,-3,0),line(3,0,40,0),line(-3,-12,-3,12),line(3,-12,3,12),
+    line(-16,-11,-8,-11),line(-12,-15,-12,-7)
   ],pins([-40,0,'+'],[40,0,'−']));
   add('crystal','Кварцевый резонатор','ZQ','Радиоэлектроника',[line(-40,0,-12,0),line(12,0,40,0),line(-12,-12,-12,12),line(12,-12,12,12),rect(-6,-9,12,18)]);
   add('ptc','Позистор','RK','Радиоэлектроника',[...leads,rect(-18,-7,36,14),line(-12,13,-6,13,12,-13),text(13,-10,'+t°')]);
@@ -329,12 +329,16 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
     add('rcbo-'+count,'Автоматический выключатель дифференциального тока, '+count+'P','QF',protection,'АВДТ','IΔ / I>',poles(count),poles(count,true),'Acti9 iC60 RCBO · D384245',rcbo);
   }
   add('rccb-4','Выключатель дифференциального тока без защиты от сверхтока, 4P','QF',protection,'УЗО','IΔ','L1 L2 L3 N↑','T1 T2 T3 N↓','Acti 9 · iID, 4P','https://shop.se.com/pro/om/en/category/acti-9-residual-current-devices-rcds-381/');
+  const ladnPairs={
+    LADN13:[53,61,71,81],LADN22:[53,83,61,71],LADN40:[53,63,73,83],
+    LADN04:[51,61,71,81],LADN31:[53,73,83,61]
+  };
   const contactLabels=(types,side)=>types.map((type,i)=>String((i+1)*10+(type==='O'?(side?4:3):(side?2:1)))).join(' ');
   for(const [model,types] of [['LADN13','OCCC'],['LADN22','OOCC'],['LADN40','OOOO'],['LADN04','CCCC'],['LADN31','OOOC'],['ZBE203','OO'],['ZBE204','CC'],['ZBE205','OC']]){
     const isButton=model.startsWith('ZBE');
     const label=[...types].filter(t=>t==='O').length+' НО / '+[...types].filter(t=>t==='C').length+' НЗ';
     add(model.toLowerCase(),(isButton?'Контактный блок кнопочного поста, ':'Блок вспомогательных контактов контактора, ')+label,
-      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,contactLabels([...types],false),contactLabels([...types],true),model,isButton?contacts:contactors);
+      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,ladnPairs[model]?.join(' ')??contactLabels([...types],false),ladnPairs[model]?.map(n=>n+1).join(' ')??contactLabels([...types],true),model,isButton?contacts:model==='LADN22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=NHA98378');
   }
   for(const [id,name,mark,left,right] of [
     ['of','Контакт положения автоматического выключателя','OF','C','NC NO'],
@@ -393,7 +397,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
   const group=(category,subcategory,prefix,rows)=>{
     for(const row of rows.trim().split('\n')){
       const [id,name,mark,left,right]=row.trim().split('|');
-      block(id,name,id.startsWith('ct-')?'TA':id.startsWith('vt-')?'TV':prefix,category,subcategory,mark,left,right);
+      block(id,name,id.startsWith('ct-')?'TA':id.startsWith('vt-')?'TV':/^(contactor-|starter-)/.test(id)?'KM':id==='home-bell-transformer'?'T':prefix,category,subcategory,mark,left,right);
     }
   };
   const numbered=(prefix,count)=>Array.from({length:count},(_,i)=>prefix+(i+1)).join(' ');
@@ -714,7 +718,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
     term-iec-p3|Соединитель промышленный IEC 60309, 3P+PE|3P+PE|L1 L2 L3 PE|
     term-iec-p3n|Соединитель промышленный IEC 60309, 3P+N+PE|3P+N+PE|L1 L2 L3 N PE|
     term-ethercat-p|Соединитель EtherCAT P с передачей питания по парам данных|ECP|P1 P2 P3 P4 SH|
-    term-usb-c-usb2|Соединитель USB Type-C, интерфейс USB 2.0 с линиями конфигурации|USB-C|VBUS GND D+ D− CC1 CC2 SH|
+    term-usb-c-usb2|Функциональный блок USB 2.0 через USB Type-C|USB-C|VBUS GND D+ D− CC1 CC2 SH|
     term-speakon-4|Четырёхконтактный соединитель акустической нагрузки|SPK 4|1+ 1− 2+ 2−|
     term-triax|Триаксиальный соединитель с двумя экранами|TRIAX|SIG GUARD SH|
   `);

@@ -31,7 +31,7 @@ try{
   await page.getByRole('heading',{name:'Библиотека компонентов · '+total}).waitFor();
   assert.equal(await page.locator('.catalog-number').count(),total);
   assert.ok(total>=500);
-  const overflow=await page.locator('.catalog .symbol svg').evaluateAll(cards=>cards.filter(svg=>Number(svg.parentElement.querySelector('.catalog-number')?.textContent.slice(1))>250).flatMap(svg=>{
+  const overflow=await page.locator('.catalog .symbol svg').evaluateAll(cards=>cards.flatMap(svg=>{
     const {x,y,width,height}=svg.viewBox.baseVal;
     const b=svg.getBBox();
     return b.x>=x&&b.y>=y&&b.x+b.width<=x+width&&b.y+b.height<=y+height
@@ -42,6 +42,11 @@ try{
   const connector=button('Соединитель HD D-Sub, 78 контактов');
   await connector.waitFor();
   assert.equal(await page.locator('.catalog-count').textContent(),'Найдено: 1');
+  await button('Сведения: Соединитель HD D-Sub, 78 контактов').tap();
+  await page.getByText('Увеличенное обозначение',{exact:true}).tap();
+  await page.getByText('Выводы (78)',{exact:true}).tap();
+  assert.equal(await page.locator('#modal details ol li').count(),78);
+  await button('К библиотеке').tap();
   await search.fill('');
   const converter=button('Преобразователь частоты с трёхфазным входом');
   const originalNumber=await converter.locator('.catalog-number').textContent();

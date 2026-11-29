@@ -8,9 +8,9 @@ const pair=pins([-40,0],[40,0]);
 const leads=[line(-40,0,-18,0),line(18,0,40,0)];
 const nc=[line(-40,0,-15,0,14,0,40,0),line(-9,8,9,-8)];
 const no=[line(-40,0,-15,0,13,-14),line(15,0,40,0)];
-const contactNO=[line(-40,0,-14,0,14,-14),line(14,0,40,0)];
-const contactNC=[line(-40,0,-14,0,14,-14),line(14,-16,14,0,40,0)];
-const contactChange=[...contactNC,line(14,8,14,15,40,15)];
+const contactNO=[line(-40,0,-22,0,10,-22),line(10,-4,10,4),line(10,0,40,0)];
+const contactNC=[line(-40,0,-22,0,10,-16),line(10,-22,10,0,40,0)];
+const contactChange=[...contactNC,line(10,11,10,19),line(10,15,40,15)];
 // ГОСТ 2.755-87: the function mark belongs to the fixed contact.
 const switchPole=(y,automatic)=>[
   line(-40,y,-14,y,14,y-14),line(14,y-3,14,y+3),line(14,y,40,y),
@@ -19,11 +19,11 @@ const switchPole=(y,automatic)=>[
     line(-2,y-6,0,y-2,4,y-4,2,y-8)
   ]:[line(21,y-5,21,y+5)])
 ];
-const winding=[line(-40,0,-24,0),rect(-24,-12,48,24),line(24,0,40,0)];
+const winding=[line(-40,0,-12,0),rect(-12,-24,24,48),line(12,0,40,0)];
 const transformerJoin=12+Math.sqrt(13**2-10**2);
-const lampRadius=18;
+const lampRadius=14;
 const lampCross=lampRadius*Math.SQRT1_2;
-const lamp=[...leads,circle(0,0,lampRadius),line(-lampCross,-lampCross,lampCross,lampCross),
+const lamp=[line(-40,0,-lampRadius,0),line(lampRadius,0,40,0),circle(0,0,lampRadius),line(-lampCross,-lampCross,lampCross,lampCross),
   line(-lampCross,lampCross,lampCross,-lampCross)];
 const box=(label)=>[...leads,rect(-18,-13,36,26),text(-12,4,label)];
 const symbol=(id,name,prefix,category,shapes,contacts=pair)=>({id,name,prefix,category,shapes,pins:contacts});
@@ -47,24 +47,24 @@ export const builtin=[
   symbol('coil','Катушка контактора','KM',control,winding,pins([-40,0,'A1'],[40,0,'A2'])),
   symbol('no','Нормально открытый контакт','KM',control,contactNO,pins([-40,0,'13'],[40,0,'14'])),
   symbol('nc','Нормально закрытый контакт','KM',control,contactNC,pins([-40,0,'21'],[40,0,'22'])),
-  symbol('change','Переключающий контакт','SA',control,contactChange,pins([-40,0],[40,0],[40,15])),
-  symbol('start','Кнопка «Пуск»','SB',control,[...no,line(0,-11,0,-23,-10,-23,10,-23)]),
-  symbol('stop','Кнопка «Стоп»','SB',control,[...nc,line(0,-11,0,-23,-10,-23,10,-23)]),
-  symbol('relay','Промежуточное реле','KA',control,box('KA')),
-  symbol('timer','Реле времени','KT',control,box('t')),
+  symbol('change','Переключающий контакт','SA',control,contactChange,pins([-40,0,'11'],[40,0,'12'],[40,15,'14'])),
+  symbol('start','Кнопка «Пуск»','SB',control,[...contactNO,line(-8,-13,-8,-16),line(-8,-18,-8,-21),line(-15,-23,-15,-27,-1,-27,-1,-23)]),
+  symbol('stop','Кнопка «Стоп»','SB',control,[...contactNC,line(-8,-9,-8,-12),line(-8,-14,-8,-17),line(-8,-19,-8,-22),line(-15,-23,-15,-27,-1,-27,-1,-23)]),
+  symbol('relay','Катушка промежуточного реле','KA',control,box('KA')),
+  symbol('timer','Катушка реле времени, функциональный блок','KT',control,box('t')),
   symbol('sensor','Датчик','B',control,box('B')),
   symbol('vfd','Частотный преобразователь','U',control,box('f')),
   symbol('plc','Программируемый контроллер','A',control,box('PLC')),
   ...[['motor1','Однофазный двигатель','M','1~'],['motor3','Трёхфазный двигатель','M','3~'],['motordc','Двигатель постоянного тока','M','DC'],['generator','Генератор','G','G']].map(([i,n,p,t])=>symbol(i,n,p,machine,i==='motor3'?[circle(0,0,20),{...text(0,0,'M'),anchor:'middle'},{...text(0,12,t),anchor:'middle',size:8},...[-12,0,12].map(y=>line(-40,y,-Math.sqrt(400-y*y),y))]:[...leads,circle(0,0,18),{...text(0,i==='generator'?5:0,p),anchor:'middle'},...(i==='generator'?[]:[{...text(0,12,t),anchor:'middle',size:8}])],i==='motor3'?pins([-40,-12,'U'],[-40,0,'V'],[-40,12,'W']):pair)),
   symbol('transformer','Трансформатор','T',machine,[circle(-12,0,13),circle(12,0,13),line(-40,-10,-transformerJoin,-10),line(-40,10,-transformerJoin,10),line(transformerJoin,-10,40,-10),line(transformerJoin,10,40,10)],pins([-40,-10],[-40,10],[40,-10],[40,10])),
-  symbol('switch','Выключатель','SA',home,no),
+  symbol('switch','Однополюсный выключатель','SA',home,contactNO),
   symbol('lamp','Осветительная лампа накаливания','EL',home,lamp),
   symbol('socket','Розетка','XS',home,[circle(0,0,13),line(-40,0,-13,0),line(13,0,40,0),line(-7,-6,-7,6),line(7,-6,7,6)]),
   symbol('meter','Счётчик электроэнергии','PI',home,box('Wh')),
   symbol('resistor','Резистор','R',radio,[line(-40,0,-20,0),rect(-20,-8,40,16),line(20,0,40,0)]),
   symbol('variable','Переменный резистор','RP',radio,[...leads,rect(-18,-7,36,14),line(0,-27,0,-7,-4,-12,0,-7,4,-12)],pins([-40,0],[40,0],[0,-27])),
-  symbol('cap','Конденсатор','C',radio,[line(-40,0,-4,0),line(4,0,40,0),line(-4,-12,-4,12),line(4,-12,4,12)]),
-  ...[['diode','Диод',[]],['led','Светоизлучающий диод',[line(-6,-14,0,-23,-6,-21),line(0,-23,0,-17),line(4,-14,10,-23,4,-21),line(10,-23,10,-17)]],['zener','Стабилитрон',[line(5,-10,9,-13),line(5,10,1,13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra],pins([-40,0,'А'],[40,0,'К']))),
+  symbol('cap','Конденсатор','C',radio,[line(-40,0,-3,0),line(3,0,40,0),line(-3,-16,-3,16),line(3,-16,3,16)]),
+  ...[['diode','Диод',[]],['led','Светоизлучающий диод',[line(-6,-14,0,-23,-6,-21),line(0,-23,0,-17),line(4,-14,10,-23,4,-21),line(10,-23,10,-17)]],['zener','Односторонний стабилитрон',[line(5,-10,9,-13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra],pins([-40,0,'А'],[40,0,'К']))),
   symbol('inductor','Катушка индуктивности без магнитопровода','L',radio,[line(-40,0,-18,0),line(18,0,40,0),...[-13.5,-4.5,4.5,13.5].map(x=>({kind:'arc',x,y:0,w:4.5,h:4.5}))]),
   ...[['ic','Микросхема','DA','IC'],['and','Логический элемент И','DD','&'],['opamp','Операционный усилитель','DA','A']].map(([i,n,p,t])=>symbol(i,n,p,radio,[rect(-18,-16,36,32),text(-9,4,t),line(-40,-10,-18,-10),line(-40,10,-18,10),line(18,0,40,0)],pins([-40,-10],[-40,10],[40,0]))),
   symbol('terminal','Клемма','XT',io,[...leads,line(-18,0,-6,0),circle(0,0,6),line(6,0,18,0)]),

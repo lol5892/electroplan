@@ -1,22 +1,22 @@
 import {writeFile} from 'node:fs/promises';
 import {builtin} from '../public/symbols.mjs';
 import {componentRecord} from '../public/registry.mjs';
-import {esc,shape} from '../public/render.mjs';
+import {esc,shape,symbolViewBox} from '../public/render.mjs';
 
 const records=builtin.map(componentRecord);
 const root=new URL('../',import.meta.url);
 const representations={
+  'gost-confirmed':'Общее УГО проверено по ГОСТ',
+  'net-label':'Метка проводника',
   'gost-reference':'Графика частично сверена по ГОСТ',
   functional:'Функциональный блок',unconfirmed:'Обозначение ожидает подтверждения',user:'Пользовательское обозначение'
 };
 const statuses={verified:'Проверено',partial:'Частично',unreviewed:'Ожидает сверки'};
 const rows=builtin.map((def,i)=>{
   const r=records[i];
-  const x=Math.max(42,...r.terminals.map(t=>Math.abs(t.x)))+12;
-  const y=Math.max(42,...r.terminals.map(t=>Math.abs(t.y)))+12;
   const src=r.source?'<a href="'+esc(r.source.url)+'">'+esc(r.source.edition+' · '+r.source.reference)+'</a>'+(r.source.officialUrl?' · <a href="'+esc(r.source.officialUrl)+'">Федеральный фонд</a>':''):'';
   const terminals=r.terminals.map(t=>esc(t.id+' — '+t.label)).join(', ');
-  return '<article><svg viewBox="'+(def.catalogPreview??[-x,-y,2*x,2*y]).join(' ')+'">'+def.shapes.map(shape).join('')+
+  return '<article><svg viewBox="'+symbolViewBox(def).join(' ')+'">'+def.shapes.map(shape).join('')+
     r.terminals.map(t=>'<circle cx="'+t.x+'" cy="'+t.y+'" r="2.5" fill="#1161a8"/>').join('')+
     '</svg><h2>№'+String(i+1).padStart(3,'0')+' · '+esc(r.technicalName)+'</h2><p>'+esc(r.id+' · '+r.prefix)+' · '+(r.replacedBy?'Совместимость, замена '+esc(r.replacedBy)+' · ':'')+statuses[r.normativeStatus]+' · '+esc(representations[r.representation])+'</p><p>'+terminals+'</p>'+src+'<p>'+esc(r.limitations)+'</p></article>';
 });

@@ -2,10 +2,11 @@ import {modelFor} from './automation.mjs';
 
 const contact=['ГОСТ 2.755-87','Таблица 1 и таблица 10, п. 1','https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf'];
 const winding=['ГОСТ 2.756-76','Таблица 1, пп. 1–2, таблица 2, п. 2','https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf'];
-const passive=['ГОСТ 2.728-74','Таблица 6','https://prikladmeh.ru/Standart/2.728-74.pdf'];
+const passive=(item)=>['ГОСТ 2.728-74','Таблица 6, п. '+item,'https://files.stroyinf.ru/Data2/1/4294847/4294847788.pdf'];
 const instrument=['ГОСТ 2.729-68','Таблица обозначений приборов','https://www.gostrf.com/normadata/1/4294848/4294848013.pdf'];
 const semiconductor=(row)=>['ГОСТ 2.730-73','Таблица 5, п. '+row,'https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'];
 const officialGraphicsSources={
+  'ГОСТ 2.727-68':'https://protect.gost.ru/gost/details/60ad0e53-944d-4bd4-bcc2-af8d934abc49',
   'ГОСТ 2.768-90':'https://protect.gost.ru/gost/details/93ee5148-f7c2-455c-b37d-6de6be1dbe76',
   'ГОСТ 2.721-74':'https://protect.gost.ru/gost/details/c153a749-14f2-49e8-8544-acc32ab35406',
   'ГОСТ 2.722-68':'https://protect.gost.ru/gost/details/fdf6499a-77eb-4015-be73-f08ae4499aae',
@@ -43,7 +44,7 @@ const audited={
   pnp:['ГОСТ 2.730-73','Таблица 1, п. 3 и таблица 7, п. 1а','https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf'],
   lamp:['ГОСТ 2.732-68','Таблица 2, п. 1 и п. 4','https://meganorm.ru/Data2/1/4294848/4294848036.htm'],
   indicator:['ГОСТ 2.732-68','Таблица 2, п. 1 и п. 4','https://meganorm.ru/Data2/1/4294848/4294848036.htm'],
-  fuse:['ГОСТ 2.727-68','Таблица 3, п. 2','https://meganorm.ru/Data/431/43188.pdf'],
+  fuse:['ГОСТ 2.727-68','Таблица 3, п. 2 и п. 5.1, рис. 8а','https://meganorm.ru/Data2/1/4294833/4294833334.pdf'],
   diode:semiconductor('1'),zener:semiconductor('4а'),
   tunnelDiode:semiconductor('2'),varactorDiode:semiconductor('6'),schottkyDiode:semiconductor('9')
 };
@@ -78,6 +79,14 @@ const names={
 const replacements={'ext-comparator-open':'comp',watt:'wattInput',nand:'logic-nand-2',nor:'logic-nor-2',or:'logic-or-2',
   xor:'logic-xor-2',not:'logic-not-1',freq:'frequencyMeter',ohm:'ohmmeter'};
 export const replacementFor=id=>Object.hasOwn(replacements,id)?replacements[id]:null;
+// These are generic, unmodified symbols at their default aspect ratio.
+const verifiedGeneric=new Set(['fuse','lamp','indicator','resistor','cap','capPolar']);
+const contactLimitations={
+  coil:'Метки A1/A2 сверены по TeSys D. Полярность зависит от конкретного исполнения катушки. Читаемость позиционной подписи при разных ориентациях требует проверки.',
+  no:'Замыкающий контакт в исходном состоянии разомкнут. Пара 13/14 подтверждена на TeSys D. Размерный профиль приложения ещё не подтверждён.',
+  nc:'Размыкающий контакт в исходном состоянии замкнут. Пара 21/22 подтверждена на TeSys D. Размерный профиль приложения ещё не подтверждён.',
+  change:'Выводы 11/12/14 обозначают общий, замкнутый и разомкнутый контакты, соответственно. Сверено на Finder 40.31. Нормативный размерный профиль и привязка позиционного кода к изделию открыты.'
+};
 export function componentRecord(def){
   const {id,name,category,prefix,pins}=def;
   const poles=/^breaker([1-4])$/.exec(id)?.[1];
@@ -85,13 +94,22 @@ export function componentRecord(def){
     ['Автоматический выключатель, '+poles+(poles==='1'?' полюс':' полюса'),'Автоматический выключатель',['автомат','выключатель',name]]:
     [name,name,def.representation==='functional'?[def.shapes[1].text]:[]]);
   const source=poles?switching('Таблица 1, пп. 2 и 5, таблица 2, пп. 9.5 и 10'):['no','nc','change'].includes(id)?contact:id==='coil'?winding:
-    ['resistor','cap'].includes(id)?passive:instruments.has(id)?instrument:audited[id]??(
+    id==='resistor'?passive(1):id==='cap'?passive(9):instruments.has(id)?instrument:audited[id]??(
       /^logic-/.test(id)||id==='and'?['ГОСТ 2.743-91','П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6','https://www.gostrf.com/normadata/1/4294849/4294849507.pdf']:
       id.startsWith('diode-array-')?semiconductor(id.includes('-anode-')?'8':'8а'):null);
-  const functional=def.representation==='functional'||Boolean(def.catalogReference)||['rcd','rcbo','plc','vfd1','vfd3'].includes(id);
-  const representation=functional?'functional':source?'gost-reference':def.category?'unconfirmed':'user';
+  const netLabel=/^net(?:PE|N|L[123])$/.test(id);
+  const functional=['sensor','vfd','plc','ic','opamp','relay','timer'].includes(id)||def.representation==='functional'||Boolean(def.catalogReference)||['rcd','rcbo','plc','vfd1','vfd3'].includes(id);
+  const verified=verifiedGeneric.has(id);
+  const representation=netLabel?'net-label':verified?'gost-confirmed':functional?'functional':source?'gost-reference':def.category?'unconfirmed':'user';
   const electricalModel=modelFor(id)??null;
-  const terminalEvidence=id==='xlr'?{
+  const terminalEvidence=/^cabinet-ladn(?:13|22|40|04|31)$/.test(id)?{
+    reference:'Schneider Electric · TeSys, схема маркировки вспомогательных контактов',
+    url:id==='cabinet-ladn22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=NHA98378'
+  }:['coil','no','nc'].includes(id)?{
+    reference:'Schneider Electric TeSys D · A1/A2, 13/14, 21/22',url:'https://www.se.com/uk/en/faqs/FA110040/'
+  }:id==='change'?{
+    reference:'Finder 40.31 · схема переключающего контакта 11/12/14',url:'https://cdn.findernet.com/app/uploads/S40EN.pdf'
+  }:id==='xlr'?{
     reference:'Neutrik · XLR FAQ, нумерация трёх контактов',url:'https://www.neutrik.com/en/neutrik/faq/xlr'
   }:id==='ext-m12-a-3'?{
     reference:'Phoenix Contact · артикул 1409529, схема контактов',url:'https://www.phoenixcontact.com/us/products/1409529'
@@ -113,25 +131,28 @@ export function componentRecord(def){
     id,technicalName,shortName,synonyms,replacedBy:replacementFor(id),
     category:({'Автоматика':'Промышленная автоматика','Измерения и соединения':'Соединения и измерения'}[category]??category??'Личная библиотека'),
     prefix,subcategory:def.subcategory??null,representation,terminals:pins.map(({id,label,x,y})=>({id,label,x,y})),
-    source:source?{edition:source[0],reference:source[1],url:source[2],officialUrl:source[0]==='ГОСТ 2.755-87'?switchingUrl:officialGraphicsSources[source[0]]??null}:def.catalogReference?
+    source:source?{edition:source[0],reference:source[1],url:source[2],officialUrl:['lamp','indicator'].includes(id)?'https://protect.gost.ru/gost/details/6872d6a9-6f04-4469-883c-1028d67ae2d8':
+      id==='coil'?'https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7':
+      source[0]==='ГОСТ 2.755-87'?switchingUrl:officialGraphicsSources[source[0]]??null}:def.catalogReference?
       {edition:'Документация производителя',...def.catalogReference}:null,
-    normativeStatus:source?'partial':'unreviewed',
-    terminalStatus:terminalEvidence?'manufacturer-confirmed':'unreviewed',terminalEvidence,
+    normativeStatus:verified?'verified':source?'partial':'unreviewed',
+    terminalStatus:verified?'generic-confirmed':terminalEvidence?'manufacturer-confirmed':'unreviewed',terminalEvidence,
     electricalModel,
     terminologySource:differentialStandard,
     audit:{
       terminalRoles:id==='ct'?'gost-confirmed':'unreviewed',
-      technicalName:differentialStandard?'partial':'unreviewed',
-      graphics:source?'partial':'unreviewed',
-      geometry:'unreviewed',positionDesignation:'unreviewed',
-      terminals:terminalEvidence?'manufacturer-confirmed':'unreviewed',purpose:'unreviewed',
+      technicalName:verified?'gost-confirmed':differentialStandard?'partial':'unreviewed',
+      graphics:verified?'gost-confirmed':source?'partial':'unreviewed',
+      geometry:verified?'gost-confirmed':'unreviewed',positionDesignation:verified?'gost-confirmed':'unreviewed',
+      terminals:verified?'generic-confirmed':terminalEvidence?'manufacturer-confirmed':'unreviewed',purpose:verified?'gost-confirmed':'unreviewed',
       electricalModel:electricalModel?'unreviewed':'not-applicable',
-      visual:'unreviewed'
+      visual:verified||Object.hasOwn(contactLimitations,id)?'compared':'unreviewed'
     },
     reviewDate:source?'2026-11-28':null,
-    limitations:id==='watt'?'Двухвыводное условное обозначение сохранено для старых схем. Для новых схем используйте ваттметр с раздельными цепями тока и напряжения.':
+    limitations:netLabel?'Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам.':verified?'Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия.':
+      contactLimitations[id]??(id==='watt'?'Двухвыводное условное обозначение сохранено для старых схем. Для новых схем используйте ваттметр с раздельными цепями тока и напряжения.':
       id==='wattInput'?'I обозначает токовую цепь, U — цепь напряжения. Знаки полярности условные. Маркировку клемм сверяйте по паспорту выбранного прибора.':source?'Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки.':functional?
       'Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена.':
-      'Нормативная сверка не завершена.'
+      'Нормативная сверка не завершена.')
   };
 }

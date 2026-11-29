@@ -295,7 +295,7 @@
     "category": "Электроснабжение",
     "prefix": "FU",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -312,28 +312,28 @@
     ],
     "source": {
       "edition": "ГОСТ 2.727-68",
-      "reference": "Таблица 3, п. 2",
-      "url": "https://meganorm.ru/Data/431/43188.pdf",
-      "officialUrl": null
+      "reference": "Таблица 3, п. 2 и п. 5.1, рис. 8а",
+      "url": "https://meganorm.ru/Data2/1/4294833/4294833334.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/60ad0e53-944d-4bd4-bcc2-af8d934abc49"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
   },
   {
     "id": "isolator",
@@ -578,11 +578,14 @@
       "edition": "ГОСТ 2.756-76",
       "reference": "Таблица 1, пп. 1–2, таблица 2, п. 2",
       "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf",
-      "officialUrl": null
+      "officialUrl": "https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7"
     },
     "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric TeSys D · A1/A2, 13/14, 21/22",
+      "url": "https://www.se.com/uk/en/faqs/FA110040/"
+    },
     "electricalModel": "coil",
     "terminologySource": null,
     "audit": {
@@ -591,13 +594,13 @@
       "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "unreviewed",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Метки A1/A2 сверены по TeSys D. Полярность зависит от конкретного исполнения катушки. Читаемость позиционной подписи при разных ориентациях требует проверки."
   },
   {
     "id": "no",
@@ -634,8 +637,11 @@
       "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
     },
     "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric TeSys D · A1/A2, 13/14, 21/22",
+      "url": "https://www.se.com/uk/en/faqs/FA110040/"
+    },
     "electricalModel": "contact",
     "terminologySource": null,
     "audit": {
@@ -644,13 +650,13 @@
       "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "unreviewed",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Замыкающий контакт в исходном состоянии разомкнут. Пара 13/14 подтверждена на TeSys D. Размерный профиль приложения ещё не подтверждён."
   },
   {
     "id": "nc",
@@ -687,8 +693,11 @@
       "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
     },
     "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric TeSys D · A1/A2, 13/14, 21/22",
+      "url": "https://www.se.com/uk/en/faqs/FA110040/"
+    },
     "electricalModel": "contact",
     "terminologySource": null,
     "audit": {
@@ -697,13 +706,13 @@
       "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "unreviewed",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Размыкающий контакт в исходном состоянии замкнут. Пара 21/22 подтверждена на TeSys D. Размерный профиль приложения ещё не подтверждён."
   },
   {
     "id": "change",
@@ -721,19 +730,19 @@
     "terminals": [
       {
         "id": "1",
-        "label": "1",
+        "label": "11",
         "x": -40,
         "y": 0
       },
       {
         "id": "2",
-        "label": "2",
+        "label": "12",
         "x": 40,
         "y": 0
       },
       {
         "id": "3",
-        "label": "3",
+        "label": "14",
         "x": 40,
         "y": 15
       }
@@ -745,8 +754,11 @@
       "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
     },
     "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Finder 40.31 · схема переключающего контакта 11/12/14",
+      "url": "https://cdn.findernet.com/app/uploads/S40EN.pdf"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
@@ -755,13 +767,13 @@
       "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Выводы 11/12/14 обозначают общий, замкнутый и разомкнутый контакты, соответственно. Сверено на Finder 40.31. Нормативный размерный профиль и привязка позиционного кода к изделию открыты."
   },
   {
     "id": "start",
@@ -859,14 +871,14 @@
   },
   {
     "id": "relay",
-    "technicalName": "Промежуточное реле",
-    "shortName": "Промежуточное реле",
+    "technicalName": "Катушка промежуточного реле",
+    "shortName": "Катушка промежуточного реле",
     "synonyms": [],
     "replacedBy": null,
     "category": "Промышленная автоматика",
     "prefix": "KA",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "functional",
     "terminals": [
       {
         "id": "1",
@@ -899,18 +911,18 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   },
   {
     "id": "timer",
-    "technicalName": "Реле времени",
-    "shortName": "Реле времени",
+    "technicalName": "Катушка реле времени, функциональный блок",
+    "shortName": "Катушка реле времени, функциональный блок",
     "synonyms": [],
     "replacedBy": null,
     "category": "Промышленная автоматика",
     "prefix": "KT",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "functional",
     "terminals": [
       {
         "id": "1",
@@ -943,7 +955,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   },
   {
     "id": "sensor",
@@ -954,7 +966,7 @@
     "category": "Промышленная автоматика",
     "prefix": "B",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "functional",
     "terminals": [
       {
         "id": "1",
@@ -987,7 +999,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   },
   {
     "id": "vfd",
@@ -998,7 +1010,7 @@
     "category": "Промышленная автоматика",
     "prefix": "U",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "functional",
     "terminals": [
       {
         "id": "1",
@@ -1031,7 +1043,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   },
   {
     "id": "plc",
@@ -1340,8 +1352,8 @@
   },
   {
     "id": "switch",
-    "technicalName": "Выключатель",
-    "shortName": "Выключатель",
+    "technicalName": "Однополюсный выключатель",
+    "shortName": "Однополюсный выключатель",
     "synonyms": [],
     "replacedBy": null,
     "category": "Бытовая электрика",
@@ -1394,7 +1406,7 @@
     "category": "Бытовая электрика",
     "prefix": "EL",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -1413,26 +1425,26 @@
       "edition": "ГОСТ 2.732-68",
       "reference": "Таблица 2, п. 1 и п. 4",
       "url": "https://meganorm.ru/Data2/1/4294848/4294848036.htm",
-      "officialUrl": null
+      "officialUrl": "https://protect.gost.ru/gost/details/6872d6a9-6f04-4469-883c-1028d67ae2d8"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": "load",
     "terminologySource": null,
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "unreviewed",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
   },
   {
     "id": "socket",
@@ -1534,7 +1546,7 @@
     "category": "Радиоэлектроника",
     "prefix": "R",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -1551,28 +1563,28 @@
     ],
     "source": {
       "edition": "ГОСТ 2.728-74",
-      "reference": "Таблица 6",
-      "url": "https://prikladmeh.ru/Standart/2.728-74.pdf",
+      "reference": "Таблица 6, п. 1",
+      "url": "https://files.stroyinf.ru/Data2/1/4294847/4294847788.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/ba115ccd-e5aa-4ba1-a672-b17170f1a7f2"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": "load",
     "terminologySource": null,
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "unreviewed",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
   },
   {
     "id": "variable",
@@ -1635,7 +1647,7 @@
     "category": "Радиоэлектроника",
     "prefix": "C",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -1652,28 +1664,28 @@
     ],
     "source": {
       "edition": "ГОСТ 2.728-74",
-      "reference": "Таблица 6",
-      "url": "https://prikladmeh.ru/Standart/2.728-74.pdf",
+      "reference": "Таблица 6, п. 9",
+      "url": "https://files.stroyinf.ru/Data2/1/4294847/4294847788.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/ba115ccd-e5aa-4ba1-a672-b17170f1a7f2"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
   },
   {
     "id": "diode",
@@ -1880,7 +1892,7 @@
     "category": "Радиоэлектроника",
     "prefix": "DA",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "functional",
     "terminals": [
       {
         "id": "1",
@@ -1919,7 +1931,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   },
   {
     "id": "and",
@@ -1985,7 +1997,7 @@
     "category": "Радиоэлектроника",
     "prefix": "DA",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "functional",
     "terminals": [
       {
         "id": "1",
@@ -2024,7 +2036,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Функциональный блок с условными метками выводов. Сверьте клеммы и схему выбранной модификации по паспорту. Нормативная сверка УГО не завершена."
   },
   {
     "id": "terminal",
@@ -2122,7 +2134,7 @@
     "category": "Соединения и измерения",
     "prefix": "PE",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "net-label",
     "terminals": [
       {
         "id": "1",
@@ -2149,7 +2161,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам."
   },
   {
     "id": "netN",
@@ -2160,7 +2172,7 @@
     "category": "Соединения и измерения",
     "prefix": "N",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "net-label",
     "terminals": [
       {
         "id": "1",
@@ -2187,7 +2199,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам."
   },
   {
     "id": "netL1",
@@ -2198,7 +2210,7 @@
     "category": "Соединения и измерения",
     "prefix": "L1",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "net-label",
     "terminals": [
       {
         "id": "1",
@@ -2225,7 +2237,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам."
   },
   {
     "id": "netL2",
@@ -2236,7 +2248,7 @@
     "category": "Соединения и измерения",
     "prefix": "L2",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "net-label",
     "terminals": [
       {
         "id": "1",
@@ -2263,7 +2275,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам."
   },
   {
     "id": "netL3",
@@ -2274,7 +2286,7 @@
     "category": "Соединения и измерения",
     "prefix": "L3",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "net-label",
     "terminals": [
       {
         "id": "1",
@@ -2301,7 +2313,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "limitations": "Метка проводника по ГОСТ 2.709-89. Обозначения PE, N и L1–L3 относятся к проводникам."
   },
   {
     "id": "voltage",
@@ -2757,7 +2769,7 @@
     "category": "Соединения и измерения",
     "prefix": "HL",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -2776,26 +2788,26 @@
       "edition": "ГОСТ 2.732-68",
       "reference": "Таблица 2, п. 1 и п. 4",
       "url": "https://meganorm.ru/Data2/1/4294848/4294848036.htm",
-      "officialUrl": null
+      "officialUrl": "https://protect.gost.ru/gost/details/6872d6a9-6f04-4469-883c-1028d67ae2d8"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
   },
   {
     "id": "safety",
@@ -9293,7 +9305,7 @@
     "category": "Радиоэлектроника",
     "prefix": "C",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -9314,24 +9326,24 @@
       "url": "https://files.stroyinf.ru/Data/412/41280.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/ba115ccd-e5aa-4ba1-a672-b17170f1a7f2"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Сверены отдельные свойства графики. Распиновка конкретного аппарата требует сверки."
+    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
   },
   {
     "id": "crystal",
@@ -12810,49 +12822,49 @@
     "terminals": [
       {
         "id": "1",
-        "label": "13",
+        "label": "53",
         "x": -57,
         "y": -16.5
       },
       {
         "id": "2",
-        "label": "21",
+        "label": "61",
         "x": -57,
         "y": -5.5
       },
       {
         "id": "3",
-        "label": "31",
+        "label": "71",
         "x": -57,
         "y": 5.5
       },
       {
         "id": "4",
-        "label": "41",
+        "label": "81",
         "x": -57,
         "y": 16.5
       },
       {
         "id": "5",
-        "label": "14",
+        "label": "54",
         "x": 57,
         "y": -16.5
       },
       {
         "id": "6",
-        "label": "22",
+        "label": "62",
         "x": 57,
         "y": -5.5
       },
       {
         "id": "7",
-        "label": "32",
+        "label": "72",
         "x": 57,
         "y": 5.5
       },
       {
         "id": "8",
-        "label": "42",
+        "label": "82",
         "x": 57,
         "y": 16.5
       }
@@ -12860,11 +12872,14 @@
     "source": {
       "edition": "Документация производителя",
       "reference": "LADN13",
-      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
     },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric · TeSys, схема маркировки вспомогательных контактов",
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
@@ -12873,7 +12888,7 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
@@ -12894,49 +12909,49 @@
     "terminals": [
       {
         "id": "1",
-        "label": "13",
+        "label": "53",
         "x": -57,
         "y": -16.5
       },
       {
         "id": "2",
-        "label": "23",
+        "label": "83",
         "x": -57,
         "y": -5.5
       },
       {
         "id": "3",
-        "label": "31",
+        "label": "61",
         "x": -57,
         "y": 5.5
       },
       {
         "id": "4",
-        "label": "41",
+        "label": "71",
         "x": -57,
         "y": 16.5
       },
       {
         "id": "5",
-        "label": "14",
+        "label": "54",
         "x": 57,
         "y": -16.5
       },
       {
         "id": "6",
-        "label": "24",
+        "label": "84",
         "x": 57,
         "y": -5.5
       },
       {
         "id": "7",
-        "label": "32",
+        "label": "62",
         "x": 57,
         "y": 5.5
       },
       {
         "id": "8",
-        "label": "42",
+        "label": "72",
         "x": 57,
         "y": 16.5
       }
@@ -12944,11 +12959,14 @@
     "source": {
       "edition": "Документация производителя",
       "reference": "LADN22",
-      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+      "url": "https://www.se.com/us/en/faqs/FA116636/"
     },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric · TeSys, схема маркировки вспомогательных контактов",
+      "url": "https://www.se.com/us/en/faqs/FA116636/"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
@@ -12957,7 +12975,7 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
@@ -12978,49 +12996,49 @@
     "terminals": [
       {
         "id": "1",
-        "label": "13",
+        "label": "53",
         "x": -57,
         "y": -16.5
       },
       {
         "id": "2",
-        "label": "23",
+        "label": "63",
         "x": -57,
         "y": -5.5
       },
       {
         "id": "3",
-        "label": "33",
+        "label": "73",
         "x": -57,
         "y": 5.5
       },
       {
         "id": "4",
-        "label": "43",
+        "label": "83",
         "x": -57,
         "y": 16.5
       },
       {
         "id": "5",
-        "label": "14",
+        "label": "54",
         "x": 57,
         "y": -16.5
       },
       {
         "id": "6",
-        "label": "24",
+        "label": "64",
         "x": 57,
         "y": -5.5
       },
       {
         "id": "7",
-        "label": "34",
+        "label": "74",
         "x": 57,
         "y": 5.5
       },
       {
         "id": "8",
-        "label": "44",
+        "label": "84",
         "x": 57,
         "y": 16.5
       }
@@ -13028,11 +13046,14 @@
     "source": {
       "edition": "Документация производителя",
       "reference": "LADN40",
-      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
     },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric · TeSys, схема маркировки вспомогательных контактов",
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
@@ -13041,7 +13062,7 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
@@ -13062,49 +13083,49 @@
     "terminals": [
       {
         "id": "1",
-        "label": "11",
+        "label": "51",
         "x": -57,
         "y": -16.5
       },
       {
         "id": "2",
-        "label": "21",
+        "label": "61",
         "x": -57,
         "y": -5.5
       },
       {
         "id": "3",
-        "label": "31",
+        "label": "71",
         "x": -57,
         "y": 5.5
       },
       {
         "id": "4",
-        "label": "41",
+        "label": "81",
         "x": -57,
         "y": 16.5
       },
       {
         "id": "5",
-        "label": "12",
+        "label": "52",
         "x": 57,
         "y": -16.5
       },
       {
         "id": "6",
-        "label": "22",
+        "label": "62",
         "x": 57,
         "y": -5.5
       },
       {
         "id": "7",
-        "label": "32",
+        "label": "72",
         "x": 57,
         "y": 5.5
       },
       {
         "id": "8",
-        "label": "42",
+        "label": "82",
         "x": 57,
         "y": 16.5
       }
@@ -13112,11 +13133,14 @@
     "source": {
       "edition": "Документация производителя",
       "reference": "LADN04",
-      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
     },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric · TeSys, схема маркировки вспомогательных контактов",
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
@@ -13125,7 +13149,7 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
@@ -13146,49 +13170,49 @@
     "terminals": [
       {
         "id": "1",
-        "label": "13",
+        "label": "53",
         "x": -57,
         "y": -16.5
       },
       {
         "id": "2",
-        "label": "23",
+        "label": "73",
         "x": -57,
         "y": -5.5
       },
       {
         "id": "3",
-        "label": "33",
+        "label": "83",
         "x": -57,
         "y": 5.5
       },
       {
         "id": "4",
-        "label": "41",
+        "label": "61",
         "x": -57,
         "y": 16.5
       },
       {
         "id": "5",
-        "label": "14",
+        "label": "54",
         "x": 57,
         "y": -16.5
       },
       {
         "id": "6",
-        "label": "24",
+        "label": "74",
         "x": 57,
         "y": -5.5
       },
       {
         "id": "7",
-        "label": "34",
+        "label": "84",
         "x": 57,
         "y": 5.5
       },
       {
         "id": "8",
-        "label": "42",
+        "label": "62",
         "x": 57,
         "y": 16.5
       }
@@ -13196,11 +13220,14 @@
     "source": {
       "edition": "Документация производителя",
       "reference": "LADN31",
-      "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20%28bookmap%29_0000058904.xml/$/_17718008_72604"
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
     },
     "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
-    "terminalEvidence": null,
+    "terminalStatus": "manufacturer-confirmed",
+    "terminalEvidence": {
+      "reference": "Schneider Electric · TeSys, схема маркировки вспомогательных контактов",
+      "url": "https://download.se.com/files?p_Doc_Ref=NHA98378"
+    },
     "electricalModel": null,
     "terminologySource": null,
     "audit": {
@@ -13209,7 +13236,7 @@
       "graphics": "unreviewed",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
+      "terminals": "manufacturer-confirmed",
       "purpose": "unreviewed",
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
@@ -25234,7 +25261,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25304,7 +25331,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25398,7 +25425,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25480,7 +25507,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25538,7 +25565,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25620,7 +25647,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25720,7 +25747,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25802,7 +25829,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -25902,7 +25929,7 @@
     ],
     "replacedBy": null,
     "category": "Коммутационные аппараты",
-    "prefix": "Q",
+    "prefix": "KM",
     "subcategory": "Силовая коммутация",
     "representation": "functional",
     "terminals": [
@@ -31164,7 +31191,7 @@
     ],
     "replacedBy": null,
     "category": "Бытовая электрика",
-    "prefix": "S",
+    "prefix": "T",
     "subcategory": "Установочные изделия",
     "representation": "functional",
     "terminals": [
@@ -35370,8 +35397,8 @@
   },
   {
     "id": "ext-term-usb-c-usb2",
-    "technicalName": "Соединитель USB Type-C, интерфейс USB 2.0 с линиями конфигурации",
-    "shortName": "Соединитель USB Type-C, интерфейс USB 2.0 с линиями конфигурации",
+    "technicalName": "Функциональный блок USB 2.0 через USB Type-C",
+    "shortName": "Функциональный блок USB 2.0 через USB Type-C",
     "synonyms": [
       "USB-C"
     ],
