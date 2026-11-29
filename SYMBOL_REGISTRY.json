@@ -316,7 +316,7 @@
     ],
     "source": {
       "edition": "ГОСТ 2.727-68",
-      "reference": "Таблица 3, п. 2 и п. 5.1, рис. 8а",
+      "reference": "Таблица 3, п. 2",
       "url": "https://meganorm.ru/Data2/1/4294833/4294833334.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/60ad0e53-944d-4bd4-bcc2-af8d934abc49"
     },
@@ -338,7 +338,7 @@
       "visual": "compared"
     },
     "reviewDate": "2026-11-28",
-    "limitations": "Подтверждено общее УГО и назначение выводов при исходных пропорциях. Заводская маркировка конкретного исполнения зависит от изделия."
+    "limitations": "Общее УГО по ГОСТ 2.727-68, таблица 3, п. 2. Пропорции 10:4 по ГОСТ 2.747-68, позиция 12. Маркировка конкретного держателя зависит от изделия."
   },
   {
     "id": "isolator",
@@ -568,7 +568,7 @@
     "category": "Промышленная автоматика",
     "prefix": "KM",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -589,7 +589,7 @@
       "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849487.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/85f9dba7-0937-4f08-873c-f93570849dc7"
     },
-    "normativeStatus": "partial",
+    "normativeStatus": "verified",
     "terminalStatus": "manufacturer-confirmed",
     "terminalEvidence": {
       "reference": "Schneider Electric TeSys D · A1/A2, 13/14, 21/22",
@@ -597,20 +597,20 @@
     },
     "electricalModel": "coil",
     "terminologySource": null,
-    "graphicalFinding": "Сверены прямоугольник одной обмотки и ориентация выводов.",
+    "graphicalFinding": "Сверены общее УГО одной обмотки, пропорция 12:6 и два вывода из середин длинных сторон.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
       "terminals": "manufacturer-confirmed",
-      "purpose": "unreviewed",
+      "purpose": "gost-confirmed",
       "electricalModel": "unreviewed",
       "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Метки A1/A2 сверены по TeSys D. Полярность зависит от конкретного исполнения катушки. Читаемость позиционной подписи при разных ориентациях требует проверки."
+    "limitations": "Общее УГО катушки контактора по ГОСТ 2.756-76, таблица 1, пп. 1–2, таблица 2, п. 2. Код KM по ГОСТ 2.710-81, таблица 1. Назначение A1/A2 подтверждено для TeSys D. Полярность сверяют по исполнению."
   },
   {
     "id": "no",
@@ -642,7 +642,7 @@
     ],
     "source": {
       "edition": "ГОСТ 2.755-87",
-      "reference": "Таблица 1 и таблица 10, п. 1",
+      "reference": "П. 1.3, таблица 10, п. 1",
       "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
     },
@@ -699,7 +699,7 @@
     ],
     "source": {
       "edition": "ГОСТ 2.755-87",
-      "reference": "Таблица 1 и таблица 10, п. 1",
+      "reference": "П. 1.3, таблица 10, п. 1",
       "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
     },
@@ -761,7 +761,7 @@
     ],
     "source": {
       "edition": "ГОСТ 2.755-87",
-      "reference": "Таблица 1 и таблица 10, п. 1",
+      "reference": "П. 1.3, таблица 10, п. 1",
       "url": "https://files.stroyinf.ru/Data2/1/4294849/4294849486.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/75da40c8-a35a-43d3-8577-dcaf897d18f0"
     },
@@ -1227,7 +1227,7 @@
     "category": "Электрические машины",
     "prefix": "M",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-reference",
     "terminals": [
       {
         "id": "1",
@@ -1248,16 +1248,16 @@
       "url": "https://files.stroyinf.ru/Data/182/18223.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/fdf6499a-77eb-4015-be73-f08ae4499aae"
     },
-    "normativeStatus": "unreviewed",
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Сверен знак постоянного тока по ГОСТ 2.721-74, таблица 6г, п. 1. Тип возбуждения и конфигурация клемм остаются открытыми.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
-      "graphics": "unreviewed",
+      "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
       "terminals": "unreviewed",
@@ -1265,8 +1265,8 @@
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Сверен знак постоянного тока по ГОСТ 2.721-74, таблица 6г, п. 1. Тип возбуждения и конфигурация клемм остаются открытыми. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "generator",
@@ -1781,7 +1781,7 @@
     "category": "Радиоэлектроника",
     "prefix": "VD",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-reference",
     "terminals": [
       {
         "id": "1",
@@ -1796,17 +1796,22 @@
         "y": 0
       }
     ],
-    "source": null,
-    "normativeStatus": "unreviewed",
+    "source": {
+      "edition": "ГОСТ 2.730-73",
+      "reference": "Таблица 5, п. 10",
+      "url": "https://files.stroyinf.ru/Data2/1/4294848/4294848038.pdf",
+      "officialUrl": "https://protect.gost.ru/gost/details/8e7d0ff4-ab0d-44b5-8efd-b0fcdb13950b"
+    },
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Сверены направление диода, выводы анода и катода и стрелки излучения.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
-      "graphics": "unreviewed",
+      "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
       "terminals": "unreviewed",
@@ -1814,8 +1819,8 @@
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Сверены направление диода, выводы анода и катода и стрелки излучения. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "zener",
@@ -1878,7 +1883,7 @@
     "category": "Радиоэлектроника",
     "prefix": "L",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -1896,28 +1901,28 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 1",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
-    "normativeStatus": "unreviewed",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Обмотка без магнитопровода, два конца.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "unreviewed",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Обмотка без магнитопровода, два конца. Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту."
   },
   {
     "id": "ic",
@@ -1976,10 +1981,10 @@
     "shortName": "Логический элемент И",
     "synonyms": [],
     "replacedBy": null,
-    "category": "Радиоэлектроника",
+    "category": "Цифровая электроника",
     "prefix": "DD",
     "subcategory": null,
-    "representation": "unconfirmed",
+    "representation": "gost-reference",
     "terminals": [
       {
         "id": "1",
@@ -2002,20 +2007,20 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
-    "normativeStatus": "unreviewed",
+    "normativeStatus": "partial",
     "terminalStatus": "unreviewed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": null,
+    "graphicalFinding": "Сверены знак И, расположение входов слева и выхода справа.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
-      "graphics": "unreviewed",
+      "graphics": "partial",
       "geometry": "unreviewed",
       "positionDesignation": "unreviewed",
       "terminals": "unreviewed",
@@ -2023,8 +2028,8 @@
       "electricalModel": "not-applicable",
       "visual": "unreviewed"
     },
-    "reviewDate": null,
-    "limitations": "Нормативная сверка не завершена."
+    "reviewDate": "2026-11-29",
+    "limitations": "Сверены знак И, расположение входов слева и выхода справа. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "opamp",
@@ -9744,8 +9749,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -9812,8 +9817,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -9904,8 +9909,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -9960,8 +9965,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10022,8 +10027,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10090,8 +10095,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10182,8 +10187,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10238,8 +10243,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10300,8 +10305,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10368,8 +10373,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10460,8 +10465,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10516,8 +10521,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10578,8 +10583,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10646,8 +10651,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10738,8 +10743,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10794,8 +10799,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10850,8 +10855,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10900,8 +10905,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10926,9 +10931,14 @@
   },
   {
     "id": "logic-buffer-1",
-    "technicalName": "Логический элемент Буфер, входов: 1",
-    "shortName": "Логический элемент Буфер, входов: 1",
-    "synonyms": [],
+    "technicalName": "Логический повторитель",
+    "shortName": "Логический повторитель",
+    "synonyms": [
+      "буфер",
+      "buffer",
+      "повторитель",
+      "1"
+    ],
     "replacedBy": null,
     "category": "Цифровая электроника",
     "prefix": "DD",
@@ -10950,8 +10960,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -10976,9 +10986,14 @@
   },
   {
     "id": "logic-majority-3",
-    "technicalName": "Логический элемент Большинство, входов: 3",
-    "shortName": "Логический элемент Большинство, входов: 3",
-    "synonyms": [],
+    "technicalName": "Логический элемент «не менее двух из трёх»",
+    "shortName": "Не менее двух из трёх",
+    "synonyms": [
+      "большинство",
+      "мажоритарный элемент",
+      "majority",
+      "2 из 3"
+    ],
     "replacedBy": null,
     "category": "Цифровая электроника",
     "prefix": "DD",
@@ -11012,8 +11027,8 @@
     ],
     "source": {
       "edition": "ГОСТ 2.743-91",
-      "reference": "П. 2.1.7, таблица 2, пп. 11 и 41, таблица 3, п. 5.2 и таблица 6",
-      "url": "https://www.gostrf.com/normadata/1/4294849/4294849507.pdf",
+      "reference": "Пп. 2.1.7–2.1.8, таблицы 2, 3 и 6, приложение 5, таблица 19",
+      "url": "https://ohranatruda.ru/upload/iblock/d1c/4294849507.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/c572dd1f-bd96-4aa7-8a14-0edbaf310c3f"
     },
     "normativeStatus": "partial",
@@ -11077,7 +11092,7 @@
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сверена общая точка анодов или катодов.",
+    "graphicalFinding": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
@@ -11090,7 +11105,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сверена общая точка анодов или катодов. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "diode-array-anode-3",
@@ -11139,7 +11154,7 @@
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сверена общая точка анодов или катодов.",
+    "graphicalFinding": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
@@ -11152,7 +11167,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сверена общая точка анодов или катодов. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "diode-array-cathode-2",
@@ -11195,7 +11210,7 @@
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сверена общая точка анодов или катодов.",
+    "graphicalFinding": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
@@ -11208,7 +11223,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сверена общая точка анодов или катодов. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "diode-array-cathode-3",
@@ -11257,7 +11272,7 @@
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сверена общая точка анодов или катодов.",
+    "graphicalFinding": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода.",
     "audit": {
       "terminalRoles": "unreviewed",
       "technicalName": "unreviewed",
@@ -11270,7 +11285,7 @@
       "visual": "unreviewed"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сверена общая точка анодов или катодов. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Сверены контур сборки, общий электрод и раздельные выводы каждого диода. Размеры и распиновку изделия проверяют отдельно."
   },
   {
     "id": "tunnelDiode",
@@ -11436,7 +11451,7 @@
     "category": "Электроснабжение",
     "prefix": "L",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -11460,28 +11475,28 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 3",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сопоставлена графическая структура обозначения, без проверки размеров.",
+    "graphicalFinding": "Обмотка с промежуточным отводом, два конца и отвод.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлена графическая структура обозначения, без проверки размеров. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Обмотка с промежуточным отводом, два конца и отвод. Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту."
   },
   {
     "id": "inductor-powder-core",
@@ -11492,7 +11507,7 @@
     "category": "Электроснабжение",
     "prefix": "L",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -11510,28 +11525,28 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 5",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сопоставлена графическая структура обозначения, без проверки размеров.",
+    "graphicalFinding": "Обмотка с магнитодиэлектрическим магнитопроводом, показанным штрихами.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлена графическая структура обозначения, без проверки размеров. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Обмотка с магнитодиэлектрическим магнитопроводом, показанным штрихами. Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту."
   },
   {
     "id": "inductor-tunable-core",
@@ -11560,7 +11575,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 6",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",
@@ -11610,7 +11625,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 7",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",
@@ -11642,7 +11657,7 @@
     "category": "Электроснабжение",
     "prefix": "L",
     "subcategory": null,
-    "representation": "gost-reference",
+    "representation": "gost-confirmed",
     "terminals": [
       {
         "id": "1",
@@ -11660,28 +11675,28 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 8",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
-    "normativeStatus": "partial",
-    "terminalStatus": "unreviewed",
+    "normativeStatus": "verified",
+    "terminalStatus": "generic-confirmed",
     "terminalEvidence": null,
     "electricalModel": null,
     "terminologySource": null,
-    "graphicalFinding": "Сопоставлена графическая структура обозначения, без проверки размеров.",
+    "graphicalFinding": "Обмотка с ферромагнитным магнитопроводом, показанным сплошной линией.",
     "audit": {
       "terminalRoles": "unreviewed",
-      "technicalName": "unreviewed",
-      "graphics": "partial",
-      "geometry": "unreviewed",
-      "positionDesignation": "unreviewed",
-      "terminals": "unreviewed",
-      "purpose": "unreviewed",
+      "technicalName": "gost-confirmed",
+      "graphics": "gost-confirmed",
+      "geometry": "gost-confirmed",
+      "positionDesignation": "gost-confirmed",
+      "terminals": "generic-confirmed",
+      "purpose": "gost-confirmed",
       "electricalModel": "not-applicable",
-      "visual": "unreviewed"
+      "visual": "compared"
     },
     "reviewDate": "2026-11-29",
-    "limitations": "Сопоставлена графическая структура обозначения, без проверки размеров. Размеры и распиновку изделия проверяют отдельно."
+    "limitations": "Обмотка с ферромагнитным магнитопроводом, показанным сплошной линией. Буквенный код L по ГОСТ 2.710-81, таблица 1. Метки выводов условные. Заводскую маркировку сверяют по паспорту."
   },
   {
     "id": "reactor-power",
@@ -11710,7 +11725,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 2",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",
@@ -11772,7 +11787,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 12а",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",
@@ -11834,7 +11849,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 12б",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",
@@ -11896,7 +11911,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 13",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",
@@ -11964,7 +11979,7 @@
     "source": {
       "edition": "ГОСТ 2.723-68",
       "reference": "Таблица 2, п. 17",
-      "url": "https://mt6.bmstu.ru/download/standarts/eskd/700/gost_2.723-68.pdf",
+      "url": "https://files.stroyinf.ru/Data2/1/4294833/4294833337.pdf",
       "officialUrl": "https://protect.gost.ru/gost/details/69e5c69a-bbb9-4a6a-a8d1-2cf54c2a2164"
     },
     "normativeStatus": "partial",

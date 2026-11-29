@@ -31,7 +31,11 @@ const power='Электроснабжение',control='Автоматика',ma
 export const builtin=[
   ...[1,2,3,4].map(n=>{
     const rows=Array.from({length:n},(_,i)=>(i-(n-1)/2)*20);
-    const coupling=rows.slice(1).flatMap(y=>[line(-9,y-20,-9,y-16),line(-9,y-13,-9,y-9),line(-9,y-6,-9,y-2)]);
+    // At x=-9 the 45-degree switching blade crosses each row 2.5 units above its baseline.
+    const coupling=rows.slice(1).flatMap(row=>{
+      const y=row-2.5;
+      return [line(-9,y-20,-9,y-16),line(-9,y-12,-9,y-8),line(-9,y-4,-9,y)];
+    });
     return symbol('breaker'+n,'Автоматический выключатель, '+n+(n===1?' полюс':' полюса'),'QF',power,
       [...rows.flatMap(y=>switchPole(y,true)),...coupling],pins(...rows.flatMap(y=>[[-40,y],[40,y]])));
   }),
@@ -55,7 +59,7 @@ export const builtin=[
   symbol('sensor','Датчик','B',control,box('B')),
   symbol('vfd','Частотный преобразователь','U',control,box('f')),
   symbol('plc','Программируемый контроллер','A',control,box('PLC')),
-  ...[['motor1','Однофазный двигатель','M','1~'],['motor3','Трёхфазный двигатель','M','3~'],['motordc','Двигатель постоянного тока','M','DC'],['generator','Генератор','G','G']].map(([i,n,p,t])=>symbol(i,n,p,machine,i==='motor3'?[circle(0,0,20),{...text(0,0,'M'),anchor:'middle'},{...text(0,12,t),anchor:'middle',size:8},...[-12,0,12].map(y=>line(-40,y,-Math.sqrt(400-y*y),y))]:[...leads,circle(0,0,18),{...text(0,i==='generator'?5:0,p),anchor:'middle'},...(i==='generator'?[]:[{...text(0,12,t),anchor:'middle',size:8}])],i==='motor3'?pins([-40,-12,'U'],[-40,0,'V'],[-40,12,'W']):pair)),
+  ...[['motor1','Однофазный двигатель','M','1~'],['motor3','Трёхфазный двигатель','M','3~'],['motordc','Двигатель постоянного тока','M',''],['generator','Генератор','G','G']].map(([i,n,p,t])=>symbol(i,n,p,machine,i==='motor3'?[circle(0,0,20),{...text(0,0,'M'),anchor:'middle'},{...text(0,12,t),anchor:'middle',size:8},...[-12,0,12].map(y=>line(-40,y,-Math.sqrt(400-y*y),y))]:[...leads,circle(0,0,18),{...text(0,i==='generator'?5:0,p),anchor:'middle'},...(i==='generator'?[]:i==='motordc'?[line(-6,10,6,10)]:[{...text(0,12,t),anchor:'middle',size:8}])],i==='motor3'?pins([-40,-12,'U'],[-40,0,'V'],[-40,12,'W']):pair)),
   symbol('transformer','Трансформатор','T',machine,[circle(-12,0,13),circle(12,0,13),line(-40,-10,-transformerJoin,-10),line(-40,10,-transformerJoin,10),line(transformerJoin,-10,40,-10),line(transformerJoin,10,40,10)],pins([-40,-10],[-40,10],[40,-10],[40,10])),
   symbol('switch','Однополюсный выключатель','SA',home,contactNO),
   symbol('lamp','Осветительная лампа накаливания','EL',home,lamp),
@@ -66,7 +70,7 @@ export const builtin=[
   symbol('cap','Конденсатор','C',radio,[line(-40,0,-3,0),line(3,0,40,0),line(-3,-16,-3,16),line(3,-16,3,16)]),
   ...[['diode','Диод',[]],['led','Светоизлучающий диод',[line(-6,-14,0,-23,-6,-21),line(0,-23,0,-17),line(4,-14,10,-23,4,-21),line(10,-23,10,-17)]],['zener','Односторонний стабилитрон',[line(5,-10,9,-13)]]].map(([i,n,extra])=>symbol(i,n,'VD',radio,[line(-40,0,-11,0),line(-11,-10,5,0,-11,10,-11,-10),line(5,-10,5,10),line(5,0,40,0),...extra],pins([-40,0,'А'],[40,0,'К']))),
   symbol('inductor','Катушка индуктивности без магнитопровода','L',radio,[line(-40,0,-18,0),line(18,0,40,0),...[-13.5,-4.5,4.5,13.5].map(x=>({kind:'arc',x,y:0,w:4.5,h:4.5}))]),
-  ...[['ic','Микросхема','DA','IC'],['and','Логический элемент И','DD','&'],['opamp','Операционный усилитель','DA','A']].map(([i,n,p,t])=>symbol(i,n,p,radio,[rect(-18,-16,36,32),text(-9,4,t),line(-40,-10,-18,-10),line(-40,10,-18,10),line(18,0,40,0)],pins([-40,-10],[-40,10],[40,0]))),
+  ...[['ic','Микросхема','DA','IC'],['and','Логический элемент И','DD','&'],['opamp','Операционный усилитель','DA','A']].map(([i,n,p,t])=>symbol(i,n,p,i==='and'?'Цифровая электроника':radio,[rect(-18,-16,36,32),text(-9,4,t),line(-40,-10,-18,-10),line(-40,10,-18,10),line(18,0,40,0)],pins([-40,-10],[-40,10],[40,0]))),
   symbol('terminal','Клемма','XT',io,[...leads,line(-18,0,-6,0),circle(0,0,6),line(6,0,18,0)]),
   symbol('ground','Защитное заземление','PE',io,[line(0,-25,0,0),circle(0,4,16),line(-12,0,12,0),line(-8,5,8,5),line(-4,10,4,10)],pins([0,-25,'PE'])),
   ...['PE','N','L1','L2','L3'].map(n=>symbol('net'+n,'Метка '+n,n,io,[line(-40,0,-13,0),rect(-13,-10,27,20),text(-10,4,n)],pins([-40,0,n]))),

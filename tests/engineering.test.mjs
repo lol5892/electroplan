@@ -33,8 +33,9 @@ test('magnetic component additions keep legacy numbering and connect every termi
   assert.equal(lastLegacy,195);
   assert.equal(added.length,12);
   assert.equal(new Set(added.map(d=>JSON.stringify(d.shapes))).size,12);
+  const confirmed=new Set(['inductor-tapped','inductor-powder-core','choke-ferromagnetic']);
   for(const d of added){
-    assert.equal(componentRecord(d).normativeStatus,'partial');
+    assert.equal(componentRecord(d).normativeStatus,confirmed.has(d.id)?'verified':'partial');
     for(const pin of d.pins)assert.ok(d.shapes.some(s=>s.points?.some(p=>p.x===pin.x&&p.y===pin.y)),d.id);
   }
   assert.deepEqual(builtin.find(d=>d.id==='inductor').pins.map(({id,x,y})=>[id,x,y]),[['1',-40,0],['2',40,0]]);
@@ -51,6 +52,11 @@ test('logic and diode families use different functions or terminal topologies',(
   }
   assert.equal(builtin.find(d=>d.id==='logic-nand-4').shapes.filter(s=>s.kind==='ellipse').length,1);
   assert.equal(builtin.find(d=>d.id==='logic-and-4').shapes.filter(s=>s.kind==='ellipse').length,0);
+  for(const def of entries.filter(d=>d.id.startsWith('diode-array-'))){
+    const enclosure=def.shapes.find(s=>s.kind==='rect');
+    assert.ok(enclosure,def.id);
+    for(const pin of def.pins)assert.ok(pin.x<enclosure.x||pin.x>enclosure.x+enclosure.w,def.id);
+  }
 });
 test('probe meters use solved branch data and distinguish electrical nodes',()=>{
   const s=demo(0).pages[0];
@@ -280,7 +286,8 @@ test('verified generic symbols retain the normative proportions and original con
   }
   for(const id of ['lamp','indicator'])assert.equal(get(id).shapes.find(s=>s.kind==='ellipse').w,14);
   assert.deepEqual(get('capPolar').pins.map(p=>p.label),['+','−']);
-  for(const id of ['coil','no','nc','change'])assert.equal(componentRecord(get(id)).normativeStatus,'partial');
+  assert.equal(componentRecord(get('coil')).normativeStatus,'verified');
+  for(const id of ['no','nc','change'])assert.equal(componentRecord(get(id)).normativeStatus,'partial');
 });
 
 test('all catalog definitions keep their pins inside the computed preview and rotated export',async()=>{

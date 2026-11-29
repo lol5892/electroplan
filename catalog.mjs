@@ -219,14 +219,15 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     ['xor','Исключающее ИЛИ','=1',false,[2]],
     ['xnor','Исключающее ИЛИ-НЕ','=1',true,[2]],
     ['not','НЕ','1',true,[1]],
-    ['buffer','Буфер','1',false,[1]],
-    ['majority','Большинство','≥2',false,[3]]
+    ['buffer','Повторитель','1',false,[1]],
+    ['majority','«не менее двух из трёх»','≥2',false,[3]]
   ];
   for(const [family,label,operation,inverted,inputCounts] of logicFunctions){
     for(const count of inputCounts){
       const rows=Array.from({length:count},(_,i)=>(i-(count-1)/2)*12);
       const halfHeight=Math.max(16,rows.at(-1)+9);
-      const def=symbol('logic-'+family+'-'+count,`Логический элемент ${label}, входов: ${count}`,'DD','Цифровая электроника',[
+      const name=family==='buffer'?'Логический повторитель':`Логический элемент ${label}, входов: ${count}`;
+      const def=symbol('logic-'+family+'-'+count,name,'DD','Цифровая электроника',[
         rect(-20,-halfHeight,40,halfHeight*2),
         {...text(0,-halfHeight+14,operation),anchor:'middle'},
         ...rows.map(y=>line(-40,y,-20,y)),
@@ -245,7 +246,9 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
       const commonLeadX=leftCommon?-44:44;
       const separateLeadX=-commonLeadX;
       const def=symbol(`diode-array-${common}-${count}`,`Диодная сборка с общим ${leftCommon?'анодом':'катодом'}, диодов: ${count}`,'VD','Силовая электроника',[
+        rect(-34,rows[0]-11,68,rows.at(-1)-rows[0]+22),
         line(commonLeadX,0,busX,0),line(busX,rows[0],busX,rows.at(-1)),
+        ...(count===2?[circle(busX,0,1.8)]:[]),
         ...rows.flatMap(y=>[
           line(leftCommon?busX:separateLeadX,y,-9,y),
           line(-9,y-7,6,y,-9,y+7,-9,y-7),
