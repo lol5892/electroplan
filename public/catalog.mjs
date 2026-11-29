@@ -122,6 +122,22 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
     block(id,name,prefix,group,label,left.split(' ').filter(Boolean),right.split(' ').filter(Boolean));
     catalog.at(-1).representation='functional';
   }
+  // Keep the original A/G/K and MT1/G/MT2 anchors.
+  const scr=catalog.find(d=>d.id==='scr');
+  scr.name='Триодный тиристор с управлением по катоду, запираемый в обратном направлении';
+  scr.shapes=[
+    line(-56,-7,-26,-7,-26,0,-10,0),line(-10,-10,8,0,-10,10,-10,-10),
+    line(8,-10,8,10),line(8,0,56,0),line(-56,7,-32,7,-32,20,-2,20,8,10)
+  ];
+  delete scr.representation;
+  const triac=catalog.find(d=>d.id==='triac');
+  triac.shapes=[
+    line(-56,-7,-22,-7,-22,10,-10,10),
+    line(-10,-10,-10,10),line(10,-10,10,10),line(10,0,56,0),
+    line(-10,-17,10,-10,-10,-3,-10,-17),line(10,3,-10,10,10,17,10,3),
+    line(-56,7,-32,7,-32,24,-19,24,-10,10)
+  ];
+  delete triac.representation;
   const bell=catalog.find(d=>d.id==='doorbell');
   bell.name='Звонок электрический';
   // Use the separate circle-and-coil variant to avoid shorting the two visible leads.
@@ -179,7 +195,7 @@ export function additionalSymbols({line,rect,circle,text,pins,symbol,no,nc,leads
   for(const poles of [2,3,4]){
     const rows=Array.from({length:poles},(_,i)=>i*14-(poles-1)*7);
     add('contactor'+poles,'Контактор силовой · '+poles+' пол.','KM','Промышленная автоматика',[
-      ...rows.flatMap(y=>[line(-40,y,-14,y,12,y-6),line(14,y,40,y),circle(19,y,2)]),
+      ...rows.flatMap(y=>[line(-40,y,-14,y,12,y-6),line(16,y,40,y),circle(14,y,2)]),
       ...Array.from({length:Math.ceil((rows.at(-1)-rows[0]+18)/4)},(_,i)=>{
         const y=rows[0]-3+i*4;
         return line(0,y,0,Math.min(y+2,rows.at(-1)+15));
@@ -280,8 +296,8 @@ export function magneticSymbols({line,rect,pins,symbol}){
     transformer('transformer-air-fixed','Трансформатор без магнитопровода с постоянной связью'),
     transformer('transformer-air-variable','Трансформатор без магнитопровода с переменной связью',adjustment),
     transformer('transformer-powder-core','Трансформатор с магнитодиэлектрическим магнитопроводом',core(4,true)),
-    transformer('transformer-screened','Однофазный трансформатор с межобмоточным экраном',[
-      ...[-24,-16,-8,0,8,16,24].map(x=>line(x-2,0,x+2,0)),line(26,0,38,0)
+    transformer('transformer-screened','Однофазный трансформатор с ферромагнитным магнитопроводом и межобмоточным экраном',[
+      line(-28,-3,28,-3),line(-28,0,38,0)
     ],[[38,0,'Экран']]),
     ...[false,true].map(opposed=>symbol(opposed?'relay-coil-opposed':'relay-coil-dual',
       opposed?'Катушка реле с двумя встречными обмотками':'Катушка реле с двумя независимыми обмотками',
@@ -338,7 +354,7 @@ export function cabinetSymbols({line,rect,text,pins,symbol}){
     const isButton=model.startsWith('ZBE');
     const label=[...types].filter(t=>t==='O').length+' НО / '+[...types].filter(t=>t==='C').length+' НЗ';
     add(model.toLowerCase(),(isButton?'Контактный блок кнопочного поста, ':'Блок вспомогательных контактов контактора, ')+label,
-      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,ladnPairs[model]?.join(' ')??contactLabels([...types],false),ladnPairs[model]?.map(n=>n+1).join(' ')??contactLabels([...types],true),model,isButton?contacts:model==='LADN22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=NHA98378');
+      isButton?'SB':'KM',automation,isButton?'Кнопочные посты':'Вспомогательные контакты',label,model==='ZBE205'?'NO1 11':ladnPairs[model]?.join(' ')??contactLabels([...types],false),model==='ZBE205'?'NO2 12':ladnPairs[model]?.map(n=>n+1).join(' ')??contactLabels([...types],true),model,isButton?contacts:model==='LADN22'?'https://www.se.com/us/en/faqs/FA116636/':'https://download.se.com/files?p_Doc_Ref=NHA98378');
   }
   for(const [id,name,mark,left,right] of [
     ['of','Контакт положения автоматического выключателя','OF','C','NC NO'],
@@ -588,7 +604,7 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
   group(machines,'Электродвигатели','M',`
     induction-wound|Асинхронный двигатель с фазным ротором|M 3~ WR|U V W|K L M
     induction-dahlander|Двухскоростной двигатель с обмоткой Даландера|M 2SPD|1U 1V 1W|2U 2V 2W
-    induction-two-windings|Асинхронный двигатель с двумя независимыми трёхфазными обмотками|M 2W|1U 1V 1W|2U 2V 2W
+    induction-two-windings|Двухскоростной асинхронный двигатель с двумя независимыми обмотками, соединёнными в звезду|M 2W|1U 1V 1W|2U 2V 2W
     motor-brake|Трёхфазный двигатель с отдельно питаемым электромагнитным тормозом|M BR|U V W|BR1 BR2
     motor-thermo|Трёхфазный двигатель со встроенной цепочкой термисторов|M PTC|U V W|T1 T2
     motor-split-phase|Однофазный двигатель с отдельной пусковой обмоткой|M SPLIT|U1 U2|Z1 Z2
@@ -629,17 +645,25 @@ export function extendedSymbols({line,rect,text,pins,symbol}){
   `);
 
   // Winding arcs follow ГОСТ 2.723-68, table 2, items 18 and 19.
-  const windingRow=(y,openingUp)=>[-21,-7,7,21].map(x=>line(...Array.from({length:17},(_,i)=>{
+  const windingRow=(y,openingUp,left=-28,right=28)=>Array.from({length:4},(_,j)=>{
+    const radius=(right-left)/8,x=left+(2*j+1)*radius;
+    return line(...Array.from({length:17},(_,i)=>{
     const angle=i*Math.PI/16;
-    return [x-7*Math.cos(angle),y+(openingUp?-1:1)*7*Math.sin(angle)];
-  }).flat()));
+    return [x-radius*Math.cos(angle),y+(openingUp?-1:1)*radius*Math.sin(angle)];
+    }).flat());
+  });
   for(const [id,name,levels,tap] of [
     ['transformer-midtap','Однофазный трансформатор с отводом от средней точки вторичной обмотки',[-14,14],true],
     ['transformer-three-windings','Однофазный трёхобмоточный трансформатор с ферромагнитным магнитопроводом',[-14,14,36],false]
   ]){
     const leads=levels.flatMap(y=>[line(-44,y,-28,y),line(28,y,44,y)]);
     const terminals=levels.flatMap((y,i)=>[[-44,y,(i+1)+'A'],[44,y,(i+1)+'B']]);
-    const shapes=[...levels.flatMap((y,i)=>windingRow(y,i!==0)),...leads,line(-28,0,28,0)];
+    const shapes=tap?[...levels.flatMap((y,i)=>windingRow(y,i!==0)),...leads,line(-28,0,28,0)]:[
+      ...windingRow(-14,false),...leads.slice(0,2),line(-28,0,28,0),
+      ...windingRow(14,true,-28,-5),...windingRow(14,true,5,28),
+      line(-44,14,-28,14),line(44,14,34,14,34,3,-5,3,-5,14),
+      line(-44,36,5,36,5,14),line(44,36,28,36,28,14)
+    ];
     if(tap){
       shapes.push(line(0,14,0,30));
       terminals.push([0,30,'2M']);

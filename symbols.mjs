@@ -13,7 +13,7 @@ const contactNC=[line(-40,0,-22,0,10,-16),line(10,-22,10,0,40,0)];
 const contactChange=[...contactNC,line(10,11,10,19),line(10,15,40,15)];
 // ГОСТ 2.755-87: the function mark belongs to the fixed contact.
 const switchPole=(y,automatic)=>[
-  line(-40,y,-14,y,14,y-14),line(14,y-3,14,y+3),line(14,y,40,y),
+  line(-40,y,-14,y,14,y-14),line(automatic?22:21,y,40,y),
   ...(automatic?[
     line(18,y-4,26,y+4),line(18,y+4,26,y-4),
     line(-2,y-6,0,y-2,4,y-4,2,y-8)

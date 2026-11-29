@@ -105,7 +105,8 @@ test('catalog registry keeps all stable IDs and separates models from review sta
   for(const r of rows){
     assert.ok(r.technicalName&&r.shortName);
     assert.ok(r.terminals.every(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)));
-    assert.equal(['partial','verified'].includes(r.normativeStatus),Boolean(r.source&&r.reviewDate));
+    assert.equal(['partial','verified'].includes(r.normativeStatus),Boolean(r.reviewDate));
+    if(r.normativeStatus==='partial')assert.ok(r.graphicalFinding,r.id);
   }
   assert.equal(rows.find(r=>r.id==='ohmmeter').electricalModel,null);
   assert.ok(rows.find(r=>r.id==='no').synonyms.includes('NO'));
@@ -302,4 +303,17 @@ test('all catalog definitions keep their pins inside the computed preview and ro
     assert.ok(label,d.id);
     assert.ok(Number(label[2])<Math.min(...d.pins.map(pin=>transform(o,pin).y)),d.id);
   }
+});
+
+test('normative links alone do not mark a symbol reviewed',()=>{
+  for(const id of ['nmos','pmos','watt','motor1']){
+    const record=componentRecord(builtin.find(d=>d.id===id));
+    assert.ok(record.source);
+    assert.equal(record.normativeStatus,'unreviewed');
+    assert.equal(record.audit.graphics,'unreviewed');
+    assert.equal(record.reviewDate,null);
+  }
+  assert.equal(componentRecord(builtin.find(d=>d.id==='cabinet-zbe203')).terminalStatus,'manufacturer-confirmed');
+  assert.equal(componentRecord(builtin.find(d=>d.id==='cabinet-zbe205')).terminalStatus,'unreviewed');
+  assert.deepEqual(builtin.find(d=>d.id==='cabinet-zbe205').pins.map(p=>p.label),['NO1','11','NO2','12']);
 });
